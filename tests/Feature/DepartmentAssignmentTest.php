@@ -35,6 +35,22 @@ class DepartmentAssignmentTest extends TestCase
         $this->assertSame($college->id, $head->refresh()->department_id);
     }
 
+    public function test_department_head_cannot_change_a_college_already_set(): void
+    {
+        $college = $this->college();
+        $other = Department::create(['name' => 'College of Nursing', 'code' => 'CON', 'type' => 'college']);
+        $head = User::factory()->departmentHead()->create(['department_id' => $college->id]);
+
+        $this->actingAs($head)
+            ->patch(route('department-head.college.update'), ['department_id' => $other->id])
+            ->assertForbidden();
+        $this->actingAs($head)
+            ->patch(route('department-head.college.update'), ['department_id' => null])
+            ->assertForbidden();
+
+        $this->assertSame($college->id, $head->refresh()->department_id);
+    }
+
     public function test_department_head_cannot_pick_a_program(): void
     {
         $college = $this->college();
