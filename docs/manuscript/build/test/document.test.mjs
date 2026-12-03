@@ -12,6 +12,8 @@ test('sections appear in Appendix X order', async () => {
     const order = [
         'Corrections to Existing Pages',
         '[NEW — insert after: Approval Sheet]',
+        '[REPLACE — Table 2, Distribution of Respondents, and the paragraph after it]',
+        '[NEW — insert after: Scoring Procedure (Table 3)]',
         '[REPLACE — Validation Board, p. 46]',
         '[REPLACE — Data Dictionary, p. 83]',
         '[NEW — insert after: Entity Relationship Diagram]',
@@ -26,6 +28,7 @@ test('sections appear in Appendix X order', async () => {
         '[NEW — insert after: User Guide]',
         '[NEW — insert after: Conclusion]',
         '[NEW — insert after: Appendices]',
+        '[NEW — insert after: Appendices, as the Unit Testing appendix]',
     ];
     const pos = order.map((s) => text.indexOf(s));
     assert.deepEqual(order.filter((_, i) => pos[i] < 0), []);
@@ -46,12 +49,17 @@ test('cover table counts match the markers in the text', async () => {
 test('no stray placeholders', async () => {
     const text = await fullText();
     assert.doesNotMatch(text, /\b(TBD|TODO|lorem|XXX)\b/i);
-    assert.doesNotMatch(text, /MySQL/i);
+    // The database is PostgreSQL; MySQL may appear only as a skill name in a
+    // screenshot caption (graduates list it as a skill), never as a claim.
+    const prose = text.split('\n').filter((l) => !/^U\d+ — (Action|Result): /.test(l)).join('\n');
+    assert.doesNotMatch(prose, /MySQL/i);
 });
 
 test('table numbers run from 6 without gaps', async () => {
     // Only caption lines: running text also refers to the manuscript's Table 3 and Table 20.
-    const nums = [...(await fullText()).matchAll(/^Table (\d+)$/gm)].map((m) => +m[1]);
+    // Table 2 is a replacement of the manuscript's own Table 2, so it keeps that number;
+    // the survey tables are «RENUMBER» because they sit between existing tables.
+    const nums = [...(await fullText()).matchAll(/^Table (\d+)$/gm)].map((m) => +m[1]).filter((n) => n !== 2);
     assert.ok(nums.length > 50);
     assert.deepEqual(nums, nums.map((_, i) => 6 + i));
 });

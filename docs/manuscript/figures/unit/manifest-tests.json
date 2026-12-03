@@ -1,0 +1,762 @@
+{
+  "U3": {
+    "file": "tests/Feature/Auth/AuthenticationTest.php",
+    "command": "php artisan test tests\\Feature\\Auth\\AuthenticationTest.php --filter=test_users_can_not_authenticate_with_invalid_password",
+    "ranOn": "2026-11-25"
+  },
+  "U55": {
+    "file": "resources/js/Pages/Admin/Skills.test.tsx",
+    "command": "npx vitest run resources/js/Pages/Admin/Skills.test.tsx -t \"shows why an alias was rejected instead of appearing to do nothing\"",
+    "ranOn": "2026-11-25"
+  },
+  "U1": {
+    "file": "tests/Feature/Auth/AuthenticationTest.php",
+    "command": "php artisan test tests\\Feature\\Auth\\AuthenticationTest.php --filter=test_login_screen_can_be_rendered",
+    "ranOn": "2026-11-25"
+  },
+  "U2": {
+    "file": "tests/Feature/Auth/AuthenticationTest.php",
+    "command": "php artisan test tests\\Feature\\Auth\\AuthenticationTest.php --filter=test_users_can_authenticate_using_the_login_screen",
+    "ranOn": "2026-11-25"
+  },
+  "U4": {
+    "file": "tests/Feature/RoleAccessTest.php",
+    "command": "php artisan test tests\\Feature\\RoleAccessTest.php --filter=test_pending_user_is_blocked",
+    "ranOn": "2026-11-25"
+  },
+  "U5": {
+    "file": "tests/Feature/Auth/AuthenticationTest.php",
+    "command": "php artisan test tests\\Feature\\Auth\\AuthenticationTest.php --filter=test_users_can_logout",
+    "ranOn": "2026-11-25"
+  },
+  "U6": {
+    "file": "tests/Feature/Auth/RegistrationTest.php",
+    "command": "php artisan test tests\\Feature\\Auth\\RegistrationTest.php --filter=test_student_registers_active_and_is_logged_in",
+    "ranOn": "2026-11-25"
+  },
+  "U8": {
+    "file": "tests/Feature/Auth/RegistrationTest.php",
+    "command": "php artisan test tests\\Feature\\Auth\\RegistrationTest.php --filter=test_consent_is_required",
+    "ranOn": "2026-11-25"
+  },
+  "U9": {
+    "file": "tests/Feature/Auth/EmailVerificationTest.php",
+    "command": "php artisan test tests\\Feature\\Auth\\EmailVerificationTest.php --filter=test_email_can_be_verified",
+    "ranOn": "2026-11-25"
+  },
+  "U10": {
+    "file": "tests/Feature/Auth/PasswordResetTest.php",
+    "command": "php artisan test tests\\Feature\\Auth\\PasswordResetTest.php --filter=test_reset_password_link_can_be_requested",
+    "ranOn": "2026-11-25"
+  },
+  "U11": {
+    "file": "tests/Feature/Auth/PasswordResetTest.php",
+    "command": "php artisan test tests\\Feature\\Auth\\PasswordResetTest.php --filter=test_password_can_be_reset_with_valid_token",
+    "ranOn": "2026-11-25"
+  },
+  "U12": {
+    "file": "tests/Feature/EmailPrivacyTest.php",
+    "command": "php artisan test tests\\Feature\\EmailPrivacyTest.php --filter=test_password_reset_link_does_not_carry_the_email_address",
+    "ranOn": "2026-11-25"
+  },
+  "U13": {
+    "file": "tests/Feature/Auth/PasswordConfirmationTest.php",
+    "command": "php artisan test tests\\Feature\\Auth\\PasswordConfirmationTest.php --filter=test_password_is_not_confirmed_with_invalid_password",
+    "ranOn": "2026-11-25"
+  },
+  "U14": {
+    "file": "tests/Feature/EmployabilityReportControllerTest.php",
+    "command": "php artisan test tests\\Feature\\EmployabilityReportControllerTest.php --filter=test_alumni_affairs_can_view_the_report",
+    "ranOn": "2026-11-25"
+  },
+  "U15": {
+    "file": "tests/Feature/EmployabilityReportControllerTest.php",
+    "command": "php artisan test tests\\Feature\\EmployabilityReportControllerTest.php --filter=test_college_filter_narrows_the_totals",
+    "ranOn": "2026-11-25"
+  },
+  "U16": {
+    "file": "tests/Feature/EmployabilityReportControllerTest.php",
+    "command": "php artisan test tests\\Feature\\EmployabilityReportControllerTest.php --filter=test_export_streams_a_csv_and_logs_a_report",
+    "ranOn": "2026-11-25"
+  },
+  "U17": {
+    "file": "tests/Feature/ProgramOutcomesControllerTest.php",
+    "command": "php artisan test tests\\Feature\\ProgramOutcomesControllerTest.php --filter=test_department_head_sees_totals_scoped_to_their_college",
+    "ranOn": "2026-11-25"
+  },
+  "U18": {
+    "file": "tests/Feature/Admin/UserControllerTest.php",
+    "command": "php artisan test tests\\Feature\\Admin\\UserControllerTest.php --filter=test_admin_can_list_users",
+    "ranOn": "2026-11-25"
+  },
+  "U19": {
+    "file": "tests/Feature/Admin/UserControllerTest.php",
+    "command": "php artisan test tests\\Feature\\Admin\\UserControllerTest.php --filter=test_admin_can_update_user_status_and_roles",
+    "ranOn": "2026-11-25"
+  },
+  "U20": {
+    "file": "tests/Feature/Admin/UserControllerTest.php",
+    "command": "php artisan test tests\\Feature\\Admin\\UserControllerTest.php --filter=test_admin_can_delete_a_user",
+    "ranOn": "2026-11-25"
+  },
+  "U21": {
+    "file": "tests/Feature/Admin/UserControllerTest.php",
+    "command": "php artisan test tests\\Feature\\Admin\\UserControllerTest.php --filter=test_non_admin_cannot_update_a_user",
+    "ranOn": "2026-11-25"
+  },
+  "U22": {
+    "file": "tests/Feature/Admin/RolePermissionManagementTest.php",
+    "command": "php artisan test tests\\Feature\\Admin\\RolePermissionManagementTest.php --filter=test_admin_can_create_a_custom_role",
+    "ranOn": "2026-11-25"
+  },
+  "U23": {
+    "file": "tests/Feature/Admin/RolePermissionManagementTest.php",
+    "command": "php artisan test tests\\Feature\\Admin\\RolePermissionManagementTest.php --filter=test_admin_can_sync_permissions_on_a_role",
+    "ranOn": "2026-11-25"
+  },
+  "U24": {
+    "file": "tests/Feature/Admin/RolePermissionManagementTest.php",
+    "command": "php artisan test tests\\Feature\\Admin\\RolePermissionManagementTest.php --filter=test_protected_roles_cannot_be_deleted",
+    "ranOn": "2026-11-25"
+  },
+  "U25": {
+    "file": "tests/Feature/Admin/RolePermissionManagementTest.php",
+    "command": "php artisan test tests\\Feature\\Admin\\RolePermissionManagementTest.php --filter=test_non_admin_cannot_view_roles_page",
+    "ranOn": "2026-11-25"
+  },
+  "U26": {
+    "file": "tests/Feature/Admin/DepartmentControllerTest.php",
+    "command": "php artisan test tests\\Feature\\Admin\\DepartmentControllerTest.php --filter=test_admin_sees_each_college_with_its_programs",
+    "ranOn": "2026-11-25"
+  },
+  "U27": {
+    "file": "tests/Feature/Admin/DepartmentControllerTest.php",
+    "command": "php artisan test tests\\Feature\\Admin\\DepartmentControllerTest.php --filter=test_adding_a_college_stores_a_tidy_uppercase_code_and_is_audited",
+    "ranOn": "2026-11-25"
+  },
+  "U28": {
+    "file": "tests/Feature/Admin/DepartmentControllerTest.php",
+    "command": "php artisan test tests\\Feature\\Admin\\DepartmentControllerTest.php --filter=test_a_program_must_belong_to_a_college",
+    "ranOn": "2026-11-25"
+  },
+  "U29": {
+    "file": "tests/Feature/Admin/DepartmentControllerTest.php",
+    "command": "php artisan test tests\\Feature\\Admin\\DepartmentControllerTest.php --filter=test_renaming_a_college_is_saved",
+    "ranOn": "2026-11-25"
+  },
+  "U30": {
+    "file": "tests/Feature/Admin/DepartmentControllerTest.php",
+    "command": "php artisan test tests\\Feature\\Admin\\DepartmentControllerTest.php --filter=test_a_college_that_still_has_programs_cannot_be_deleted",
+    "ranOn": "2026-11-25"
+  },
+  "U31": {
+    "file": "tests/Feature/Admin/DepartmentControllerTest.php",
+    "command": "php artisan test tests\\Feature\\Admin\\DepartmentControllerTest.php --filter=test_an_empty_program_can_be_deleted",
+    "ranOn": "2026-11-25"
+  },
+  "U32": {
+    "file": "tests/Feature/Admin/DepartmentControllerTest.php",
+    "command": "php artisan test tests\\Feature\\Admin\\DepartmentControllerTest.php --filter=test_only_administrators_can_manage_colleges",
+    "ranOn": "2026-11-25"
+  },
+  "U33": {
+    "file": "tests/Feature/Admin/JobModerationControllerTest.php",
+    "command": "php artisan test tests\\Feature\\Admin\\JobModerationControllerTest.php --filter=test_admin_can_list_postings_from_every_partner",
+    "ranOn": "2026-11-25"
+  },
+  "U34": {
+    "file": "tests/Feature/Admin/JobModerationControllerTest.php",
+    "command": "php artisan test tests\\Feature\\Admin\\JobModerationControllerTest.php --filter=test_admin_can_close_and_reopen_any_posting",
+    "ranOn": "2026-11-25"
+  },
+  "U35": {
+    "file": "tests/Feature/Admin/JobModerationControllerTest.php",
+    "command": "php artisan test tests\\Feature\\Admin\\JobModerationControllerTest.php --filter=test_admin_can_remove_any_posting",
+    "ranOn": "2026-11-25"
+  },
+  "U36": {
+    "file": "tests/Feature/Admin/JobModerationControllerTest.php",
+    "command": "php artisan test tests\\Feature\\Admin\\JobModerationControllerTest.php --filter=test_partner_owning_the_posting_still_cannot_reach_admin_moderation_routes",
+    "ranOn": "2026-11-25"
+  },
+  "U37": {
+    "file": "tests/Feature/Admin/AuditLogControllerTest.php",
+    "command": "php artisan test tests\\Feature\\Admin\\AuditLogControllerTest.php --filter=test_login_and_logout_are_recorded",
+    "ranOn": "2026-11-25"
+  },
+  "U38": {
+    "file": "tests/Feature/Admin/AuditLogControllerTest.php",
+    "command": "php artisan test tests\\Feature\\Admin\\AuditLogControllerTest.php --filter=test_failed_login_is_recorded",
+    "ranOn": "2026-11-25"
+  },
+  "U39": {
+    "file": "tests/Feature/Admin/AuditLogControllerTest.php",
+    "command": "php artisan test tests\\Feature\\Admin\\AuditLogControllerTest.php --filter=test_admin_can_view_and_search_logs",
+    "ranOn": "2026-11-25"
+  },
+  "U40": {
+    "file": "tests/Feature/Admin/AuditLogControllerTest.php",
+    "command": "php artisan test tests\\Feature\\Admin\\AuditLogControllerTest.php --filter=test_non_admin_cannot_view_audit_logs",
+    "ranOn": "2026-11-25"
+  },
+  "U41": {
+    "file": "tests/Feature/Admin/BackupControllerTest.php",
+    "command": "php artisan test tests\\Feature\\Admin\\BackupControllerTest.php --filter=test_index_lists_existing_backup_files",
+    "ranOn": "2026-11-25"
+  },
+  "U42": {
+    "file": "tests/Feature/Admin/BackupControllerTest.php",
+    "command": "php artisan test tests\\Feature\\Admin\\BackupControllerTest.php --filter=test_admin_can_download_a_backup",
+    "ranOn": "2026-11-25"
+  },
+  "U43": {
+    "file": "tests/Feature/Admin/BackupControllerTest.php",
+    "command": "php artisan test tests\\Feature\\Admin\\BackupControllerTest.php --filter=test_download_rejects_a_path_outside_the_backups_directory",
+    "ranOn": "2026-11-25"
+  },
+  "U44": {
+    "file": "tests/Feature/Admin/BackupControllerTest.php",
+    "command": "php artisan test tests\\Feature\\Admin\\BackupControllerTest.php --filter=test_store_logs_a_failure_when_the_backup_command_fails",
+    "ranOn": "2026-11-25"
+  },
+  "U45": {
+    "file": "tests/Feature/Admin/PlatformStatusControllerTest.php",
+    "command": "php artisan test tests\\Feature\\Admin\\PlatformStatusControllerTest.php --filter=test_admin_sees_queue_and_failed_job_counts",
+    "ranOn": "2026-11-25"
+  },
+  "U46": {
+    "file": "tests/Feature/Admin/PlatformStatusControllerTest.php",
+    "command": "php artisan test tests\\Feature\\Admin\\PlatformStatusControllerTest.php --filter=test_embedding_and_scoring_success_rates_are_computed",
+    "ranOn": "2026-11-25"
+  },
+  "U47": {
+    "file": "tests/Feature/Admin/PlatformStatusControllerTest.php",
+    "command": "php artisan test tests\\Feature\\Admin\\PlatformStatusControllerTest.php --filter=test_a_backlog_with_no_consumer_is_reported_as_stalled",
+    "ranOn": "2026-11-25"
+  },
+  "U48": {
+    "file": "tests/Feature/Admin/PlatformStatusControllerTest.php",
+    "command": "php artisan test tests\\Feature\\Admin\\PlatformStatusControllerTest.php --filter=test_non_admin_is_forbidden",
+    "ranOn": "2026-11-25"
+  },
+  "U49": {
+    "file": "tests/Feature/Admin/SystemSettingControllerTest.php",
+    "command": "php artisan test tests\\Feature\\Admin\\SystemSettingControllerTest.php --filter=test_admin_can_update_settings",
+    "ranOn": "2026-11-25"
+  },
+  "U50": {
+    "file": "tests/Feature/Admin/SystemSettingControllerTest.php",
+    "command": "php artisan test tests\\Feature\\Admin\\SystemSettingControllerTest.php --filter=test_invalid_support_email_is_rejected",
+    "ranOn": "2026-11-25"
+  },
+  "U51": {
+    "file": "tests/Feature/Admin/SystemSettingControllerTest.php",
+    "command": "php artisan test tests\\Feature\\Admin\\SystemSettingControllerTest.php --filter=test_fit_score_threshold_must_be_between_0_and_100",
+    "ranOn": "2026-11-25"
+  },
+  "U52": {
+    "file": "tests/Feature/Admin/SystemSettingControllerTest.php",
+    "command": "php artisan test tests\\Feature\\Admin\\SystemSettingControllerTest.php --filter=test_non_admin_cannot_view_or_update_settings",
+    "ranOn": "2026-11-25"
+  },
+  "U53": {
+    "file": "tests/Feature/Admin/SkillTaxonomyControllerTest.php",
+    "command": "php artisan test tests\\Feature\\Admin\\SkillTaxonomyControllerTest.php --filter=test_admin_can_add_an_alias",
+    "ranOn": "2026-11-25"
+  },
+  "U54": {
+    "file": "tests/Feature/Admin/SkillTaxonomyControllerTest.php",
+    "command": "php artisan test tests\\Feature\\Admin\\SkillTaxonomyControllerTest.php --filter=test_alias_cannot_shadow_an_existing_skill",
+    "ranOn": "2026-11-25"
+  },
+  "U56": {
+    "file": "tests/Feature/Admin/SkillTaxonomyControllerTest.php",
+    "command": "php artisan test tests\\Feature\\Admin\\SkillTaxonomyControllerTest.php --filter=test_alumni_cannot_view_the_skill_taxonomy",
+    "ranOn": "2026-11-25"
+  },
+  "U57": {
+    "file": "tests/Feature/GraduateProfileUpdateTest.php",
+    "command": "php artisan test tests\\Feature\\GraduateProfileUpdateTest.php --filter=test_profile_update_stores_the_program_and_syncs_its_name",
+    "ranOn": "2026-11-25"
+  },
+  "U58": {
+    "file": "tests/Feature/GraduateProfileUpdateTest.php",
+    "command": "php artisan test tests\\Feature\\GraduateProfileUpdateTest.php --filter=test_profile_update_rejects_a_program_from_another_college",
+    "ranOn": "2026-11-25"
+  },
+  "U59": {
+    "file": "tests/Feature/GraduateProfileUpdateTest.php",
+    "command": "php artisan test tests\\Feature\\GraduateProfileUpdateTest.php --filter=test_profile_update_ignores_protected_fields",
+    "ranOn": "2026-11-25"
+  },
+  "U60": {
+    "file": "tests/Feature/SkillSuggestionTest.php",
+    "command": "php artisan test tests\\Feature\\SkillSuggestionTest.php --filter=test_store_valid_skill_creates_and_attaches",
+    "ranOn": "2026-11-25"
+  },
+  "U61": {
+    "file": "resources/js/Components/SkillCategoryPicker.test.tsx",
+    "command": "npx vitest run resources/js/Components/SkillCategoryPicker.test.tsx -t \"survives every category being toggled twice\"",
+    "ranOn": "2026-11-25"
+  },
+  "U62": {
+    "file": "tests/Feature/ResumeControllerTest.php",
+    "command": "php artisan test tests\\Feature\\ResumeControllerTest.php --filter=test_uploading_a_resume_dispatches_the_embedding_job",
+    "ranOn": "2026-11-25"
+  },
+  "U63": {
+    "file": "tests/Feature/ResumeControllerTest.php",
+    "command": "php artisan test tests\\Feature\\ResumeControllerTest.php --filter=test_first_uploaded_resume_is_marked_primary_and_subsequent_are_not",
+    "ranOn": "2026-11-25"
+  },
+  "U64": {
+    "file": "tests/Feature/ResumeUploadTest.php",
+    "command": "php artisan test tests\\Feature\\ResumeUploadTest.php --filter=test_an_image_renamed_as_pdf_is_rejected",
+    "ranOn": "2026-11-25"
+  },
+  "U65": {
+    "file": "tests/Feature/ResumeBuilderControllerTest.php",
+    "command": "php artisan test tests\\Feature\\ResumeBuilderControllerTest.php --filter=test_building_from_a_populated_profile_creates_a_primary_built_resume",
+    "ranOn": "2026-11-25"
+  },
+  "U66": {
+    "file": "tests/Feature/ResumeControllerTest.php",
+    "command": "php artisan test tests\\Feature\\ResumeControllerTest.php --filter=test_a_user_cannot_delete_another_users_resume",
+    "ranOn": "2026-11-25"
+  },
+  "U67": {
+    "file": "tests/Feature/JobRecommendationControllerTest.php",
+    "command": "php artisan test tests\\Feature\\JobRecommendationControllerTest.php --filter=test_alumni_sees_their_ranked_matches_ordered_by_fit_score",
+    "ranOn": "2026-11-25"
+  },
+  "U68": {
+    "file": "tests/Feature/JobRecommendationControllerTest.php",
+    "command": "php artisan test tests\\Feature\\JobRecommendationControllerTest.php --filter=test_matches_below_the_admin_configured_threshold_are_hidden",
+    "ranOn": "2026-11-25"
+  },
+  "U69": {
+    "file": "tests/Feature/ResumeAnalysisTest.php",
+    "command": "php artisan test tests\\Feature\\ResumeAnalysisTest.php --filter=test_flags_profile_skill_missing_from_resume",
+    "ranOn": "2026-11-25"
+  },
+  "U70": {
+    "file": "tests/Feature/MatchFeedbackControllerTest.php",
+    "command": "php artisan test tests\\Feature\\MatchFeedbackControllerTest.php --filter=test_graduate_can_rate_their_own_match_as_helpful",
+    "ranOn": "2026-11-25"
+  },
+  "U71": {
+    "file": "tests/Unit/AI/AiManagerTest.php",
+    "command": "php artisan test tests\\Unit\\AI\\AiManagerTest.php --filter=test_scoring_falls_back_when_the_primary_provider_returns_null",
+    "ranOn": "2026-11-25"
+  },
+  "U72": {
+    "file": "tests/Feature/JobPostingControllerTest.php",
+    "command": "php artisan test tests\\Feature\\JobPostingControllerTest.php --filter=test_alumni_can_apply_for_a_job",
+    "ranOn": "2026-11-25"
+  },
+  "U73": {
+    "file": "tests/Feature/JobPostingControllerTest.php",
+    "command": "php artisan test tests\\Feature\\JobPostingControllerTest.php --filter=test_alumni_cannot_apply_twice",
+    "ranOn": "2026-11-25"
+  },
+  "U74": {
+    "file": "tests/Feature/AccessControlHardeningTest.php",
+    "command": "php artisan test tests\\Feature\\AccessControlHardeningTest.php --filter=test_a_closed_posting_cannot_collect_new_applications",
+    "ranOn": "2026-11-25"
+  },
+  "U75": {
+    "file": "tests/Feature/ApplicationsIndexTest.php",
+    "command": "php artisan test tests\\Feature\\ApplicationsIndexTest.php --filter=test_applicant_can_withdraw_a_pending_application",
+    "ranOn": "2026-11-25"
+  },
+  "U76": {
+    "file": "tests/Feature/CareerReadinessControllerTest.php",
+    "command": "php artisan test tests\\Feature\\CareerReadinessControllerTest.php --filter=test_student_sees_their_score_and_band_after_submitting",
+    "ranOn": "2026-11-25"
+  },
+  "U77": {
+    "file": "tests/Feature/CareerReadinessControllerTest.php",
+    "command": "php artisan test tests\\Feature\\CareerReadinessControllerTest.php --filter=test_low_ratings_produce_needs_improvement_band",
+    "ranOn": "2026-11-25"
+  },
+  "U78": {
+    "file": "tests/Feature/CareerReadinessControllerTest.php",
+    "command": "php artisan test tests\\Feature\\CareerReadinessControllerTest.php --filter=test_sao_sees_aggregate_distribution_across_respondents",
+    "ranOn": "2026-11-25"
+  },
+  "U79": {
+    "file": "tests/Feature/CareerReadinessControllerTest.php",
+    "command": "php artisan test tests\\Feature\\CareerReadinessControllerTest.php --filter=test_industry_partner_cannot_access_career_readiness",
+    "ranOn": "2026-11-25"
+  },
+  "U80": {
+    "file": "tests/Feature/GraduateProfileUpdateTest.php",
+    "command": "php artisan test tests\\Feature\\GraduateProfileUpdateTest.php --filter=test_alumni_can_update_employment_status_and_relocation",
+    "ranOn": "2026-11-25"
+  },
+  "U81": {
+    "file": "tests/Feature/GraduateProfileUpdateTest.php",
+    "command": "php artisan test tests\\Feature\\GraduateProfileUpdateTest.php --filter=test_a_graduate_attached_to_a_program_can_save_their_profile",
+    "ranOn": "2026-11-25"
+  },
+  "U82": {
+    "file": "tests/Feature/GraduateProfileUpdateTest.php",
+    "command": "php artisan test tests\\Feature\\GraduateProfileUpdateTest.php --filter=test_profile_update_persists_a_college_on_its_own",
+    "ranOn": "2026-11-25"
+  },
+  "U83": {
+    "file": "tests/Feature/SurveyControllerTest.php",
+    "command": "php artisan test tests\\Feature\\SurveyControllerTest.php --filter=test_alumni_affairs_can_create_a_survey",
+    "ranOn": "2026-11-25"
+  },
+  "U84": {
+    "file": "tests/Feature/SurveyControllerTest.php",
+    "command": "php artisan test tests\\Feature\\SurveyControllerTest.php --filter=test_alumni_cannot_create_a_survey",
+    "ranOn": "2026-11-25"
+  },
+  "U85": {
+    "file": "tests/Feature/SurveyControllerTest.php",
+    "command": "php artisan test tests\\Feature\\SurveyControllerTest.php --filter=test_alumni_can_submit_a_survey_response",
+    "ranOn": "2026-11-25"
+  },
+  "U86": {
+    "file": "tests/Feature/SurveyControllerTest.php",
+    "command": "php artisan test tests\\Feature\\SurveyControllerTest.php --filter=test_closed_survey_returns_error",
+    "ranOn": "2026-11-25"
+  },
+  "U87": {
+    "file": "tests/Feature/SurveyDistributionTest.php",
+    "command": "php artisan test tests\\Feature\\SurveyDistributionTest.php --filter=test_role_targeted_survey_is_hidden_from_other_roles",
+    "ranOn": "2026-11-25"
+  },
+  "U88": {
+    "file": "tests/Feature/CareerProgressionControllerTest.php",
+    "command": "php artisan test tests\\Feature\\CareerProgressionControllerTest.php --filter=test_employment_records_are_returned_current_and_most_recent_first",
+    "ranOn": "2026-11-25"
+  },
+  "U89": {
+    "file": "tests/Feature/CareerProgressionControllerTest.php",
+    "command": "php artisan test tests\\Feature\\CareerProgressionControllerTest.php --filter=test_graduate_does_not_see_another_graduates_employment_records",
+    "ranOn": "2026-11-25"
+  },
+  "U90": {
+    "file": "tests/Feature/CareerProgressionControllerTest.php",
+    "command": "php artisan test tests\\Feature\\CareerProgressionControllerTest.php --filter=test_industry_partner_is_forbidden",
+    "ranOn": "2026-11-25"
+  },
+  "U91": {
+    "file": "tests/Feature/NotificationTest.php",
+    "command": "php artisan test tests\\Feature\\NotificationTest.php --filter=test_notifications_page_loads_and_marks_all_read",
+    "ranOn": "2026-11-25"
+  },
+  "U92": {
+    "file": "tests/Feature/SettingsControllerTest.php",
+    "command": "php artisan test tests\\Feature\\SettingsControllerTest.php --filter=test_disabling_a_category_suppresses_that_notification",
+    "ranOn": "2026-11-25"
+  },
+  "U93": {
+    "file": "tests/Feature/EmailPrivacyTest.php",
+    "command": "php artisan test tests\\Feature\\EmailPrivacyTest.php --filter=test_application_received_email_does_not_name_the_applicant",
+    "ranOn": "2026-11-25"
+  },
+  "U94": {
+    "file": "tests/Feature/GraduateRecordOwnershipTest.php",
+    "command": "php artisan test tests\\Feature\\GraduateRecordOwnershipTest.php --filter=test_a_graduate_can_add_update_and_remove_their_own_employment",
+    "ranOn": "2026-11-25"
+  },
+  "U95": {
+    "file": "tests/Feature/GraduateRecordOwnershipTest.php",
+    "command": "php artisan test tests\\Feature\\GraduateRecordOwnershipTest.php --filter=test_a_graduate_cannot_update_another_graduates_employment",
+    "ranOn": "2026-11-25"
+  },
+  "U96": {
+    "file": "tests/Feature/GraduateRecordOwnershipTest.php",
+    "command": "php artisan test tests\\Feature\\GraduateRecordOwnershipTest.php --filter=test_employment_requires_a_company_and_job_title",
+    "ranOn": "2026-11-25"
+  },
+  "U97": {
+    "file": "resources/js/Pages/Graduate/ProfileEditRecords.test.tsx",
+    "command": "npx vitest run resources/js/Pages/Graduate/ProfileEditRecords.test.tsx -t \"shows why an employment record was rejected\"",
+    "ranOn": "2026-11-25"
+  },
+  "U98": {
+    "file": "tests/Feature/JobPostingControllerTest.php",
+    "command": "php artisan test tests\\Feature\\JobPostingControllerTest.php --filter=test_industry_partner_can_create_a_posting",
+    "ranOn": "2026-11-25"
+  },
+  "U99": {
+    "file": "tests/Feature/JobPostingControllerTest.php",
+    "command": "php artisan test tests\\Feature\\JobPostingControllerTest.php --filter=test_industry_partner_cannot_update_another_partners_posting",
+    "ranOn": "2026-11-25"
+  },
+  "U100": {
+    "file": "tests/Feature/JobPostingControllerTest.php",
+    "command": "php artisan test tests\\Feature\\JobPostingControllerTest.php --filter=test_closed_postings_do_not_appear_on_job_board",
+    "ranOn": "2026-11-25"
+  },
+  "U101": {
+    "file": "tests/Feature/JobAssistTest.php",
+    "command": "php artisan test tests\\Feature\\JobAssistTest.php --filter=test_title_suggestions",
+    "ranOn": "2026-11-25"
+  },
+  "U102": {
+    "file": "tests/Feature/JobAssistTest.php",
+    "command": "php artisan test tests\\Feature\\JobAssistTest.php --filter=test_generation_unavailable_without_ai_key",
+    "ranOn": "2026-11-25"
+  },
+  "U103": {
+    "file": "tests/Feature/CandidateViewTest.php",
+    "command": "php artisan test tests\\Feature\\CandidateViewTest.php --filter=test_partner_can_view_a_candidate_profile",
+    "ranOn": "2026-11-25"
+  },
+  "U104": {
+    "file": "tests/Feature/CandidateViewTest.php",
+    "command": "php artisan test tests\\Feature\\CandidateViewTest.php --filter=test_partner_cannot_stream_the_resume_of_a_non_applicant",
+    "ranOn": "2026-11-25"
+  },
+  "U105": {
+    "file": "tests/Feature/CandidateMatchControllerTest.php",
+    "command": "php artisan test tests\\Feature\\CandidateMatchControllerTest.php --filter=test_the_owning_partner_sees_ranked_candidates",
+    "ranOn": "2026-11-25"
+  },
+  "U106": {
+    "file": "tests/Feature/EmployerFeedbackControllerTest.php",
+    "command": "php artisan test tests\\Feature\\EmployerFeedbackControllerTest.php --filter=test_feedback_is_rejected_before_a_hiring_decision",
+    "ranOn": "2026-11-25"
+  },
+  "U107": {
+    "file": "tests/Feature/ClearanceControllerTest.php",
+    "command": "php artisan test tests\\Feature\\ClearanceControllerTest.php --filter=test_sao_can_mark_an_office_cleared_for_a_specific_graduate",
+    "ranOn": "2026-11-25"
+  },
+  "U108": {
+    "file": "tests/Feature/ClearanceControllerTest.php",
+    "command": "php artisan test tests\\Feature\\ClearanceControllerTest.php --filter=test_alumni_cannot_update_clearance",
+    "ranOn": "2026-11-25"
+  },
+  "U109": {
+    "file": "tests/Feature/StudentCaseControllerTest.php",
+    "command": "php artisan test tests\\Feature\\StudentCaseControllerTest.php --filter=test_student_can_file_a_concern",
+    "ranOn": "2026-11-25"
+  },
+  "U110": {
+    "file": "tests/Feature/ScholarshipControllerTest.php",
+    "command": "php artisan test tests\\Feature\\ScholarshipControllerTest.php --filter=test_sao_can_add_and_remove_a_recipient",
+    "ranOn": "2026-11-25"
+  },
+  "U111": {
+    "file": "tests/Feature/DepartmentAssignmentTest.php",
+    "command": "php artisan test tests\\Feature\\DepartmentAssignmentTest.php --filter=test_department_head_can_set_their_college",
+    "ranOn": "2026-11-25"
+  },
+  "U112": {
+    "file": "tests/Feature/DepartmentAssignmentTest.php",
+    "command": "php artisan test tests\\Feature\\DepartmentAssignmentTest.php --filter=test_department_head_cannot_pick_a_program",
+    "ranOn": "2026-11-25"
+  },
+  "U113": {
+    "file": "tests/Feature/DepartmentAssignmentTest.php",
+    "command": "php artisan test tests\\Feature\\DepartmentAssignmentTest.php --filter=test_admin_can_assign_a_users_college",
+    "ranOn": "2026-11-25"
+  },
+  "U114": {
+    "file": "tests/Feature/DashboardRoutingTest.php",
+    "command": "php artisan test tests\\Feature\\DashboardRoutingTest.php --filter=test_admin_sees_admin_dashboard",
+    "ranOn": "2026-11-25"
+  },
+  "U115": {
+    "file": "tests/Feature/DashboardRoutingTest.php",
+    "command": "php artisan test tests\\Feature\\DashboardRoutingTest.php --filter=test_student_sees_student_dashboard",
+    "ranOn": "2026-11-25"
+  },
+  "U116": {
+    "file": "tests/Feature/DashboardStatsTest.php",
+    "command": "php artisan test tests\\Feature\\DashboardStatsTest.php --filter=test_industry_partner_dashboard_counts_their_open_postings",
+    "ranOn": "2026-11-25"
+  },
+  "U117": {
+    "file": "tests/Feature/TalentSearchTest.php",
+    "command": "php artisan test tests\\Feature\\TalentSearchTest.php --filter=test_partner_can_open_talent_search",
+    "ranOn": "2026-11-25"
+  },
+  "U118": {
+    "file": "tests/Feature/TalentSearchTest.php",
+    "command": "php artisan test tests\\Feature\\TalentSearchTest.php --filter=test_search_filters_by_skill",
+    "ranOn": "2026-11-25"
+  },
+  "U119": {
+    "file": "tests/Feature/TalentSearchTest.php",
+    "command": "php artisan test tests\\Feature\\TalentSearchTest.php --filter=test_with_resume_filter_excludes_candidates_without_one",
+    "ranOn": "2026-11-25"
+  },
+  "U120": {
+    "file": "tests/Feature/TalentSearchTest.php",
+    "command": "php artisan test tests\\Feature\\TalentSearchTest.php --filter=test_graduate_without_permission_is_forbidden",
+    "ranOn": "2026-11-25"
+  },
+  "U121": {
+    "file": "tests/Feature/SkillGapControllerTest.php",
+    "command": "php artisan test tests\\Feature\\SkillGapControllerTest.php --filter=test_gaps_and_strengths_are_ranked_by_frequency_across_matches",
+    "ranOn": "2026-11-25"
+  },
+  "U122": {
+    "file": "tests/Feature/SkillGapControllerTest.php",
+    "command": "php artisan test tests\\Feature\\SkillGapControllerTest.php --filter=test_only_open_postings_count_toward_the_analysis",
+    "ranOn": "2026-11-25"
+  },
+  "U123": {
+    "file": "tests/Feature/SkillGapControllerTest.php",
+    "command": "php artisan test tests\\Feature\\SkillGapControllerTest.php --filter=test_gaps_include_recommended_learning_resources",
+    "ranOn": "2026-11-25"
+  },
+  "U124": {
+    "file": "tests/Feature/SkillGapControllerTest.php",
+    "command": "php artisan test tests\\Feature\\SkillGapControllerTest.php --filter=test_industry_partner_is_forbidden",
+    "ranOn": "2026-11-25"
+  },
+  "U125": {
+    "file": "tests/Feature/LearningResourceControllerTest.php",
+    "command": "php artisan test tests\\Feature\\LearningResourceControllerTest.php --filter=test_manager_can_create_a_resource_with_skills",
+    "ranOn": "2026-11-25"
+  },
+  "U126": {
+    "file": "tests/Feature/LearningResourceControllerTest.php",
+    "command": "php artisan test tests\\Feature\\LearningResourceControllerTest.php --filter=test_student_sees_general_and_own_department_resources_only",
+    "ranOn": "2026-11-25"
+  },
+  "U127": {
+    "file": "tests/Feature/LearningResourceControllerTest.php",
+    "command": "php artisan test tests\\Feature\\LearningResourceControllerTest.php --filter=test_student_cannot_create_a_resource",
+    "ranOn": "2026-11-25"
+  },
+  "U128": {
+    "file": "tests/Feature/LearningResourceControllerTest.php",
+    "command": "php artisan test tests\\Feature\\LearningResourceControllerTest.php --filter=test_manager_can_delete_a_resource",
+    "ranOn": "2026-11-25"
+  },
+  "U129": {
+    "file": "tests/Feature/AnnouncementControllerTest.php",
+    "command": "php artisan test tests\\Feature\\AnnouncementControllerTest.php --filter=test_publishing_notifies_the_targeted_audience_only",
+    "ranOn": "2026-11-25"
+  },
+  "U130": {
+    "file": "tests/Feature/AnnouncementControllerTest.php",
+    "command": "php artisan test tests\\Feature\\AnnouncementControllerTest.php --filter=test_draft_does_not_notify_anyone",
+    "ranOn": "2026-11-25"
+  },
+  "U131": {
+    "file": "tests/Feature/AnnouncementControllerTest.php",
+    "command": "php artisan test tests\\Feature\\AnnouncementControllerTest.php --filter=test_alumni_cannot_manage_announcements",
+    "ranOn": "2026-11-25"
+  },
+  "U132": {
+    "file": "tests/Feature/AnnouncementControllerTest.php",
+    "command": "php artisan test tests\\Feature\\AnnouncementControllerTest.php --filter=test_admin_can_delete_an_announcement",
+    "ranOn": "2026-11-25"
+  },
+  "U133": {
+    "file": "tests/Feature/EventControllerTest.php",
+    "command": "php artisan test tests\\Feature\\EventControllerTest.php --filter=test_alumni_affairs_can_create_an_event",
+    "ranOn": "2026-11-25"
+  },
+  "U134": {
+    "file": "tests/Feature/EventControllerTest.php",
+    "command": "php artisan test tests\\Feature\\EventControllerTest.php --filter=test_alumni_cannot_create_an_event",
+    "ranOn": "2026-11-25"
+  },
+  "U135": {
+    "file": "tests/Feature/EventControllerTest.php",
+    "command": "php artisan test tests\\Feature\\EventControllerTest.php --filter=test_rsvp_is_rejected_once_event_is_at_capacity",
+    "ranOn": "2026-11-25"
+  },
+  "U136": {
+    "file": "tests/Feature/AccessControlHardeningTest.php",
+    "command": "php artisan test tests\\Feature\\AccessControlHardeningTest.php --filter=test_a_draft_event_cannot_collect_rsvps",
+    "ranOn": "2026-11-25"
+  },
+  "U137": {
+    "file": "tests/Feature/CommunityControllerTest.php",
+    "command": "php artisan test tests\\Feature\\CommunityControllerTest.php --filter=test_alumni_can_post_and_comment",
+    "ranOn": "2026-11-25"
+  },
+  "U138": {
+    "file": "tests/Feature/CommunityControllerTest.php",
+    "command": "php artisan test tests\\Feature\\CommunityControllerTest.php --filter=test_student_cannot_participate_in_the_community",
+    "ranOn": "2026-11-25"
+  },
+  "U139": {
+    "file": "tests/Feature/CommunityControllerTest.php",
+    "command": "php artisan test tests\\Feature\\CommunityControllerTest.php --filter=test_author_can_delete_their_own_post_but_not_someone_elses",
+    "ranOn": "2026-11-25"
+  },
+  "U140": {
+    "file": "tests/Feature/CommunityControllerTest.php",
+    "command": "php artisan test tests\\Feature\\CommunityControllerTest.php --filter=test_aao_can_moderate_delete_anyones_post_and_comment",
+    "ranOn": "2026-11-25"
+  },
+  "U141": {
+    "file": "tests/Feature/MessageControllerTest.php",
+    "command": "php artisan test tests\\Feature\\MessageControllerTest.php --filter=test_graduate_can_start_a_conversation_with_staff",
+    "ranOn": "2026-11-25"
+  },
+  "U142": {
+    "file": "tests/Feature/MessageControllerTest.php",
+    "command": "php artisan test tests\\Feature\\MessageControllerTest.php --filter=test_graduate_cannot_message_a_partner_they_never_applied_to",
+    "ranOn": "2026-11-25"
+  },
+  "U143": {
+    "file": "tests/Feature/MessageControllerTest.php",
+    "command": "php artisan test tests\\Feature\\MessageControllerTest.php --filter=test_non_participant_cannot_view_or_send_to_a_conversation",
+    "ranOn": "2026-11-25"
+  },
+  "U144": {
+    "file": "tests/Feature/MessageControllerTest.php",
+    "command": "php artisan test tests\\Feature\\MessageControllerTest.php --filter=test_unread_is_true_until_the_recipient_opens_the_conversation",
+    "ranOn": "2026-11-25"
+  },
+  "U145": {
+    "file": "tests/Feature/GlobalSearchTest.php",
+    "command": "php artisan test tests\\Feature\\GlobalSearchTest.php --filter=test_short_queries_return_no_results",
+    "ranOn": "2026-11-25"
+  },
+  "U146": {
+    "file": "tests/Feature/GlobalSearchTest.php",
+    "command": "php artisan test tests\\Feature\\GlobalSearchTest.php --filter=test_admin_can_find_user_accounts",
+    "ranOn": "2026-11-25"
+  },
+  "U147": {
+    "file": "tests/Feature/GlobalSearchTest.php",
+    "command": "php artisan test tests\\Feature\\GlobalSearchTest.php --filter=test_graduate_cannot_search_user_accounts",
+    "ranOn": "2026-11-25"
+  },
+  "U148": {
+    "file": "resources/js/Components/GlobalSearch.test.tsx",
+    "command": "npx vitest run resources/js/Components/GlobalSearch.test.tsx -t \"shows results for the query the user ended on, not an earlier one\"",
+    "ranOn": "2026-11-25"
+  },
+  "U149": {
+    "file": "tests/Feature/AccountDataExportControllerTest.php",
+    "command": "php artisan test tests\\Feature\\AccountDataExportControllerTest.php --filter=test_authenticated_user_can_export_their_own_data",
+    "ranOn": "2026-11-25"
+  },
+  "U150": {
+    "file": "tests/Feature/AccountDataExportControllerTest.php",
+    "command": "php artisan test tests\\Feature\\AccountDataExportControllerTest.php --filter=test_export_does_not_include_another_users_data",
+    "ranOn": "2026-11-25"
+  },
+  "U151": {
+    "file": "tests/Feature/SettingsControllerTest.php",
+    "command": "php artisan test tests\\Feature\\SettingsControllerTest.php --filter=test_user_can_save_notification_preferences",
+    "ranOn": "2026-11-25"
+  },
+  "U152": {
+    "file": "tests/Feature/Auth/PasswordUpdateTest.php",
+    "command": "php artisan test tests\\Feature\\Auth\\PasswordUpdateTest.php --filter=test_correct_password_must_be_provided_to_update_password",
+    "ranOn": "2026-11-25"
+  },
+  "U7": {
+    "file": "tests/Feature/Auth/RegistrationTest.php",
+    "command": "php artisan test tests\\Feature\\Auth\\RegistrationTest.php --filter=\"test_staff_and_employer_roles_are_pending_and_not_logged_in@industry partner\"",
+    "ranOn": "2026-11-25"
+  }
+}

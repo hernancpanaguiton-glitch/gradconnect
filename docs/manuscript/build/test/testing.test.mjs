@@ -2,7 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { assertFreshReport, assertSafeToRunTests } from '../extract/run-tests.mjs';
 import { readJunit } from '../lib/junit.mjs';
-import { buildTestingSection, testingSection } from '../sections/testing.mjs';
+import { buildTestingSection, testingSection, unitCaseRecords, unitTestingAppendixSection } from '../sections/testing.mjs';
 import { buildDocument } from '../build.mjs';
 import { docxXml, formatDate, load, plainText, read } from './helpers.mjs';
 
@@ -92,8 +92,8 @@ test('rows claim no more than their tests check (final review findings)', () => 
     const byId = Object.fromEntries([...load('unit-cases.json'), ...load('integration-cases.json')].map((c) => [c.id, c]));
     assert.doesNotMatch(byId.U18.expected, /All accounts are listed/);
     assert.doesNotMatch(byId.U23.expected, /exactly/);
-    assert.match(byId.U84.description, /Mark all as read/);
-    assert.equal(byId.U70.expected, 'The band reads "Needs Improvement"');
+    assert.match(byId.U91.description, /Mark all as read/);
+    assert.equal(byId.U77.expected, 'The band reads "Needs Improvement"');
     assert.doesNotMatch(byId.I4.process, /saved posting/i);
     assert.doesNotMatch(byId.I17.process, /answers they created/);
 });
@@ -109,6 +109,24 @@ test('the required integration flows are covered', () => {
 });
 
 test('modules with no automated test are named, not hidden', async () => {
-    const lines = plainText(await docxXml(await buildDocument([testingSection]))).split('\n');
-    assert.ok(lines.some((l) => /no automated test/i.test(l) && l.includes('Colleges and Programs')));
+    const tested = new Set(load('unit-cases.json').map((c) => c.module));
+    const untested = load('modules.json').map((m) => m.module).filter((m) => !tested.has(m));
+    const text = plainText(await docxXml(await buildDocument([testingSection])));
+    if (untested.length) for (const m of untested) assert.ok(text.includes(m), m);
+    else assert.ok(text.includes('Every module has at least one automated test.'));
+});
+
+test('every unit case names its proponent, as in the reference manuscript', () => {
+    const records = unitCaseRecords();
+    const proponents = new Set(load('modules.json').map((m) => m.owner).filter(Boolean));
+    for (const r of records) assert.ok(proponents.has(r.proponent), `${r.id}: ${r.proponent}`);
+});
+
+test('the appendix has one page per unit case, with numbered test and result figures', async () => {
+    const text = plainText(await docxXml(await buildDocument([unitTestingAppendixSection])));
+    const cases = load('unit-cases.json');
+    assert.equal((text.match(/Test Case ID: U\d+/g) || []).length, cases.length);
+    assert.equal((text.match(/^Figure \d+: .+ — Test Result$/gm) || []).length, cases.length, 'a test figure for every case');
+    const numbers = [...text.matchAll(/^Figure (\d+): /gm)].map((m) => +m[1]);
+    assert.deepEqual(numbers, numbers.map((_, i) => numbers[0] + i), 'figures numbered without gaps');
 });

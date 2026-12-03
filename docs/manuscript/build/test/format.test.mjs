@@ -1,6 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { body, heading, tag, tableCaption } from '../lib/format.mjs';
+import { Paragraph } from 'docx';
+import { body, figureLabel, heading, ref, tag, tableCaption } from '../lib/format.mjs';
 import { renderMarkdown } from '../lib/markdown.mjs';
 import { createTableCounter } from '../lib/numbering.mjs';
 import { buildDocument } from '../build.mjs';
@@ -70,6 +71,18 @@ test('table caption is "Table n" then the title in caps', async () => {
     assert.equal(parts.length, 2);
     const text = plainText(await docxXml(await buildDocument(one(...parts))));
     assert.match(text, /Table 6\s*DATA DICTIONARY OF USERS TABLE/);
+});
+
+test('caption numbers are SEQ fields, cross-references REF fields to a bookmark', async () => {
+    const xml = await docxXml(await buildDocument(one(
+        ...tableCaption(6, 'A', '_T1'),
+        body(['Table ', ref('_T1', '6'), ' shows it.']),
+        new Paragraph({ children: figureLabel(9, 'B', { bold: true }) }),
+    )));
+    assert.match(xml, /<w:fldSimple w:instr="SEQ Table \\\* ARABIC">.*?<w:t[^>]*>6<\/w:t>/);
+    assert.match(xml, /<w:bookmarkStart [^>]*w:name="_T1"/);
+    assert.match(xml, /<w:fldSimple w:instr="REF _T1 \\h">/);
+    assert.match(xml, /<w:fldSimple w:instr="SEQ Figure \\\* ARABIC"><w:r><w:rPr><w:b\/>/);
 });
 
 test('a fourth heading level sits below level 3 at body size', async () => {

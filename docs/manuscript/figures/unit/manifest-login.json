@@ -1,0 +1,32 @@
+{
+  "U1": {
+    "kind": "app",
+    "action": "The user clicks \"Sign In\" on the home page",
+    "result": "The log-in page is displayed"
+  },
+  "U2": {
+    "kind": "app",
+    "action": "A valid email and password are entered",
+    "result": "The user is signed in and sees their dashboard"
+  },
+  "U3": {
+    "kind": "app",
+    "action": "A valid email with a wrong password is entered",
+    "result": "Sign-in is refused with an error message"
+  },
+  "U4": {
+    "kind": "app",
+    "action": "An account still awaiting approval tries to sign in",
+    "result": "The app is not opened: the account is reported as not yet active"
+  },
+  "U5": {
+    "kind": "app",
+    "action": "The signed-in user opens the account menu and chooses Sign Out",
+    "result": "The session ends and the public home page is shown"
+  },
+  "U71": {
+    "kind": "test",
+    "action": "The automated test that performs this case (tests/Unit/AI/AiManagerTest.php)",
+    "result": "The test passed in the recorded run of 2026-11-25"
+  }
+}

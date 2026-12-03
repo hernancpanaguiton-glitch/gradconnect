@@ -1,0 +1,257 @@
+{
+  "U6": {
+    "kind": "app",
+    "action": "The registration form is completed with \"Graduate Student\" as the role",
+    "result": "The new student is signed in straight away (asked only to confirm the email address)"
+  },
+  "U7": {
+    "kind": "app",
+    "action": "The registration form is completed with \"Industry Partner\" as the role",
+    "result": "The user is returned to the log-in page: the account awaits administrator approval"
+  },
+  "U8": {
+    "kind": "app",
+    "action": "The form is completed but the privacy consent box is left unticked",
+    "result": "Registration is refused with an error under the consent box"
+  },
+  "U9": {
+    "kind": "app",
+    "action": "The verification email received by the new user, with its \"Verify Email Address\" link",
+    "result": "Opening the link marks the email as verified and the dashboard opens"
+  },
+  "U10": {
+    "kind": "app",
+    "action": "A registered email address is entered on the Forgot Password page",
+    "result": "The page confirms that a reset link has been emailed"
+  },
+  "U11": {
+    "kind": "app",
+    "action": "The emailed reset link is opened and a new password is entered",
+    "result": "The password is changed and the user is sent to log in"
+  },
+  "U12": {
+    "kind": "app",
+    "action": "The password-reset email as received",
+    "result": "The link written out in the email carries only a token, not the email address"
+  },
+  "U13": {
+    "kind": "app",
+    "action": "A signed-in user is asked to confirm their password and types a wrong one",
+    "result": "Confirmation is refused with an error under the password field"
+  },
+  "U14": {
+    "kind": "app",
+    "action": "The Alumni Affairs Office opens the Employability Report from the Reports hub",
+    "result": "The Employability Report is displayed"
+  },
+  "U15": {
+    "kind": "app",
+    "action": "The report for all colleges (37 graduates); the college filter is about to be set",
+    "result": "Filtered to the College of Computer Studies, the totals drop to that college's 30 graduates"
+  },
+  "U16": {
+    "kind": "app",
+    "action": "The user clicks \"Export CSV\" on the Employability Report",
+    "result": "The CSV file the export link returns, shown as text (the export log row has no screen; the automated test checks it)"
+  },
+  "U17": {
+    "kind": "app",
+    "action": "The College of Computer Studies department head opens Program Outcomes",
+    "result": "Program Outcomes counts only the head's own college: 30 graduates, against 37 institution-wide"
+  },
+  "U18": {
+    "kind": "app",
+    "action": "The administrator chooses User Management in the menu",
+    "result": "The User Management page lists the accounts"
+  },
+  "U19": {
+    "kind": "app",
+    "action": "A test account is edited: status set to Suspended and the Alumni role added",
+    "result": "The account now shows the Suspended status and both roles"
+  },
+  "U20": {
+    "kind": "app",
+    "action": "The administrator deletes a test account and is asked to confirm",
+    "result": "After confirming, a search for the account finds nothing: it has been removed"
+  },
+  "U21": {
+    "kind": "app",
+    "action": "A graduate student (not an administrator) is signed in",
+    "result": "Opening another account's edit page (/admin/users/10/edit) directly is refused with 403 Forbidden"
+  },
+  "U22": {
+    "kind": "app",
+    "action": "A new role \"ut_a_reviewer_mwv7yddk\" is typed into Create New Role",
+    "result": "The role is created and gets its own column in the permission matrix"
+  },
+  "U23": {
+    "kind": "app",
+    "action": "The empty cell for \"accreditation.support\" in the ut_a_editor_mwv7yddk column is clicked",
+    "result": "The permission is granted: the cell is ticked after the save"
+  },
+  "U24": {
+    "kind": "app",
+    "action": "The built-in \"alumni\" role has no delete control; a delete request for it is sent directly",
+    "result": "Deletion is refused: \"The alumni role is protected and cannot be deleted\", and the role remains"
+  },
+  "U25": {
+    "kind": "app",
+    "action": "The Alumni Affairs Office (not an administrator) is signed in; Roles & Permissions is not in its menu",
+    "result": "Opening /admin/roles directly is refused with 403 Forbidden"
+  },
+  "U26": {
+    "kind": "app",
+    "action": "The administrator chooses Colleges & Programs in the menu",
+    "result": "Each college is listed as a card with its programs beneath it"
+  },
+  "U27": {
+    "kind": "app",
+    "action": "A college is added with the code \" xel \" and extra spaces in its name",
+    "result": "The audit log records the new college as \"[UT-A] Test College\" (XEL): code upper-cased, spaces tidied"
+  },
+  "U28": {
+    "kind": "test",
+    "action": "The automated test that performs this case (tests/Feature/Admin/DepartmentControllerTest.php)",
+    "result": "The test passed in the recorded run of 2026-11-25"
+  },
+  "U29": {
+    "kind": "app",
+    "action": "The college \"[UT-A] Old College Name\" is renamed in place before pressing Save",
+    "result": "After reloading the page the college shows its new name"
+  },
+  "U30": {
+    "kind": "app",
+    "action": "The administrator deletes a college that still has a program; the dialog warns it is in use",
+    "result": "The delete is refused with a message naming the program still attached"
+  },
+  "U31": {
+    "kind": "app",
+    "action": "The administrator deletes a program with nothing attached (\"This cannot be undone\")",
+    "result": "The program is gone: its college now shows \"No programs yet\""
+  },
+  "U32": {
+    "kind": "app",
+    "action": "A graduate student is signed in; Colleges & Programs is not in their menu",
+    "result": "Opening /admin/colleges directly is refused with 403 Forbidden"
+  },
+  "U33": {
+    "kind": "app",
+    "action": "The administrator chooses Job Management in the menu",
+    "result": "Postings from every partner company are listed together"
+  },
+  "U34": {
+    "kind": "app",
+    "action": "The administrator clicks \"Close\" on an open posting",
+    "result": "The posting's status changes to closed and the action now offers Reopen"
+  },
+  "U35": {
+    "kind": "app",
+    "action": "The administrator removes a posting and is asked to confirm",
+    "result": "The posting is deleted: \"Job posting removed.\" and it no longer appears in the list"
+  },
+  "U36": {
+    "kind": "app",
+    "action": "An industry partner, signed in, has its own postings",
+    "result": "Opening the moderation page /admin/jobs is refused with 403 Forbidden"
+  },
+  "U37": {
+    "kind": "app",
+    "action": "The Student Affairs Office user, just signed in, signs out",
+    "result": "The audit log, searched for that account, shows the logout and the login (each written twice: a duplicate-listener bug)"
+  },
+  "U38": {
+    "kind": "app",
+    "action": "A sign-in is attempted for the alumni account with a wrong password",
+    "result": "Filtered to that account and login_failed, the audit log lists the attempt (written twice: a duplicate-listener bug)"
+  },
+  "U39": {
+    "kind": "app",
+    "action": "The administrator searches the audit log for \"department\"",
+    "result": "Only entries matching \"department\" are listed"
+  },
+  "U40": {
+    "kind": "app",
+    "action": "An alumnus (not an administrator) is signed in",
+    "result": "Opening /admin/audit-logs directly is refused with 403 Forbidden"
+  },
+  "U41": {
+    "kind": "app",
+    "action": "The administrator chooses Data & Backups in the menu",
+    "result": "The existing backup files are listed with their size, date and a Download link"
+  },
+  "U42": {
+    "kind": "app",
+    "action": "The administrator clicks Download on a backup file",
+    "result": "The server sends the backup as a file attachment (headers of the response shown; contents withheld)"
+  },
+  "U43": {
+    "kind": "app",
+    "action": "The administrator is on Data & Backups; a download is requested for \"../../.env\" instead of a backup",
+    "result": "The request for a file outside the backups folder is refused (404 Not Found)"
+  },
+  "U44": {
+    "kind": "test",
+    "action": "The automated test that performs this case (tests/Feature/Admin/BackupControllerTest.php)",
+    "result": "The test passed in the recorded run of 2026-11-25"
+  },
+  "U45": {
+    "kind": "app",
+    "action": "The administrator chooses Platform Status in the menu",
+    "result": "Platform Status shows the queued-job and failed-job counts"
+  },
+  "U46": {
+    "kind": "app",
+    "action": "The administrator opens Platform Status",
+    "result": "The embedding and AI-scoring success rates are shown as percentages"
+  },
+  "U47": {
+    "kind": "test",
+    "action": "The automated test that performs this case (tests/Feature/Admin/PlatformStatusControllerTest.php)",
+    "result": "The test passed in the recorded run of 2026-11-25"
+  },
+  "U48": {
+    "kind": "app",
+    "action": "An industry partner (not an administrator) is signed in",
+    "result": "Opening /admin/platform-status directly is refused with 403 Forbidden"
+  },
+  "U49": {
+    "kind": "app",
+    "action": "The support email is changed and Save Settings is clicked",
+    "result": "After reloading, the page shows the saved value"
+  },
+  "U50": {
+    "kind": "app",
+    "action": "An invalid support email (\"ut-a..support@example.com\") is entered and saved",
+    "result": "The value is rejected with an error under the field (nothing is saved)"
+  },
+  "U51": {
+    "kind": "test",
+    "action": "The automated test that performs this case (tests/Feature/Admin/SystemSettingControllerTest.php)",
+    "result": "The test passed in the recorded run of 2026-11-25"
+  },
+  "U52": {
+    "kind": "app",
+    "action": "The Alumni Affairs Office (not an administrator) is signed in",
+    "result": "Opening /admin/settings directly is refused with 403 Forbidden"
+  },
+  "U53": {
+    "kind": "app",
+    "action": "The alias \"[UT-A] Py3\" is typed against the skill Python",
+    "result": "The alias is saved and listed under Python's aliases"
+  },
+  "U54": {
+    "kind": "app",
+    "action": "The alias \"JavaScript\" — already a skill of its own — is typed against Python",
+    "result": "The alias is rejected: Python's aliases are unchanged and an error is shown"
+  },
+  "U55": {
+    "kind": "app",
+    "action": "The Alumni Affairs Office submits \"MySQL\" as an alias of Git",
+    "result": "The server's reason, \"That name is already a skill in its own right.\", appears under the field"
+  },
+  "U56": {
+    "kind": "app",
+    "action": "An alumnus is signed in; Skill Taxonomy is not in their menu",
+    "result": "Opening /skill-taxonomy directly is refused with 403 Forbidden"
+  }
+}

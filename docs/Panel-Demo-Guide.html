@@ -1,0 +1,355 @@
+<title>GradConnect Panel Demo</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: one reading column; each demo is a numbered station in the running order, with steps, expected result, code to point to, and a backup plan. */
+:root {
+  --bg: #f6f8fb; --surface: #ffffff; --fg: #14213d; --muted: #55627a; --line: #d9e0ea;
+  --accent: #1d5fd1; --accent-soft: #e5eefc; --ok: #17804a; --ok-soft: #e3f4ea; --warn: #9a5b00; --warn-soft: #fdf1dc;
+  --display: "Space Grotesk", "Segoe UI", system-ui, sans-serif;
+  --body: "Inter", "Segoe UI", system-ui, sans-serif;
+  --mono: "JetBrains Mono", Consolas, "Courier New", monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #0f1522; --surface: #172033; --fg: #e6ebf5; --muted: #9aa7bf; --line: #2a3650;
+  --accent: #7aa7ff; --accent-soft: #1d2b48; --ok: #6fd39c; --ok-soft: #15301f; --warn: #f0b860; --warn-soft: #33270f; color-scheme: dark } }
+:root[data-theme="dark"] {
+  --bg: #0f1522; --surface: #172033; --fg: #e6ebf5; --muted: #9aa7bf; --line: #2a3650;
+  --accent: #7aa7ff; --accent-soft: #1d2b48; --ok: #6fd39c; --ok-soft: #15301f; --warn: #f0b860; --warn-soft: #33270f; color-scheme: dark }
+
+* { box-sizing: border-box }
+body { background: var(--bg); color: var(--fg); font: 16px/1.6 var(--body); margin: 0 }
+.wrap { max-width: 50rem; margin: 0 auto; padding-block: 2.5rem 4rem;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
+  display: grid; gap: 2rem }
+h1, h2, h3 { font-family: var(--display); line-height: 1.2; text-wrap: balance; margin: 0 }
+h1 { font-size: 2.2rem; letter-spacing: -0.01em }
+h2 { font-size: 1.45rem }
+h3 { font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); font-family: var(--body); font-weight: 600 }
+p { margin: 0 }
+a { color: var(--accent) }
+code, .mono { font-family: var(--mono); font-size: 0.88em; background: var(--accent-soft); padding: 0.05em 0.35em; border-radius: 4px; overflow-wrap: anywhere }
+.lead { color: var(--muted); max-width: 65ch }
+header { display: grid; gap: 0.75rem }
+.eyebrow { font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--accent); font-weight: 600 }
+
+.progress { display: flex; flex-wrap: wrap; gap: 0.75rem 1.25rem; align-items: center; font-size: 0.95rem;
+  position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; background: var(--bg); padding-block: 0.6rem; border-bottom: 1px solid var(--line) }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--bg) }
+.bar { flex: 1 1 12rem; height: 8px; background: var(--line); border-radius: 99px; overflow: hidden; min-width: 0 }
+.bar span { display: block; height: 100%; background: var(--ok); width: 0; transition: width .25s }
+.count { font-variant-numeric: tabular-nums; font-weight: 600 }
+button { font: 500 0.9rem var(--body); color: var(--fg); background: var(--surface); border: 1px solid var(--line); border-radius: 6px; padding: 0.35rem 0.8rem; cursor: pointer }
+button:hover { border-color: var(--accent) }
+button:focus-visible, input:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px }
+.confirm { display: inline-flex; gap: 0.5rem; align-items: center; flex-wrap: wrap }
+
+.panel { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 1.25rem; display: grid; gap: 0.9rem }
+.cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); gap: 1rem }
+.cols > * { min-width: 0 }
+ul.plain { margin: 0; padding-left: 1.1rem; display: grid; gap: 0.35rem }
+.table-wrap { overflow-x: auto }
+table { border-collapse: collapse; width: 100%; font-size: 0.92rem }
+th, td { text-align: left; padding: 0.45rem 0.6rem; border-bottom: 1px solid var(--line); vertical-align: top }
+th { font-weight: 600; color: var(--muted); font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.06em }
+
+nav ol { margin: 0; padding-left: 1.4rem; display: grid; gap: 0.25rem }
+
+.demo { display: grid; gap: 1rem; padding-top: 1.5rem; border-top: 2px solid var(--line); scroll-margin-top: 4rem }
+.demo-head { display: grid; grid-template-columns: auto 1fr; gap: 0.9rem; align-items: start }
+.num { font-family: var(--display); font-weight: 700; font-size: 1.1rem; width: 2.4rem; height: 2.4rem; border-radius: 50%;
+  display: grid; place-items: center; background: var(--accent); color: var(--surface) }
+.asked { color: var(--muted); font-size: 0.95rem; margin-top: 0.3rem }
+.meta { display: flex; flex-wrap: wrap; gap: 0.4rem }
+.chip { font-size: 0.8rem; padding: 0.15rem 0.55rem; border-radius: 99px; background: var(--accent-soft); color: var(--fg); border: 1px solid var(--line) }
+
+ol.steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.5rem; counter-reset: s }
+ol.steps li { counter-increment: s }
+ol.steps label { display: grid; grid-template-columns: 1.3rem 1.6rem 1fr; gap: 0.4rem; align-items: start; cursor: pointer }
+ol.steps label::before { content: counter(s) "."; grid-column: 2; grid-row: 1; color: var(--muted); font-variant-numeric: tabular-nums; text-align: right }
+ol.steps input { grid-column: 1; grid-row: 1; margin-top: 0.3rem; width: 1rem; height: 1rem; accent-color: var(--ok) }
+ol.steps .txt { grid-column: 3; grid-row: 1; min-width: 0 }
+ol.steps input:checked ~ .txt { color: var(--muted); text-decoration: line-through; text-decoration-color: var(--line) }
+
+.note { border-radius: 8px; padding: 0.8rem 1rem; display: grid; gap: 0.35rem; font-size: 0.95rem }
+.note b { font-family: var(--display) }
+.expect { background: var(--ok-soft); border: 1px solid color-mix(in srgb, var(--ok) 35%, transparent) }
+.backup { background: var(--warn-soft); border: 1px solid color-mix(in srgb, var(--warn) 35%, transparent) }
+.code { background: var(--surface); border: 1px solid var(--line) }
+.code ul { margin: 0; padding-left: 1.1rem; display: grid; gap: 0.25rem }
+pre { font-family: var(--mono); font-size: 0.85rem; background: var(--accent-soft); padding: 0.6rem 0.8rem; border-radius: 6px; overflow-x: auto; margin: 0 }
+footer { color: var(--muted); font-size: 0.9rem; display: grid; gap: 0.5rem }
+@media (prefers-reduced-motion: reduce) { .bar span { transition: none } }
+</style>
+
+<div class="wrap">
+  <header>
+    <div class="eyebrow">Oral defense follow-up · Live demonstration</div>
+    <h1>GradConnect Panel Demo</h1>
+    <p class="lead">The panel asked to see seven things working on the live system. This page is the running order: what to click, what should happen, which code and test to point to if they ask, and what to do if the live site misbehaves. Rehearse it at least twice on <a href="https://gradconnect.tech">gradconnect.tech</a> before the re-check. Your ticks are saved in this browser only.</p>
+  </header>
+
+  <div class="progress" role="status">
+    <span><span class="count" id="count">0 of 0</span> steps rehearsed</span>
+    <div class="bar" aria-hidden="true"><span id="bar"></span></div>
+    <span class="confirm" id="resetBox">
+      <button type="button" id="reset">Clear ticks</button>
+    </span>
+  </div>
+
+  <section class="panel" aria-labelledby="prep">
+    <h2 id="prep">Before the demo</h2>
+    <div class="cols">
+      <div>
+        <h3>Accounts on gradconnect.tech</h3>
+        <div class="table-wrap"><table>
+          <tr><th>Role</th><th>Email</th></tr>
+          <tr><td>Graduate Student</td><td class="mono">student@gradconnect.tech</td></tr>
+          <tr><td>Alumni</td><td class="mono">alumni@gradconnect.tech</td></tr>
+          <tr><td>Industry Partner</td><td class="mono">partner@gradconnect.tech</td></tr>
+          <tr><td>Alumni Affairs Office</td><td class="mono">alumni.affairs@gradconnect.tech</td></tr>
+          <tr><td>Department Head (CCS)</td><td class="mono">depthead@gradconnect.tech</td></tr>
+          <tr><td>Administrator</td><td class="mono">admin@gradconnect.tech</td></tr>
+        </table></div>
+        <p class="asked">The password comes from the Project Manager. Never write it on slides or in this page.</p>
+      </div>
+      <div>
+        <h3>Have these ready</h3>
+        <ul class="plain">
+          <li>Two browser windows: a normal one signed in as <b>Admin</b>, and a private (incognito) one for the other roles.</li>
+          <li>A sample résumé PDF that is <b>not</b> in the demo data, so the panel sees a new one processed.</li>
+          <li>A photo renamed to <code>photo.pdf</code> (demo 7).</li>
+          <li>VS Code open on the project, with the files named in each demo in tabs.</li>
+          <li>A local copy running in Docker, for demo 2 and for showing the tests pass.</li>
+          <li>The note of which résumé number gives a refusal (found while rehearsing demo 6).</li>
+        </ul>
+      </div>
+    </div>
+    <div class="note backup">
+      <b>The panel's test IDs have changed</b>
+      <p>The panel read the old numbering. What they called <b>U57</b> (a non-PDF renamed to .pdf) is now <b>U64</b>, and <b>U97</b> (a partner downloading a non-applicant's résumé) is now <b>U104</b>. Say both numbers when you answer.</p>
+    </div>
+  </section>
+
+  <nav class="panel" aria-labelledby="order">
+    <h2 id="order">Running order</h2>
+    <ol>
+      <li><a href="#demo-matching">A new résumé goes through the AI matching pipeline</a></li>
+      <li><a href="#demo-fallback">Groq fails and Gemini takes over</a></li>
+      <li><a href="#demo-alias">Skill aliases and the skill gap</a></li>
+      <li><a href="#demo-tracer">A tracer answer updates the profile</a></li>
+      <li><a href="#demo-depthead">A Department Head sees only their college</a></li>
+      <li><a href="#demo-resume">A partner cannot download a non-applicant's résumé (U104, was U97)</a></li>
+      <li><a href="#demo-upload">A renamed file is rejected (U64, was U57)</a></li>
+    </ol>
+  </nav>
+
+  <!-- 1 -->
+  <section class="demo" id="demo-matching">
+    <div class="demo-head"><div class="num">1</div><div>
+      <h2>A new résumé goes through the AI matching pipeline</h2>
+      <p class="asked">The panel asked: upload a new résumé and show the queue extracting the text, the 768-number vector, cosine similarity and the AI score.</p>
+    </div></div>
+    <div class="meta"><span class="chip">Admin + Graduate Student</span><span class="chip">About 5 minutes</span></div>
+    <ol class="steps">
+      <li><label><input type="checkbox" id="m1"><span class="txt">In the Admin window, open <b>Platform Status</b>. Point out the queue and the embedding and scoring success rates.</span></label></li>
+      <li><label><input type="checkbox" id="m2"><span class="txt">In the private window, sign in as the <b>Graduate Student</b> and open <b>My Resumes</b>.</span></label></li>
+      <li><label><input type="checkbox" id="m3"><span class="txt">Upload the new sample résumé PDF. Its status shows <code>pending</code>, then <code>processing</code>, then <code>done</code> (refresh the page).</span></label></li>
+      <li><label><input type="checkbox" id="m4"><span class="txt">While it works, explain the steps: the text is extracted and combined with the profile, Ollama (nomic-embed-text) turns it into 768 numbers on the server, and PostgreSQL with pgvector finds the 20 nearest job postings by cosine similarity.</span></label></li>
+      <li><label><input type="checkbox" id="m5"><span class="txt">Open <b>Recommendations</b>. Show a job's fit score, the explanation, and the matched and missing skills. Explain that Groq wrote the score and the explanation.</span></label></li>
+      <li><label><input type="checkbox" id="m6"><span class="txt">Back in the Admin window, refresh <b>Platform Status</b> and show the success rates again.</span></label></li>
+    </ol>
+    <div class="note expect"><b>What should happen</b><p>The résumé reaches <code>done</code> within about a minute, and Recommendations lists jobs with scores and explanations.</p></div>
+    <div class="note code"><b>If the panel asks</b><ul>
+      <li><code>app/Jobs/GenerateResumeEmbedding.php</code>: extracts the text and stores the vector</li>
+      <li><code>app/Services/VectorSearch.php</code>: the cosine-similarity query (<code>&lt;=&gt;</code> in pgvector)</li>
+      <li><code>app/Services/ResumeMatchingService.php</code>: shortlists 20 and scores each pair</li>
+      <li>Tests U45, U46 and U47 (Platform Status: queue counts, success rates, a stalled queue)</li>
+    </ul></div>
+    <div class="note backup"><b>If it stays on pending or shows failed</b><p>The background worker or the embedding service is not running. Platform Status will show the queue backing up. Switch to the résumé uploaded during rehearsal, which is already <code>done</code>, and show its Recommendations.</p></div>
+  </section>
+
+  <!-- 2 -->
+  <section class="demo" id="demo-fallback">
+    <div class="demo-head"><div class="num">2</div><div>
+      <h2>Groq fails and Gemini takes over</h2>
+      <p class="asked">The panel asked: what happens when Groq fails? Show Gemini taking over without a crash.</p>
+    </div></div>
+    <div class="meta"><span class="chip">Local copy + VS Code</span><span class="chip">About 4 minutes</span></div>
+    <ol class="steps">
+      <li><label><input type="checkbox" id="f1"><span class="txt">Say that you will not break the live site in front of real users, so you will show it on the local copy and with the automated test.</span></label></li>
+      <li><label><input type="checkbox" id="f2"><span class="txt">Open <code>app/AI/AiManager.php</code> and show <code>scoreWithFallback()</code>: it asks the main scorer (Groq) first and the backup (Gemini) only when Groq returns nothing.</span></label></li>
+      <li><label><input type="checkbox" id="f3"><span class="txt">Run the test for U71 in the terminal and show it pass:<pre>docker compose exec app php artisan test --filter=test_scoring_falls_back_when_the_primary_provider_returns_null</pre></span></label></li>
+      <li><label><input type="checkbox" id="f4"><span class="txt">Optional, local only: put a wrong <code>GROQ_API_KEY</code> in <code>.env.docker</code>, restart with <code>docker compose up -d</code>, upload a résumé, and show that its matches are still scored.</span></label></li>
+      <li><label><input type="checkbox" id="f5"><span class="txt">Explain what happens if both fail: the match keeps its similarity score, nothing crashes, and a score from earlier is never wiped out.</span></label></li>
+    </ol>
+    <div class="note expect"><b>What should happen</b><p>The test passes. On the local copy with a wrong Groq key, matches still get a fit score and an explanation, now from Gemini.</p></div>
+    <div class="note code"><b>If the panel asks</b><ul>
+      <li><code>app/AI/AiManager.php</code>, <code>scoreWithFallback()</code>: the match score tries Groq, then Gemini</li>
+      <li><code>app/Services/AiChatClient.php</code>: the same Groq-then-Gemini order for the other AI features, with each provider's failure caught separately</li>
+      <li><code>app/Services/ResumeMatchingService.php</code>: keeps the similarity when no AI score comes back</li>
+      <li>Test U71: <code>tests/Unit/AI/AiManagerTest.php</code></li>
+    </ul></div>
+    <div class="note backup"><b>Afterwards</b><p>Put the real Groq key back in the local <code>.env.docker</code>. Never change the keys on gradconnect.tech.</p></div>
+  </section>
+
+  <!-- 3 -->
+  <section class="demo" id="demo-alias">
+    <div class="demo-head"><div class="num">3</div><div>
+      <h2>Skill aliases and the skill gap</h2>
+      <p class="asked">The panel asked: show a skill gap where an alias (JS = JavaScript) is recognized, with a linked learning resource.</p>
+    </div></div>
+    <div class="meta"><span class="chip">Admin + Graduate Student</span><span class="chip">About 4 minutes</span></div>
+    <ol class="steps">
+      <li><label><input type="checkbox" id="a1"><span class="txt">In the Admin window, open <b>Skill Taxonomy</b>, find <b>JavaScript</b>, and show that <b>JS</b> is listed as an alternative name. Add it now if it is missing.</span></label></li>
+      <li><label><input type="checkbox" id="a2"><span class="txt">In the private window (Graduate Student), open <b>My Profile</b>, then the <b>Skills</b> tab. Type <b>JS</b> and add it.</span></label></li>
+      <li><label><input type="checkbox" id="a3"><span class="txt">Show that the profile now lists <b>JavaScript</b>, not a new skill called “JS”.</span></label></li>
+      <li><label><input type="checkbox" id="a4"><span class="txt">Open <b>Skill Gap Analysis</b>. Show the skills most often missing across the student's matches, and the learning resources suggested for them.</span></label></li>
+    </ol>
+    <div class="note expect"><b>What should happen</b><p>“JS” becomes the existing JavaScript skill, so matching and the skill gap treat them as one skill. The skill gap lists missing skills with suggested resources.</p></div>
+    <div class="note code"><b>If the panel asks</b><ul>
+      <li><code>app/Models/Skill.php</code>, <code>findOrCreateByName()</code>: checks the exact name, then the aliases, before creating a new skill</li>
+      <li><code>app/Services/SkillGapAnalyzer.php</code> and <code>app/Services/LearningResourceMatcher.php</code></li>
+      <li>Tests U53, U54 and U55 (Skill Taxonomy aliases)</li>
+    </ul></div>
+    <div class="note backup"><b>Rehearsal check</b><p>Make sure at least one learning resource exists for a skill that shows up as missing (Alumni Affairs Office, then <b>Learning Resources</b>). Otherwise the skill gap has nothing to suggest.</p></div>
+  </section>
+
+  <!-- 4 -->
+  <section class="demo" id="demo-tracer">
+    <div class="demo-head"><div class="num">4</div><div>
+      <h2>A tracer answer updates the profile</h2>
+      <p class="asked">The panel asked: a tracer question linked to a profile field should update the graduate's profile and the Department Head's analytics.</p>
+    </div></div>
+    <div class="meta"><span class="chip">Alumni Affairs Office + Alumni + Department Head</span><span class="chip">About 6 minutes</span></div>
+    <ol class="steps">
+      <li><label><input type="checkbox" id="t1"><span class="txt">Sign in as <b>Alumni Affairs Office</b>, open <b>Tracer Survey</b>, and create a survey for Alumni that is open today.</span></label></li>
+      <li><label><input type="checkbox" id="t2"><span class="txt">Add a short-text question “Current job title” and set <b>Feed this answer into</b> to <b>Current job title</b>.</span></label></li>
+      <li><label><input type="checkbox" id="t3"><span class="txt">Add a short-text question “Current employer” and feed it into <b>Current employer name</b>.</span></label></li>
+      <li><label><input type="checkbox" id="t4"><span class="txt">Add a single-choice question “Employment status” fed into <b>Employment status</b>, with these options typed exactly: <code>employed</code>, <code>unemployed</code>, <code>self_employed</code>, <code>further_study</code>, <code>not_seeking</code>. Save the survey.</span></label></li>
+      <li><label><input type="checkbox" id="t5"><span class="txt">In the private window, sign in as <b>Alumni</b>, open <b>Surveys</b>, and answer it, for example “Junior Developer”, a company name, and <code>employed</code>.</span></label></li>
+      <li><label><input type="checkbox" id="t6"><span class="txt">Open <b>My Profile</b>, then the <b>Employment</b> tab. Show the current job now holds the answers.</span></label></li>
+      <li><label><input type="checkbox" id="t7"><span class="txt">Sign in as the <b>Department Head</b> and show the employment figures. If the alumni account belongs to the College of Computer Studies, its new status is counted there.</span></label></li>
+    </ol>
+    <div class="note expect"><b>What should happen</b><p>Submitting the survey updates the alumnus's current job and employment status, with no manual re-entry.</p></div>
+    <div class="note code"><b>If the panel asks</b><ul>
+      <li><code>app/Http/Controllers/SurveyResponseController.php</code>, <code>applyMapsToWriteBack()</code></li>
+      <li>The survey builder's “Feed this answer into” list: <code>resources/js/Pages/Surveys/Create.tsx</code></li>
+    </ul></div>
+    <div class="note backup"><b>Watch the spelling</b><p>The employment status only updates when the chosen option is one of the five codes above, spelled exactly. The job title and employer update either way. Check in rehearsal which college the alumni account belongs to before promising a change on the Department Head's page.</p></div>
+  </section>
+
+  <!-- 5 -->
+  <section class="demo" id="demo-depthead">
+    <div class="demo-head"><div class="num">5</div><div>
+      <h2>A Department Head sees only their college</h2>
+      <p class="asked">The panel asked: show that a Department Head's data is limited to their own college.</p>
+    </div></div>
+    <div class="meta"><span class="chip">Department Head + Alumni Affairs Office</span><span class="chip">About 3 minutes</span></div>
+    <ol class="steps">
+      <li><label><input type="checkbox" id="d1"><span class="txt">Sign in as the <b>Department Head</b> (College of Computer Studies). Open the dashboard, <b>Employment Statistics</b> and <b>Program Outcomes</b>.</span></label></li>
+      <li><label><input type="checkbox" id="d2"><span class="txt">Show that every program listed belongs to the College of Computer Studies, and that these pages have no college filter.</span></label></li>
+      <li><label><input type="checkbox" id="d3"><span class="txt">For contrast, sign in as <b>Alumni Affairs Office</b>, open <b>Employability Reports</b>, and show its college filter covering all colleges.</span></label></li>
+    </ol>
+    <div class="note expect"><b>What should happen</b><p>The Department Head only ever sees CCS figures. The university-wide view belongs to the Alumni Affairs Office.</p></div>
+    <div class="note code"><b>If the panel asks</b><ul>
+      <li><code>app/Services/ReportService.php</code>: limits every report to the head's college</li>
+      <li><code>app/Http/Controllers/DepartmentHeadController.php</code>: a head can set their college only once</li>
+      <li>Test U17: <code>tests/Feature/ProgramOutcomesControllerTest.php</code>, a Department Head sees totals for their college only</li>
+      <li>Test U111: a Department Head sets their college; test U113: the Admin can assign it</li>
+    </ul></div>
+    <div class="note backup"><b>If they ask “Can a Department Head switch to another college?”</b><p>No. A head picks their college once, when registering or on first sign-in. After that the system refuses any change from the head (403, “Your college is already set. Ask the Admin to change it.”), and only the Admin can reassign it in User Management. Show test <code>test_department_head_cannot_change_a_college_already_set</code> in <code>tests/Feature/DepartmentAssignmentTest.php</code>:</p><pre>docker compose exec app php artisan test --filter=test_department_head_cannot_change_a_college_already_set</pre><p>Check this works on gradconnect.tech after the update is deployed there.</p></div>
+  </section>
+
+  <!-- 6 -->
+  <section class="demo" id="demo-resume">
+    <div class="demo-head"><div class="num">6</div><div>
+      <h2>A partner cannot download a non-applicant's résumé</h2>
+      <p class="asked">The panel asked about U97, now <b>U104</b>: an industry partner trying to download the résumé of a graduate who did not apply to their job.</p>
+    </div></div>
+    <div class="meta"><span class="chip">Industry Partner</span><span class="chip">About 3 minutes</span></div>
+    <ol class="steps">
+      <li><label><input type="checkbox" id="r1"><span class="txt">Sign in as the <b>Industry Partner</b>, open a posting's <b>Candidates</b>, and open an applicant's résumé. It downloads: they applied.</span></label></li>
+      <li><label><input type="checkbox" id="r2"><span class="txt">Point to the address of that download, which ends in <code>/candidates/resume/</code> and a number.</span></label></li>
+      <li><label><input type="checkbox" id="r3"><span class="txt">Change the number to the one you noted in rehearsal, a résumé of someone who did not apply, and press Enter.</span></label></li>
+      <li><label><input type="checkbox" id="r4"><span class="txt">Show the refusal (403 Forbidden). Then show test U104 passing:<pre>docker compose exec app php artisan test --filter=test_partner_cannot_stream_the_resume_of_a_non_applicant</pre></span></label></li>
+    </ol>
+    <div class="note expect"><b>What should happen</b><p>The applicant's résumé downloads. Any other graduate's résumé is refused, even when the partner types its address directly.</p></div>
+    <div class="note code"><b>If the panel asks</b><ul>
+      <li><code>app/Policies/ResumePolicy.php</code>, <code>download()</code>: the owner, staff who may view every profile, or a partner the graduate applied to</li>
+      <li><code>app/Http/Controllers/CandidateController.php</code>, <code>resume()</code></li>
+      <li>Test U104: <code>tests/Feature/CandidateViewTest.php</code></li>
+    </ul></div>
+    <div class="note backup"><b>Rehearsal check</b><p>Résumé numbers on the live site are not predictable. During rehearsal, try nearby numbers until one is refused, and write it down. If the demo data changes, check it again on the day.</p></div>
+  </section>
+
+  <!-- 7 -->
+  <section class="demo" id="demo-upload">
+    <div class="demo-head"><div class="num">7</div><div>
+      <h2>A renamed file is rejected</h2>
+      <p class="asked">The panel asked about U57, now <b>U64</b>: a file that is not a PDF, renamed to .pdf.</p>
+    </div></div>
+    <div class="meta"><span class="chip">Graduate Student</span><span class="chip">About 2 minutes</span></div>
+    <ol class="steps">
+      <li><label><input type="checkbox" id="u1"><span class="txt">As the <b>Graduate Student</b>, open <b>My Resumes</b> and upload <code>photo.pdf</code> (the renamed photo).</span></label></li>
+      <li><label><input type="checkbox" id="u2"><span class="txt">Show the message: “The file does not look like a valid PDF, Word (.docx) or text document.”</span></label></li>
+      <li><label><input type="checkbox" id="u3"><span class="txt">Upload a real PDF to show it is accepted. Mention that Word (.docx) and text files are accepted too, up to 10 MB.</span></label></li>
+      <li><label><input type="checkbox" id="u4"><span class="txt">Show test U64 passing:<pre>docker compose exec app php artisan test --filter=test_an_image_renamed_as_pdf_is_rejected</pre></span></label></li>
+    </ol>
+    <div class="note expect"><b>What should happen</b><p>The renamed photo is refused because its contents are checked, not its name. A real PDF begins with <code>%PDF-</code>; a photo does not.</p></div>
+    <div class="note code"><b>If the panel asks</b><ul>
+      <li><code>app/Rules/ResumeFileContent.php</code>: reads the file's first bytes for PDF, opens Word files as documents, and checks that text files really are text</li>
+      <li><code>app/Http/Requests/StoreResumeRequest.php</code>: allows only .pdf, .docx and .txt, up to 10 MB</li>
+      <li>Test U64: <code>tests/Feature/ResumeUploadTest.php</code></li>
+    </ul></div>
+  </section>
+
+  <footer class="panel">
+    <h2>On the day</h2>
+    <ul class="plain">
+      <li>Sign every account in before the panel arrives, and keep the private window for switching roles.</li>
+      <li>Start everything you create with <b>[DEMO]</b>, so it is easy to find and clean up afterwards.</li>
+      <li>If the live site fails, say so plainly, switch to the local copy, and show the matching test. Every demo above has one.</li>
+      <li>Afterwards, delete the demo survey, posting and uploads you created, using the same accounts.</li>
+    </ul>
+  </footer>
+</div>
+
+<script>
+(function () {
+  var KEY = 'gradconnect-panel-demo-ticks';
+  var boxes = Array.prototype.slice.call(document.querySelectorAll('ol.steps input[type=checkbox]'));
+  var saved = {};
+  try { saved = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch (e) { saved = {}; }
+  boxes.forEach(function (b) { b.checked = !!saved[b.id]; });
+
+  function update() {
+    var done = boxes.filter(function (b) { return b.checked; }).length;
+    document.getElementById('count').textContent = done + ' of ' + boxes.length;
+    document.getElementById('bar').style.width = (boxes.length ? done / boxes.length * 100 : 0) + '%';
+  }
+  function save() {
+    var state = {};
+    boxes.forEach(function (b) { if (b.checked) state[b.id] = true; });
+    try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {}
+  }
+  boxes.forEach(function (b) { b.addEventListener('change', function () { save(); update(); }); });
+
+  var box = document.getElementById('resetBox');
+  function showReset() {
+    box.innerHTML = '<button type="button" id="reset">Clear ticks</button>';
+    document.getElementById('reset').addEventListener('click', askReset);
+  }
+  function askReset() {
+    box.innerHTML = '<span>Clear all ticks?</span> <button type="button" id="yes">Clear</button> <button type="button" id="no">Keep</button>';
+    document.getElementById('yes').addEventListener('click', function () {
+      boxes.forEach(function (b) { b.checked = false; }); save(); update(); showReset();
+    });
+    document.getElementById('no').addEventListener('click', showReset);
+    document.getElementById('no').focus();
+  }
+  document.getElementById('reset').addEventListener('click', askReset);
+  update();
+})();
+</script>

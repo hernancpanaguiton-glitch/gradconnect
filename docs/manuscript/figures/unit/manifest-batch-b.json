@@ -1,0 +1,247 @@
+{
+  "U57": {
+    "kind": "app",
+    "action": "The student chooses a college and one of its programs, then saves",
+    "result": "After reloading, the profile shows the saved program, BS Information Technology"
+  },
+  "U58": {
+    "kind": "test",
+    "action": "The automated test that performs this case (tests/Feature/GraduateProfileUpdateTest.php)",
+    "result": "The test passed in the recorded run of 2026-11-25"
+  },
+  "U59": {
+    "kind": "test",
+    "action": "The automated test that performs this case (tests/Feature/GraduateProfileUpdateTest.php)",
+    "result": "The test passed in the recorded run of 2026-11-25"
+  },
+  "U60": {
+    "kind": "app",
+    "action": "The student types the skill \"Kubernetes\" and presses Enter to add it",
+    "result": "After reloading, Kubernetes is listed and ticked among the student's skills"
+  },
+  "U61": {
+    "kind": "app",
+    "action": "The skill categories on the Skills tab, each opened and closed twice in turn",
+    "result": "After 12 categories were each toggled twice, the page still responds: the skill filter finds \"Python\""
+  },
+  "U62": {
+    "kind": "app",
+    "action": "The student chooses a PDF résumé (UT-B-resume.pdf) and clicks Upload",
+    "result": "The résumé is saved and listed with the status \"pending\", waiting for AI analysis"
+  },
+  "U63": {
+    "kind": "app",
+    "action": "A graduate with one uploaded résumé (marked Primary) uploads a second one",
+    "result": "Both résumés are listed; only the first keeps the Primary badge"
+  },
+  "U64": {
+    "kind": "app",
+    "action": "The student uploads UT-B-headshot.pdf, a JPEG image renamed to .pdf",
+    "result": "The file is rejected with an error under the upload field, and no résumé is added"
+  },
+  "U65": {
+    "kind": "app",
+    "action": "The résumé builder shows a résumé generated from the student's profile; the student clicks \"Save as My Resume\"",
+    "result": "The built résumé is saved to My Resumes, tagged \"Built from Profile\"; the student’s existing résumé stays primary"
+  },
+  "U66": {
+    "kind": "test",
+    "action": "The automated test that performs this case (tests/Feature/ResumeControllerTest.php)",
+    "result": "The test passed in the recorded run of 2026-11-25"
+  },
+  "U67": {
+    "kind": "app",
+    "action": "The alumna opens Recommendations from the sidebar",
+    "result": "Her matched jobs are listed best fit first: 100% fit, then 80%, then 75%…"
+  },
+  "U68": {
+    "kind": "app",
+    "action": "The administrator sets the minimum AI fit score to 50 and saves the settings",
+    "result": "The alumna now sees only her matches scoring 50 or more (100% fit, 80% fit, 75% fit); the 33%, 20% and 0% matches are hidden"
+  },
+  "U69": {
+    "kind": "app",
+    "action": "CSS is one of the alumna’s profile skills; her résumé does not mention it. She then opens AI Resume Analysis",
+    "result": "The analysis flags \"Profile skills missing from résumé\", naming CSS among them"
+  },
+  "U70": {
+    "kind": "app",
+    "action": "The alumna clicks the thumbs-up (\"Mark as helpful\") on her 80% Software Engineer match",
+    "result": "After reloading, the thumbs-up on that match stays selected: the rating was saved"
+  },
+  "U72": {
+    "kind": "app",
+    "action": "The graduate opens the open posting \"[UT-B] Apply Test mwv81cim\" and clicks Apply Now",
+    "result": "The application is submitted: \"Application submitted.\" and the status \"Applied · submitted\""
+  },
+  "U73": {
+    "kind": "app",
+    "action": "The graduate has already applied in another tab; in this older tab, still showing Apply Now, they apply again",
+    "result": "The second application is refused; the page shows \"You have already applied to this position.\""
+  },
+  "U74": {
+    "kind": "app",
+    "action": "The graduate clicks Apply Now on a page opened before the employer closed the posting",
+    "result": "The application is refused; the page of a closed posting no longer exists, so the graduate is taken to the dashboard with \"This position is no longer accepting applications.\""
+  },
+  "U75": {
+    "kind": "app",
+    "action": "The graduate’s pending application (\"Applied · submitted\"); they click Withdraw and confirm",
+    "result": "The application is withdrawn: \"Application withdrawn.\" and the status now reads \"withdrawn\""
+  },
+  "U76": {
+    "kind": "app",
+    "action": "A student rates both readiness questions 5 out of 5 and submits, then opens Career Readiness",
+    "result": "Career Readiness shows the student’s score, 100%, and the band \"Career Ready\""
+  },
+  "U77": {
+    "kind": "app",
+    "action": "A student rates both readiness questions 1 out of 5 and submits",
+    "result": "Career Readiness shows a 20% score with the band \"Needs Improvement\""
+  },
+  "U78": {
+    "kind": "app",
+    "action": "The Student Affairs Office opens Career Readiness from the sidebar",
+    "result": "The office sees the band distribution across all respondents (the two [UT-B] test students): 1 Career Ready, 1 Needs Improvement, average 60%"
+  },
+  "U79": {
+    "kind": "app",
+    "action": "An industry partner, whose menu has no Career Readiness entry, goes to /career-readiness directly",
+    "result": "Access is refused with 403 Forbidden"
+  },
+  "U80": {
+    "kind": "app",
+    "action": "The alumnus changes Employment Status to Employed and ticks \"Willing to relocate\", then saves",
+    "result": "After reloading, both changes are kept: Employed, and relocation ticked"
+  },
+  "U81": {
+    "kind": "app",
+    "action": "An alumnus whose profile is linked to the BS Computer Science program edits the profile and clicks Save Profile",
+    "result": "The profile is saved without errors: \"Profile updated.\""
+  },
+  "U82": {
+    "kind": "app",
+    "action": "The alumnus chooses a college and leaves Program / Course unselected, then saves",
+    "result": "After reloading, the chosen college is kept with no program"
+  },
+  "U83": {
+    "kind": "app",
+    "action": "The Alumni Affairs Office fills in a new tracer survey with one rating question and clicks Create Survey",
+    "result": "The survey is created (\"Survey created.\") and listed as a draft tracer survey"
+  },
+  "U84": {
+    "kind": "app",
+    "action": "An alumnus’s Surveys page has no New Survey button; they go to /surveys/create directly",
+    "result": "Creating a survey is refused with 403"
+  },
+  "U85": {
+    "kind": "app",
+    "action": "The alumnus answers the open survey \"[UT-B] Tracer Survey mwv88qsc\" and clicks Submit Response",
+    "result": "The response is saved: \"Survey submitted. Thank you!\" and the survey is marked Submitted"
+  },
+  "U86": {
+    "kind": "app",
+    "action": "The alumnus submits a survey form that the Alumni Affairs Office closed after it was opened",
+    "result": "The response is refused; the alumnus is taken to the dashboard with \"This survey is not currently open.\""
+  },
+  "U87": {
+    "kind": "app",
+    "action": "The survey \"[UT-B] Career Readiness mwv8dgh7\" is addressed only to students (graduation year 1999, the same year as the alumnus below)",
+    "result": "An alumnus’s survey list does not include \"[UT-B] Career Readiness mwv8dgh7\""
+  },
+  "U88": {
+    "kind": "app",
+    "action": "The alumna opens Career Progression from the sidebar",
+    "result": "Her jobs are listed with the current one first, then the most recent past job"
+  },
+  "U89": {
+    "kind": "app",
+    "action": "One graduate (Maria Reyes) opens Career Progression and sees her own jobs",
+    "result": "Another graduate ([UT-B] Graduate) sees only their own job at [UT-B] Test Company, none of Maria’s"
+  },
+  "U90": {
+    "kind": "app",
+    "action": "An industry partner, whose menu has no Career Progression entry, goes to /career-progression directly",
+    "result": "Access is refused with 403"
+  },
+  "U91": {
+    "kind": "app",
+    "action": "The graduate’s notifications are listed; they click \"Mark all as read\"",
+    "result": "After reloading, no notification is left unread (no \"Mark read\" buttons, no unread badge)"
+  },
+  "U92": {
+    "kind": "app",
+    "action": "The graduate turns off \"Application Updates\" in Settings → Notifications",
+    "result": "After the employer shortlists the application for \"[UT-B] Quiet Test mwv8dgh7\", no notification about it reaches the graduate"
+  },
+  "U93": {
+    "kind": "app",
+    "action": "The graduate ([UT-B] Graduate) applies to \"[UT-B] Email Test mwv8ig3x\", which emails the employer",
+    "result": "The email to the employer (\"New application: [UT-B] Email Test mwv8ig3x\") says only that \"a candidate\" applied; the applicant’s name and email do not appear"
+  },
+  "U94": {
+    "kind": "app",
+    "action": "The graduate fills in a new employment record and clicks Add",
+    "result": "The record is saved and listed (\"Employment record added.\"); each record has a Remove control (the interface has no Edit control)"
+  },
+  "U95": {
+    "kind": "test",
+    "action": "The automated test that performs this case (tests/Feature/GraduateRecordOwnershipTest.php)",
+    "result": "The test passed in the recorded run of 2026-11-25"
+  },
+  "U96": {
+    "kind": "app",
+    "action": "The graduate clicks Add with Company Name and Job Title left empty",
+    "result": "The record is rejected: both fields show \"is required\" messages"
+  },
+  "U97": {
+    "kind": "app",
+    "action": "The graduate adds a job whose end date (31 Jan 2024) is before its start date (1 May 2024)",
+    "result": "The server rejects the record and the form shows why, under End Date"
+  },
+  "U98": {
+    "kind": "app",
+    "action": "The industry partner fills in a new job posting and clicks Publish Posting",
+    "result": "The posting is created (\"Job posting created.\") and listed as open"
+  },
+  "U99": {
+    "kind": "app",
+    "action": "Sugbo Software Labs’ partner views Mactan Digital Solutions’ Backend Developer posting, then opens its edit page (/postings/3/edit)",
+    "result": "Editing another partner’s posting is refused with 403 \"This action is unauthorized.\""
+  },
+  "U100": {
+    "kind": "app",
+    "action": "The partner’s posting \"[UT-B] Closed Board Test mwv8m8y4\" is closed; a graduate then opens the job board",
+    "result": "The job board lists open postings only; \"[UT-B] Closed Board Test mwv8m8y4\" is not among them"
+  },
+  "U101": {
+    "kind": "app",
+    "result": "Title suggestions are offered under the field (from the built-in title catalogue: no AI provider is configured locally)",
+    "action": "The partner types \"Nurse\" into the Job Title field of a new posting"
+  },
+  "U102": {
+    "kind": "app",
+    "action": "With no AI service configured, the partner enters a title and clicks \"✨ Generate from title\" for the description",
+    "result": "The page reports the feature is unavailable (\"AI generation is unavailable. Add the Gemini or Groq API key to enable it.\") and the form keeps working"
+  },
+  "U103": {
+    "kind": "app",
+    "action": "The partner opens the profile of candidate Harley Williamson from the posting’s matches",
+    "result": "Harley Williamson’s candidate profile is shown"
+  },
+  "U104": {
+    "kind": "app",
+    "action": "Noah Cruz has applied to none of this partner’s postings; the partner opens the download address of his résumé (/candidates/resume/21)",
+    "result": "The download is refused with 403"
+  },
+  "U105": {
+    "kind": "app",
+    "action": "The partner clicks Matches on their Software Engineer posting",
+    "result": "Matched candidates are listed with the best fit first"
+  },
+  "U106": {
+    "kind": "test",
+    "action": "The automated test that performs this case (tests/Feature/EmployerFeedbackControllerTest.php)",
+    "result": "The test passed in the recorded run of 2026-11-25"
+  }
+}

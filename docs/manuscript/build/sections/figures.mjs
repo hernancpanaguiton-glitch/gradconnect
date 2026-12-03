@@ -5,8 +5,8 @@
  * on landscape pages. A figure whose PNG is missing (not rendered yet)
  * becomes a «SCREENSHOT» marker, so the build never breaks on it.
  */
-import { AlignmentType } from 'docx';
-import { body, heading, plain, tag } from '../lib/format.mjs';
+import { AlignmentType, Paragraph } from 'docx';
+import { body, figureLabel, heading, tag } from '../lib/format.mjs';
 import { imageOrMarker } from '../lib/image.mjs';
 import { ERD_GROUPS } from '../figures/erd.mjs';
 import { USE_CASES } from '../figures/usecase.mjs';
@@ -33,7 +33,7 @@ export const FIGURES = [
     [16, 'validation-board', 'Validation Board of GradConnect'],
     [17, 'business-roadmap', 'Business Roadmap of GradConnect', true],
     [18, 'fdd', 'Functional Decomposition Diagram of GradConnect', true],
-    [19, 'ai-architecture', 'AI System Architecture of GradConnect', true],
+    [19, 'ai-architecture', 'AI System Architecture of GradConnect'],
     ...USE_CASES.map((m) => [m.fig, m.file, UC_TITLES[m.fig] ?? `System Use Case Model – ${m.title}`]),
     ...SHOTS.map(([n, file]) => [n, file, STORY_TITLES[n]]),
     [43, 'database-design', 'Database Design of GradConnect'],
@@ -51,7 +51,7 @@ function figure([n, file, title, wide]) {
     return [
         n ? tag('REPLACE', label) : tag('NEW', 'Figure 44: Entity Relationship Diagram'),
         imageOrMarker(`${file}.png`, title, { landscape: wide }),
-        plain(`${label}: ${title}`, { bold: true }, { alignment: AlignmentType.CENTER }),
+        new Paragraph({ alignment: AlignmentType.CENTER, children: figureLabel(n ?? '«RENUMBER»', title, { bold: true }) }),
     ];
 }
 

@@ -134,9 +134,27 @@ export const acceptanceSection = {
     },
 };
 
+/**
+ * {{key}} in a Markdown section is replaced with a survey figure from
+ * data/survey-results.json (its "tokens" map), so prose cannot drift from
+ * the tables. An unknown key stops the build rather than print a gap.
+ */
+export function fillTokens(md, tokens) {
+    return md.replace(/\{\{([\w.-]+)\}\}/g, (_, key) => {
+        if (!(key in tokens)) throw new Error(`Unknown survey token {{${key}}}`);
+
+        return tokens[key];
+    });
+}
+
 const fromMarkdown = (id, file, tagArgs) => ({
     id,
-    build: () => [...(tagArgs ? [tag(...tagArgs)] : []), ...renderMarkdown(read(file))],
+    build: (ctx) => {
+        const md = read(file);
+        const filled = md.includes('{{') ? fillTokens(md, ctx.data('survey-results.json').tokens) : md;
+
+        return [...(tagArgs ? [tag(...tagArgs)] : []), ...renderMarkdown(filled)];
+    },
 });
 
 export const validationBoardSection = fromMarkdown('validation-board', 'validation-board.md', ['REPLACE', 'Validation Board', '46']);

@@ -7,11 +7,13 @@
  */
 import {
     AlignmentType,
+    Bookmark,
     HeadingLevel,
     LevelFormat,
     PageOrientation,
     Paragraph,
     ShadingType,
+    SimpleField,
     Table,
     TableCell,
     TableRow,
@@ -133,11 +135,12 @@ export function heading(text, level) {
     return new Paragraph({ heading: levels[level], children: runs(text) });
 }
 
+/** A body paragraph; `text` may also be an array of strings and fields (see ref). */
 export function body(text) {
     return new Paragraph({
         spacing: { line: LINE_1_5 },
         indent: { firstLine: FIRST_LINE_INDENT },
-        children: runs(text),
+        children: [text].flat().flatMap((t) => (typeof t === 'string' ? runs(t) : [t])),
     });
 }
 
@@ -160,15 +163,37 @@ export function tag(kind, section, page) {
     });
 }
 
-export function tableCaption(n, title) {
+/**
+ * A Word field showing `cached` until fields are updated (Ctrl+A, F9). Captions are
+ * SEQ fields, so once the additions are pasted into the manuscript Word renumbers
+ * them in place instead of colliding with the manuscript's own numbers.
+ */
+export function field(instruction, cached, base = {}) {
+    const f = new SimpleField(instruction);
+    f.root.push(...runs(String(cached), base));
+
+    return f;
+}
+
+/** A cross-reference to a caption's number, by the bookmark given to tableCaption. */
+export const ref = (bookmark, cached) => field(`REF ${bookmark} \\h`, cached);
+
+export function tableCaption(n, title, bookmark) {
+    const number = field('SEQ Table \\* ARABIC', n);
+
     return [
-        plain(`Table ${n}`, {}, { keepNext: true, spacing: { before: 240 } }),
+        new Paragraph({
+            keepNext: true,
+            spacing: { before: 240 },
+            children: [...runs('Table '), bookmark ? new Bookmark({ id: bookmark, children: [number] }) : number],
+        }),
         plain(title.toUpperCase(), {}, { keepNext: true }),
     ];
 }
 
-export function figureCaption(title) {
-    return plain(`Figure «RENUMBER»: ${title}`, { bold: true, underline: {} });
+/** "Figure n: title" with n as a SEQ field, in the caption's own formatting. */
+export function figureLabel(n, title, base = {}) {
+    return [...runs('Figure ', base), field('SEQ Figure \\* ARABIC', n, base), ...runs(`: ${title}`, base)];
 }
 
 function cell(text, width, header) {

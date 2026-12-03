@@ -1,16 +1,16 @@
 {
-  "runDate": "2026-11-13",
-  "gitCommit": "047d721",
+  "runDate": "2026-11-25",
+  "gitCommit": "4b4c2d8",
   "php": "8.4.27",
   "node": "26.8.2",
   "totals": {
     "php": {
-      "passed": 479,
+      "passed": 504,
       "skipped": 5,
       "failed": 0
     },
     "frontend": {
-      "passed": 151,
+      "passed": 154,
       "skipped": 0,
       "failed": 0
     }

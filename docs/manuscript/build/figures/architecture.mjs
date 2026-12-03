@@ -70,7 +70,8 @@ export function networkModelSvg() {
     p.push(band(290, 20, 430, 470, 'Application Tier'));
     p.push(card(320, 70, 370, 110, 'Web Application', 'Laravel 13 on PHP 8.3, port :8000; serves every page and checks each user’s role'));
     p.push(card(320, 210, 370, 110, 'Background Worker', 'Queue worker; prepares résumés for matching and runs AI scoring'));
-    p.push(card(400, 350, 210, 110, 'Mail Service', 'SMTP :1025; test inbox (Mailpit) at :8025'));
+    p.push(card(378, 350, 124, 110, 'Mail Service', 'SMTP :1025; test inbox (Mailpit) at :8025', { size: 12 }));
+    p.push(card(510, 350, 135, 110, 'Embedding Service', 'Ollama with nomic-embed-text; 768-number vectors', { size: 12 }));
 
     p.push(band(770, 20, 300, 470, 'Data Tier'));
     p.push(card(790, 90, 260, 140, 'PostgreSQL 16 + pgvector', 'All records and the 768-number AI vectors; port :5432, reachable from the server only'));
@@ -78,14 +79,15 @@ export function networkModelSvg() {
 
     p.push(band(290, 530, 780, 130, 'External AI Services (Internet)'));
     p.push(card(320, 570, 360, 70, 'Groq', 'Scores how well a graduate fits a job'));
-    p.push(card(700, 570, 350, 70, 'Gemini', 'Scoring fallback; produces 768-number embeddings'));
+    p.push(card(700, 570, 350, 70, 'Gemini', 'Scores matches if Groq does not respond'));
 
     p.push(arrow(220, 250, 320, 125, 'HTTP :8000', { both: true }));
     p.push(arrow(690, 125, 790, 150, 'SQL', { both: true }));
     p.push(arrow(690, 265, 790, 190, 'SQL', { both: true }));
     p.push(arrow(690, 280, 790, 350, 'files', { both: true }));
     p.push(arrow(505, 180, 505, 210, 'jobs'));
-    p.push(arrow(505, 320, 505, 350, 'mail'));
+    p.push(arrow(440, 320, 440, 350, 'mail'));
+    p.push(arrow(578, 320, 578, 350, 'text'));
     p.push(elbow([{ x: 350, y: 320 }, { x: 350, y: 570 }], 'HTTPS'));
     p.push(elbow([{ x: 660, y: 320 }, { x: 660, y: 515 }, { x: 875, y: 515 }, { x: 875, y: 570 }], 'HTTPS'));
 
@@ -102,12 +104,14 @@ export function networkDesignSvg() {
     p.push(band(530, 20, 640, 430, 'GradConnect Server (Docker Compose)'));
     p.push(card(560, 180, 230, 110, 'Web Application Server', 'Laravel 13 on PHP 8.3; pages, accounts and role checks (:8000)'));
     p.push(arrow(485, 235, 560, 235, 'HTTPS', { both: true }));
-    p.push(card(900, 70, 240, 120, 'AI Résumé Matching Module', 'Background worker: résumé text, embeddings, shortlisting and scoring'));
+    p.push(card(900, 70, 240, 120, 'AI Résumé Matching Module', 'Background worker: résumé text, shortlisting and scoring'));
+    p.push(card(560, 65, 230, 85, 'Embedding Service', 'Ollama with nomic-embed-text; turns text into 768-number vectors', { size: 12 }));
+    p.push(arrow(900, 100, 790, 100, 'text', { both: true }));
     p.push(card(900, 300, 240, 120, 'Database Server', 'PostgreSQL 16 with pgvector; reachable only inside the server'));
     p.push(elbow([{ x: 790, y: 210 }, { x: 845, y: 210 }, { x: 845, y: 130 }, { x: 900, y: 130 }], 'jobs'));
     p.push(elbow([{ x: 790, y: 260 }, { x: 845, y: 260 }, { x: 845, y: 360 }, { x: 900, y: 360 }], 'SQL'));
     p.push(arrow(1020, 190, 1020, 300, 'vectors', { both: true }));
-    p.push(card(900, 480, 240, 70, 'Groq and Gemini APIs', 'Scoring and embeddings, over HTTPS'));
+    p.push(card(900, 480, 240, 70, 'Groq and Gemini APIs', 'Match scoring, over HTTPS'));
     p.push(polyline([{ x: 1140, y: 130 }, { x: 1195, y: 130 }, { x: 1195, y: 515 }, { x: 1148, y: 515 }]), arrowHead(1140, 515, -1, 0));
 
     return svgDoc(1220, 570, p.join(''));
@@ -135,13 +139,13 @@ export function networkTopologySvg() {
     p.push(band(260, 360, 600, 250, 'GradConnect Server (Docker)'));
     p.push(rect(280, 400, 560, 190, { dash: '2 3', radius: 4 }));
     p.push(text(560, 414, 'Private internal network', { size: 11, anchor: 'middle', style: 'italic' }));
-    [['Web Application', ':8000'], ['Background Worker', 'queue'], ['Mail Service', ':8025'], ['Database', 'loopback :5432']]
-        .forEach(([name, note], i) => p.push(card(296 + i * 136, 440, 124, 120, name, note, { size: 12 })));
+    [['Web Application', ':8000'], ['Background Worker', 'queue'], ['Mail Service', ':8025'], ['Embedding Service', 'Ollama, internal'], ['Database', 'loopback :5432']]
+        .forEach(([name, note], i) => p.push(card(292 + i * 108, 440, 100, 120, name, note, { size: 12 })));
 
     // External AI services hang off the Internet hub
     // Below the role arc and right of the server, so no box overlaps it.
     p.push(line(cx + 80, cy + 20, 985, 390));
-    p.push(card(900, 390, 170, 90, 'AI Services', 'Groq and Gemini, over HTTPS', { size: 12 }));
+    p.push(card(900, 390, 170, 90, 'AI Scoring', 'Groq and Gemini, over HTTPS', { size: 12 }));
 
     return svgDoc(1180, 630, p.join(''));
 }
@@ -152,7 +156,7 @@ const STACK = [
     ['Bridge', ['Inertia.js 2.0 (server)', 'Inertia.js 2.3 (React client)']],
     ['Back-end', ['PHP 8.3', 'Laravel 13.18', 'Spatie Laravel Permission 8.1', 'Laravel Sanctum 4.3', 'Smalot PDF Parser 2.0']],
     ['Data', ['PostgreSQL 16', 'pgvector']],
-    ['AI Services', ['Groq (scoring)', 'Gemini (scoring fallback)', 'Gemini Embeddings (768)']],
+    ['AI Services', ['Groq (scoring)', 'Gemini (scoring fallback)', 'Ollama nomic-embed-text (embeddings, 768)']],
     ['Environment', ['Docker Compose', 'Mailpit (test mail)']],
     ['Testing', ['PHPUnit 12.5', 'Vitest 3.2', 'React Testing Library 16.3', 'GitHub Actions']],
 ];
@@ -171,35 +175,35 @@ export function techStackSvg() {
     return svgDoc(930, 20 + STACK.length * (rowH + 12) + 8, p.join(''));
 }
 
+/** Fig 19, top to bottom so it reads at full page width in a portrait section. */
 export function aiArchitectureSvg() {
     const p = [];
+    const o = { size: 16 };
     // Two lanes feed the vector store
-    p.push(text(20, 30, 'Résumés', { size: 13, weight: 'bold', style: 'italic' }));
-    p.push(card(20, 45, 170, 80, 'Résumé Upload', 'PDF, Word (.docx) or text'));
-    p.push(card(230, 45, 190, 80, 'Text Extraction', 'Reads the file’s text'));
-    p.push(card(460, 45, 210, 80, 'Embedding', 'Gemini turns the text into 768 numbers'));
-    p.push(text(20, 165, 'Job postings', { size: 13, weight: 'bold', style: 'italic' }));
-    p.push(card(20, 180, 170, 80, 'Job Posting Saved', 'Title, description and qualifications'));
-    p.push(card(460, 180, 210, 80, 'Embedding', 'Gemini turns the posting into 768 numbers'));
-    p.push(arrow(190, 85, 230, 85), arrow(420, 85, 460, 85), arrow(190, 220, 460, 220));
+    p.push(text(20, 28, 'Résumés', { size: 16, weight: 'bold', style: 'italic' }));
+    p.push(text(430, 28, 'Job postings', { size: 16, weight: 'bold', style: 'italic' }));
+    p.push(card(20, 40, 370, 80, 'Résumé Upload', 'PDF, Word (.docx) or text', o));
+    p.push(card(20, 150, 370, 80, 'Text Extraction', 'Reads the file’s text and adds the graduate’s profile', o));
+    p.push(card(20, 260, 370, 90, 'Embedding', 'Ollama (nomic-embed-text) turns the text into 768 numbers, on the server', o));
+    p.push(card(430, 40, 370, 80, 'Job Posting Saved', 'Title, description, qualifications and required skills', o));
+    p.push(card(430, 260, 370, 90, 'Embedding', 'Ollama (nomic-embed-text) turns the posting into 768 numbers, on the server', o));
+    p.push(arrow(205, 120, 205, 150), arrow(205, 230, 205, 260), arrow(615, 120, 615, 260));
 
-    p.push(card(710, 100, 220, 110, 'Vector Store', 'PostgreSQL with pgvector keeps every résumé and posting vector'));
-    p.push(arrow(670, 85, 710, 130), arrow(670, 220, 710, 180));
+    p.push(card(200, 390, 420, 90, 'Vector Store', 'PostgreSQL with pgvector keeps every résumé and posting vector', o));
+    p.push(arrow(205, 350, 300, 390), arrow(615, 350, 520, 390));
+    p.push(card(200, 510, 420, 90, 'Shortlisting', 'The 20 nearest matches by cosine similarity, computed in the database', o));
+    p.push(card(200, 630, 420, 100, 'AI Scoring', 'Groq scores each shortlisted pair, with Gemini as the fallback; similarity is kept if neither answers', o));
+    p.push(card(200, 760, 420, 90, 'job_match_results', 'Fit score, explanation, matched and missing skills, recommendation', o));
+    p.push(arrow(410, 480, 410, 510), arrow(410, 600, 410, 630), arrow(410, 730, 410, 760));
 
-    p.push(card(970, 100, 220, 110, 'Shortlisting', 'Nearest matches by cosine similarity, computed in the database'));
-    p.push(card(1230, 100, 240, 110, 'AI Scoring', 'Groq scores each shortlisted pair; Gemini is the fallback if Groq fails'));
-    p.push(arrow(930, 155, 970, 155), arrow(1190, 155, 1230, 155));
+    p.push(card(20, 890, 245, 90, 'Job Recommendations', 'Graduates’ best-fitting jobs', o));
+    p.push(card(287, 890, 245, 90, 'Candidate Matches', 'Partners’ ranked candidates', o));
+    p.push(card(554, 890, 245, 90, 'Skill Gap Analysis', 'Most-missed skills and learning resources', o));
+    p.push(arrow(410, 850, 142, 890), arrow(410, 850, 410, 890), arrow(410, 850, 676, 890));
 
-    p.push(card(1230, 260, 240, 110, 'job_match_results', 'Fit score, explanation, matched skills and skill gaps'));
-    p.push(arrow(1350, 210, 1350, 260));
+    p.push(card(20, 1020, 370, 80, 'Match Feedback', 'Graduates rate each match helpful or not helpful', o));
+    p.push(card(430, 1020, 370, 80, 'Platform Status', 'Admin monitors AI success rates, match feedback and hire ratings', o));
+    p.push(arrow(142, 980, 142, 1020), arrow(390, 1060, 430, 1060));
 
-    p.push(card(830, 420, 200, 70, 'Job Recommendations', 'Graduates’ best-fitting jobs', { size: 12 }));
-    p.push(card(1050, 420, 200, 70, 'Candidate Matches', 'Partners’ ranked candidates', { size: 12 }));
-    p.push(card(1270, 420, 200, 70, 'Skill Gap Analysis', 'Missing skills and resources', { size: 12 }));
-    p.push(arrow(1350, 370, 930, 420), arrow(1350, 370, 1150, 420), arrow(1350, 370, 1370, 420));
-
-    p.push(card(430, 420, 320, 70, 'Match Feedback', 'Graduates rate each match helpful or not helpful', { size: 12 }));
-    p.push(line(830, 455, 750, 455), arrowHead(750, 455, -1, 0));
-
-    return svgDoc(1490, 510, p.join(''));
+    return svgDoc(820, 1120, p.join(''));
 }

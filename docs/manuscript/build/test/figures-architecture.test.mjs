@@ -27,7 +27,7 @@ test('technology stack names the installed versions', () => {
 
 test('AI architecture follows the real matching pipeline', () => {
     const svg = aiArchitectureSvg();
-    has(svg, 'Gemini', '768', 'cosine similarity', 'Groq', 'fallback', 'job_match_results', 'Skill Gap Analysis');
+    has(svg, 'Ollama', 'nomic-embed-text', 'Gemini', '768', 'cosine similarity', 'Groq', 'fallback', 'job_match_results', 'Skill Gap Analysis', 'Platform Status');
 });
 
 test('network design follows the manuscript: devices, Internet, web server, AI module, database', async () => {

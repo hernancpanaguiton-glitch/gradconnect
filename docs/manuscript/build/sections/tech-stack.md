@@ -1,6 +1,6 @@
 ## Technology Stack
 
-The Technology Stack of GradConnect shows the technologies used to build each layer of the system. Users reach the system through a web browser on any device. The pages are written in React 18.3 with TypeScript 5.9, styled with Tailwind CSS 3.4, and built with Vite 7.3. Inertia.js connects these pages to the Laravel 13.18 back end, which runs on PHP and handles routing, sign-in, role-based access through Spatie Laravel Permission 8.1, and every system function. Data is kept in a PostgreSQL 16 database with the pgvector extension, which stores the AI representations of résumés and job postings and finds the most similar ones. Groq and Gemini provide the AI matching and text analysis, and the whole system runs in Docker containers so that it installs the same way on any computer.
+The Technology Stack of GradConnect shows the technologies used to build each layer of the system. Users reach the system through a web browser on any device. The pages are written in React 18.3 with TypeScript 5.9, styled with Tailwind CSS 3.4, and built with Vite 7.3. Inertia.js connects these pages to the Laravel 13.18 back end, which runs on PHP and handles routing, sign-in, role-based access through Spatie Laravel Permission 8.1, and every system function. Data is kept in a PostgreSQL 16 database with the pgvector extension, which stores the AI representations of résumés and job postings and finds the most similar ones. Groq and Gemini provide the AI matching and text analysis (the embeddings can also be produced on the server itself with Ollama), and the whole system runs in Docker containers so that it installs the same way on any computer.
 
 The updated diagram is Figure 48 in the Figures part of this document.
 
@@ -37,7 +37,7 @@ The following software was used to develop GradConnect. Version numbers are thos
 
 - Groq (match scoring, primary)
 - Gemini (match scoring, fallback)
-- Gemini Embeddings (768 dimensions)
+- Gemini Embeddings (768 dimensions), or nomic-embed-text through Ollama on the server
 
 **Environment:**
 

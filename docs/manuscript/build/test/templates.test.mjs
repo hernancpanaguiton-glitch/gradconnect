@@ -5,7 +5,7 @@ import {
     formsChecklistSection, recommendationsSection, validationBoardSection,
 } from '../sections/templates.mjs';
 import { buildDocument } from '../build.mjs';
-import { docxXml, plainText, readSection } from './helpers.mjs';
+import { docxXml, load, plainText, readSection } from './helpers.mjs';
 
 test('alpha form has the 14 Appendix U criteria verbatim', async () => {
     const xml = await docxXml(await buildDocument([alphaSection]));
@@ -28,8 +28,16 @@ test('acceptance matrix has AC1–AC9 and no prefilled decisions', async () => {
     assert.ok(xml.includes('Dr. Janette Q. Tanquis'));
 });
 
+test('every figure in the conclusion comes from the survey results', async () => {
+    const known = new Set(Object.values(load('survey-results.json').tokens));
+    const text = (await docxXml(await buildDocument([conclusionSection]))).replace(/<[^>]+>/g, ' ');
+    const numbers = text.match(/\b\d\.\d{2}\b/g) ?? [];
+    assert.ok(numbers.length > 10);
+    for (const n of numbers) assert.ok(known.has(n), n);
+});
+
 test('templates contain no invented numbers', async () => {
-    const xml = await docxXml(await buildDocument([alphaSection, acceptanceSection, conclusionSection]));
+    const xml = await docxXml(await buildDocument([alphaSection, acceptanceSection]));
     const text = xml.replace(/<[^>]+>/g, ' ');
     assert.doesNotMatch(text.replace(/\d\.\d\d\s*–\s*\d\.\d\d/g, ''), /\b\d\.\d{2}\b/);
 });
@@ -48,9 +56,9 @@ test('recommendations carry the findings made while building this document', () 
     assert.match(md, /Colleges and Programs/);
 });
 
-test('conclusion has one slot per objective', () => {
+test('conclusion answers each of the four objectives', () => {
     const md = readSection('conclusion.md');
-    assert.ok((md.match(/«TO FILL: finding for /g) || []).length >= 10);
+    for (const n of [1, 2, 3, 4]) assert.ok(md.includes(`**Objective ${n}:`), `objective ${n}`);
 });
 
 test('every remaining section renders its tag', async () => {

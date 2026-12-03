@@ -12,7 +12,7 @@ const MEANING = [
     ['TO FILL', 'Information that must come from people: ratings, decisions, signatures and findings.'],
     ['ASSIGN PROGRAMMER', 'A module added since the proposal, for the Project Manager to assign to a proponent.'],
     ['SCREENSHOT', 'A screen capture or diagram for the team to insert.'],
-    ['RENUMBER', 'A figure number to set once the section is placed in the manuscript.'],
+    ['RENUMBER', 'A table or figure number Word fills in: after pasting into the manuscript, press Ctrl+A, then F9.'],
 ];
 
 export const coverSection = {

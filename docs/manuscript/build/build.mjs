@@ -14,7 +14,8 @@ import { createTableCounter } from './lib/numbering.mjs';
 import { dataDictionarySection } from './sections/data-dictionary.mjs';
 import { erdSection } from './sections/erd-dbml.mjs';
 import { modulesSection } from './sections/modules.mjs';
-import { testingSection } from './sections/testing.mjs';
+import { testingSection, unitTestingAppendixSection } from './sections/testing.mjs';
+import { respondentsSection, surveyResultsSection } from './sections/survey.mjs';
 import { figuresLandscapeSection, figuresSection } from './sections/figures.mjs';
 import { abstractSection, installationSection, networkSection, techStackSection, userGuideSection } from './sections/prose.mjs';
 import {
@@ -30,6 +31,8 @@ export const SECTIONS = [
     coverSection,
     correctionsSection,
     abstractSection,
+    respondentsSection,
+    surveyResultsSection,
     validationBoardSection,
     dataDictionarySection,
     erdSection,
@@ -46,6 +49,7 @@ export const SECTIONS = [
     figuresSection,
     figuresLandscapeSection,
     formsChecklistSection,
+    unitTestingAppendixSection,
 ];
 
 /**

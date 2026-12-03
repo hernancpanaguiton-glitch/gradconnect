@@ -6,7 +6,7 @@ The researchers tested GradConnect at the four levels set out in the Capstone Pr
 
 **Integration testing** checked that modules work together, such as a new job posting being matched against graduates' résumés and the results reaching the employer's candidate list. These flows were covered by automated tests that pass work from one module to the next.
 
-**Alpha testing** was carried out by «TO FILL: number of testers» testers using the deployed system, with the step-by-step test guide prepared for GradConnect, which has 134 checks covering every user role, mobile screens and both colour themes. Testers rated the system on the criteria in the manual's Alpha Testing form.
+**Alpha testing** was carried out by «TO FILL: number of testers» testers using the deployed system, with the step-by-step test guide prepared for GradConnect, which has 141 checks covering every user role, mobile screens and both colour themes. Testers rated the system on the criteria in the manual's Alpha Testing form.
 
 **Acceptance testing** was conducted with «TO FILL: name or office of the project sponsor» to confirm that the system meets the acceptance criteria derived from the objectives of the study.
 

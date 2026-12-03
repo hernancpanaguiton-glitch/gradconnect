@@ -1,0 +1,232 @@
+{
+  "U107": {
+    "kind": "app",
+    "action": "The SAO selects graduate Maria Reyes and clicks \"Mark Cleared\" for Library",
+    "result": "Library now shows as Cleared on Maria Reyes's checklist"
+  },
+  "U108": {
+    "kind": "test",
+    "action": "The automated test that performs this case (tests/Feature/ClearanceControllerTest.php)",
+    "result": "The test passed in the recorded run of 2026-11-25"
+  },
+  "U109": {
+    "kind": "app",
+    "action": "The student fills in a financial concern and clicks Submit",
+    "result": "The concern is recorded and listed under My Concerns as open"
+  },
+  "U110": {
+    "kind": "app",
+    "action": "After Add, Maria Reyes is listed as a recipient; the SAO now clicks × to remove her",
+    "result": "After removal the recipient list is empty again (\"No recipients yet\")"
+  },
+  "U111": {
+    "kind": "app",
+    "action": "A Department Head with no college picks theirs from \"Select your college…\"",
+    "result": "The college is saved (\"College updated.\") and the prompt disappears"
+  },
+  "U112": {
+    "kind": "test",
+    "action": "The automated test that performs this case (tests/Feature/DepartmentAssignmentTest.php)",
+    "result": "The test passed in the recorded run of 2026-11-25"
+  },
+  "U113": {
+    "kind": "app",
+    "action": "The admin sets the Department Head's college to College of Computer Studies and clicks Save Changes",
+    "result": "Saved (\"User updated.\"), and reopening the account shows the college stored"
+  },
+  "U114": {
+    "kind": "app",
+    "action": "The Administrator signs in",
+    "result": "Opening the dashboard shows the admin dashboard"
+  },
+  "U115": {
+    "kind": "app",
+    "action": "The student Noah Cruz signs in",
+    "result": "Opening the dashboard shows the student dashboard"
+  },
+  "U116": {
+    "kind": "app",
+    "action": "The partner's own postings (Job Postings): 7, of which 6 are open",
+    "result": "Their dashboard counts those open postings under Active Postings"
+  },
+  "U117": {
+    "kind": "app",
+    "action": "The Industry Partner clicks Talent Search in the menu",
+    "result": "The Talent Search page lists graduates"
+  },
+  "U118": {
+    "kind": "app",
+    "action": "The partner searches for the skill \"MySQL\"",
+    "result": "Only graduates who list MySQL are shown"
+  },
+  "U119": {
+    "kind": "app",
+    "action": "All graduates listed; the partner ticks \"Has résumé\" and clicks Search",
+    "result": "Fewer graduates are found, every card carrying a Résumé badge"
+  },
+  "U120": {
+    "kind": "app",
+    "action": "Signed in as alumnus Maria Reyes, the user goes straight to Talent Search (/talent-search)",
+    "result": "The server refuses the page with 403 Forbidden"
+  },
+  "U121": {
+    "kind": "app",
+    "action": "The alumnus opens Skill Gap Analysis from the menu",
+    "result": "Missing skills are ranked by how many matched jobs flag them, highest first"
+  },
+  "U122": {
+    "kind": "test",
+    "action": "The automated test that performs this case (tests/Feature/SkillGapControllerTest.php)",
+    "result": "The test passed in the recorded run of 2026-11-25"
+  },
+  "U123": {
+    "kind": "app",
+    "action": "Alumni Affairs' resource \"React Performance Workshop\" is linked to the skills JavaScript and React",
+    "result": "A learning resource linked to the gap (\"React Performance Workshop\") is recommended under it"
+  },
+  "U124": {
+    "kind": "app",
+    "action": "Signed in as an Industry Partner, the user goes straight to Skill Gap Analysis (/skill-gap)",
+    "result": "The server refuses the page with 403 Forbidden"
+  },
+  "U125": {
+    "kind": "app",
+    "action": "Alumni Affairs fills in a new course and links it to the skill Docker, then clicks Save Resource",
+    "result": "The resource is saved and listed with its Docker skill tag"
+  },
+  "U126": {
+    "kind": "app",
+    "action": "Alumni Affairs' full list: one new resource restricted to BS Computer Science, one to BS Nursing",
+    "result": "Computer Science student Noah Cruz sees general resources and the BS Computer Science one, not the BS Nursing one"
+  },
+  "U127": {
+    "kind": "app",
+    "action": "The student's Guidance Resources page has no \"+ New Resource\" button; they open /learning-resources/create directly",
+    "result": "The server refuses the create page with 403 Forbidden"
+  },
+  "U128": {
+    "kind": "app",
+    "action": "Alumni Affairs clicks Delete on the \"[UT-C] Docker Essentials\" resource and confirms",
+    "result": "The resource is removed from the list (the count drops by one)"
+  },
+  "U129": {
+    "kind": "app",
+    "action": "Alumni Affairs publishes an announcement for the Alumni audience only",
+    "result": "The alumnus is notified; the student, outside the audience, is not"
+  },
+  "U130": {
+    "kind": "app",
+    "action": "The admin saves an announcement for Everyone as a draft",
+    "result": "The draft is saved, and 15 s later no notification about it has reached anyone (e.g. the alumnus)"
+  },
+  "U131": {
+    "kind": "app",
+    "action": "Signed in as alumnus Maria Reyes, the user goes straight to the announcement form (/announcements/create)",
+    "result": "The server refuses the page with 403 Forbidden"
+  },
+  "U132": {
+    "kind": "app",
+    "action": "The admin clicks Delete on \"[UT-C] Draft Notice mwv8eje6\" and confirms",
+    "result": "The announcement is removed from the list"
+  },
+  "U133": {
+    "kind": "app",
+    "action": "Alumni Affairs fills in a published event (capacity 1) and clicks Create",
+    "result": "The event is created and shown on the Events board"
+  },
+  "U134": {
+    "kind": "test",
+    "action": "The automated test that performs this case (tests/Feature/EventControllerTest.php)",
+    "result": "The test passed in the recorded run of 2026-11-25"
+  },
+  "U135": {
+    "kind": "app",
+    "action": "The event is full (1 / 1 going); the student clicks \"I'm going\"",
+    "result": "The RSVP is refused; the page shows \"This event is at capacity.\""
+  },
+  "U136": {
+    "kind": "test",
+    "action": "The automated test that performs this case (tests/Feature/AccessControlHardeningTest.php)",
+    "result": "The test passed in the recorded run of 2026-11-25"
+  },
+  "U137": {
+    "kind": "app",
+    "action": "The alumnus has posted an update and now replies to it with a comment",
+    "result": "Both the post and the comment are published"
+  },
+  "U138": {
+    "kind": "app",
+    "action": "Signed in as student Noah Cruz, the user goes straight to the Alumni Community (/community)",
+    "result": "The server refuses the page with 403 Forbidden"
+  },
+  "U139": {
+    "kind": "app",
+    "action": "Delete appears only on the alumnus's own post (not on other members' posts); they click it and confirm",
+    "result": "The own post is removed; other members' posts remain"
+  },
+  "U140": {
+    "kind": "app",
+    "action": "Alumni Affairs sees an alumnus's post and comment, each with its own remove control (Delete, ×)",
+    "result": "After removing the comment and then the post, both are gone from the community feed"
+  },
+  "U141": {
+    "kind": "app",
+    "action": "The alumnus chooses SAO staff member Grace Villanueva under \"New conversation with…\" and clicks Start",
+    "result": "A conversation with Grace Villanueva opens, ready for the first message"
+  },
+  "U142": {
+    "kind": "test",
+    "action": "The automated test that performs this case (tests/Feature/MessageControllerTest.php)",
+    "result": "The test passed in the recorded run of 2026-11-25"
+  },
+  "U143": {
+    "kind": "app",
+    "action": "Signed in as student Noah Cruz, the user goes straight to conversation #1 (between the alumnus and Alumni Affairs) (/messages/1)",
+    "result": "The server refuses the page with 403 Forbidden"
+  },
+  "U144": {
+    "kind": "app",
+    "action": "SAO's inbox: the new message from Maria Reyes carries an unread dot; SAO opens it",
+    "result": "Once opened, the conversation no longer shows as unread"
+  },
+  "U145": {
+    "kind": "app",
+    "action": "The admin clicks into the search bar",
+    "result": "With only one character (\"a\") typed, no search runs and no results appear"
+  },
+  "U146": {
+    "kind": "app",
+    "action": "The admin types \"Maria\" in the search bar",
+    "result": "The account Maria Reyes is found under Accounts"
+  },
+  "U147": {
+    "kind": "app",
+    "action": "Alumnus Maria Reyes types \"Noah\" in the search bar",
+    "result": "No Accounts group is returned to a graduate"
+  },
+  "U148": {
+    "kind": "app",
+    "action": "The admin types \"Noah\" and at once replaces it with \"Maria\", without pausing",
+    "result": "The results shown are for the final query \"Maria\", not the earlier \"Noah\""
+  },
+  "U149": {
+    "kind": "app",
+    "action": "In Settings › Privacy, the alumnus clicks Export",
+    "result": "A JSON file of the user's own data is downloaded (opening lines shown)"
+  },
+  "U150": {
+    "kind": "test",
+    "action": "The automated test that performs this case (tests/Feature/AccountDataExportControllerTest.php)",
+    "result": "The test passed in the recorded run of 2026-11-25"
+  },
+  "U151": {
+    "kind": "app",
+    "action": "The alumnus switches the Announcements notification off",
+    "result": "After reloading the page the new setting is still there: it was saved"
+  },
+  "U152": {
+    "kind": "app",
+    "action": "A wrong current password is entered with a new password; the user clicks Update password",
+    "result": "The change is refused with an error under Current password"
+  }
+}
