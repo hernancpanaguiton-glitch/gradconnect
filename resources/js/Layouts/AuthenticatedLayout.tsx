@@ -3,7 +3,7 @@ import ThemeToggle from '@/Components/ThemeToggle';
 import useBodyScrollLock from '@/hooks/useBodyScrollLock';
 import useDismiss from '@/hooks/useDismiss';
 import { useIsDesktop } from '@/hooks/useMediaQuery';
-import { getNavFor, NavSection, ROLE_LABELS } from '@/lib/nav';
+import { activeHref, getNavFor, NavSection, ROLE_LABELS } from '@/lib/nav';
 import { PageProps } from '@/types';
 import { Link, router, usePage } from '@inertiajs/react';
 import {
@@ -59,10 +59,8 @@ export default function AuthenticatedLayout({ children }: PropsWithChildren) {
 
     useBodyScrollLock(sidebarOpen && !isDesktop);
 
-    function isActive(href: string) {
-        if (href === '#') return false;
-        return href === '/dashboard' ? currentPath === '/dashboard' : currentPath.startsWith(href);
-    }
+    const activeLink = activeHref(currentPath, navSections.flatMap((s) => s.items.map((i) => i.href)));
+    const isActive = (href: string) => href === activeLink;
 
     function handleLogout() {
         router.post(route('logout'));

@@ -50,6 +50,18 @@ export { ROLE_LABELS, roleLabel } from '@/lib/roles';
 
 const dashboard: NavItem = { label: 'Dashboard', href: '/dashboard', icon: LayoutDashboard };
 
+/**
+ * The one menu link to highlight for a path: the most specific link whose
+ * address is the path or a parent of it, matched by whole segments. With a
+ * plain prefix test, /reports/employability also lit "Reports Hub" (/reports).
+ */
+export function activeHref(path: string, hrefs: string[]): string | null {
+    const matches = hrefs.filter((href) => href !== '#'
+        && (path === href || (href !== '/dashboard' && path.startsWith(`${href}/`))));
+
+    return matches.sort((a, b) => b.length - a.length)[0] ?? null;
+}
+
 export function getNavFor(user: User): NavSection[] {
     if (user.roles.includes('admin')) {
         return [

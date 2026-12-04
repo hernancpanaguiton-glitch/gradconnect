@@ -2,6 +2,7 @@
 
 namespace Tests\Feature;
 
+use App\Models\Department;
 use App\Models\GraduateProfile;
 use App\Models\Skill;
 use App\Models\User;
@@ -85,5 +86,22 @@ class TalentSearchTest extends TestCase
         $this->actingAs($alumni)
             ->get(route('talent-search'))
             ->assertForbidden();
+    }
+
+    public function test_college_filter_includes_graduates_in_its_programs(): void
+    {
+        $partner = User::factory()->industryPartner()->create();
+        $cba = Department::create(['name' => 'College of Business and Accountancy', 'code' => 'CBA', 'type' => 'college']);
+        $bsa = Department::create(['name' => 'BS Accountancy', 'code' => 'BSA', 'type' => 'program', 'parent_id' => $cba->id]);
+        $ccs = Department::create(['name' => 'College of Computer Studies', 'code' => 'CCS', 'type' => 'college']);
+        $bsit = Department::create(['name' => 'BS Information Technology', 'code' => 'BSIT', 'type' => 'program', 'parent_id' => $ccs->id]);
+        $this->candidate('Ana', 'Cruz')->update(['department_id' => $bsa->id]);      // in a CBA program
+        $this->candidate('Ben', 'Lim')->update(['department_id' => $cba->id]);       // college only, no program
+        $this->candidate('Carl', 'Tan')->update(['department_id' => $bsit->id]);     // another college
+
+        $this->actingAs($partner)
+            ->get(route('talent-search', ['college' => $cba->id]))
+            ->assertOk()
+            ->assertInertia(fn ($page) => $page->has('candidates.data', 2));
     }
 }

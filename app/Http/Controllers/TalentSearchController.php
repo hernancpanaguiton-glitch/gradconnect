@@ -28,7 +28,9 @@ class TalentSearchController extends Controller
             ->with(['user', 'department', 'skills'])
             ->withCount('resumes')
             ->whereHas('user')
-            ->when($collegeId, fn ($query) => $query->where('department_id', $collegeId))
+            // Most graduates are recorded under a program, so a college covers
+            // its own row and every program beneath it.
+            ->when($collegeId, fn ($query) => $query->whereIn('department_id', Department::expandToProgramIds($collegeId)))
             ->when($withResume, fn ($query) => $query->has('resumes'))
             ->when($search, function ($query) use ($search, $like) {
                 $query->where(function ($sub) use ($search, $like) {
