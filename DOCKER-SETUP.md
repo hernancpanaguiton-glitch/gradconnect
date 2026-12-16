@@ -157,7 +157,9 @@ Open your browser to:
 
 ### 👉 http://localhost:8000
 
-> 📧 **New sign-ups:** when you register a **Graduate Student** or **Alumni** account, a confirmation email is sent. Open the Mailpit inbox at **http://localhost:8025** to find it and click the verification link. Every other role — **Industry Partner, Alumni Affairs Office, Student Affairs Office, Department Head and Admin** — waits for an administrator to approve it (log in as `admin@gradconnect.edu.ph`, open **User Management**, and set the account to *Active*).
+> 📧 **New sign-ups:** every role now gives an ID number and a photo of the ID (employers: a business permit), and an AI service checks them. Students and staff are let in automatically when their ID matches the **School ID List**; an **Admin** account also needs an existing admin's approval. The list starts empty, so to try this, add AI keys ([step 8](#8-optional-enable-ai-matching)) and follow section 3 of `GradConnect-Tester-Guide.html`, using `http://localhost:8000` and the accounts below. Use made-up IDs only, never a real one.
+>
+> Without AI keys, every new account waits for an administrator: log in as `admin@gradconnect.edu.ph`, open **User Management**, click **Needs review**, then **Approve**. Every new account also gets a confirmation email: open the Mailpit inbox at **http://localhost:8025** and click the link in it.
 
 Log in with one of the seeded demo accounts. The password for every one of them is `password`.
 
@@ -167,7 +169,7 @@ Log in with one of the seeded demo accounts. The password for every one of them 
 | Alumni | `alumni@gradconnect.edu.ph` |
 | Industry Partner | `partner@gradconnect.edu.ph` |
 | Alumni Affairs Office | `alumni.affairs@gradconnect.edu.ph` |
-| Department Head | `depthead.ccs@gradconnect.edu.ph` |
+| Dean / Department Head | `depthead.ccs@gradconnect.edu.ph` |
 | Student Affairs Office | `sao@gradconnect.edu.ph` |
 | Admin | `admin@gradconnect.edu.ph` |
 
@@ -177,7 +179,7 @@ Log in with one of the seeded demo accounts. The password for every one of them 
 
 ## 8. (Optional) Enable AI matching
 
-GradConnect runs perfectly fine without AI keys — the résumé ↔ job **AI recommendations** simply stay empty. To turn them on:
+GradConnect runs without AI keys, but the résumé ↔ job **AI recommendations** stay empty and an administrator must approve every new account. To turn the AI features on:
 
 1. Open `.env.docker` in a text editor.
 2. Paste the shared keys into these lines:
@@ -195,8 +197,8 @@ GradConnect runs perfectly fine without AI keys — the résumé ↔ job **AI re
    ```
 
 Both providers offer free tiers. Your instructor may share a key, or you can create your own:
-- **Gemini** (embeddings): <https://aistudio.google.com/app/apikey>
-- **Groq** (scoring): <https://console.groq.com/keys>
+- **Gemini** (embeddings, and the backup when Groq is unavailable): <https://aistudio.google.com/app/apikey>
+- **Groq** (scoring, and reading ID photos): <https://console.groq.com/keys>
 
 ---
 
@@ -249,8 +251,8 @@ docker compose run --rm frontend-tests
 
 **What a pass looks like:**
 
-- Back-end: the last lines read `Tests: 5 skipped, 504 passed` (the numbers grow as tests are added) and there is **no** `failed`.
-- Front-end: `Test Files 29 passed` and `Tests 154 passed`, with no `failed`.
+- Back-end: the last lines read `Tests: 5 skipped, 616 passed` (the numbers grow as tests are added) and there is **no** `failed`.
+- Front-end: `Test Files 33 passed` and `Tests 169 passed`, with no `failed`.
 
 > The **5 skipped** back-end tests are expected. They check the AI vector search, which needs PostgreSQL with pgvector; the tests run on a temporary SQLite database that has no vector support, so they skip themselves.
 
