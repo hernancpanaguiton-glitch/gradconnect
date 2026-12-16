@@ -14,7 +14,7 @@ class JobMatchResult extends Model
     protected $fillable = [
         'job_posting_id', 'graduate_profile_id', 'resume_id',
         'similarity', 'fit_score', 'explanation', 'skill_gaps',
-        'matched_skills', 'recommendation', 'scored_by', 'scored_at',
+        'matched_skills', 'recommendation', 'scored_by', 'scored_at', 'input_hash',
     ];
 
     protected function casts(): array
