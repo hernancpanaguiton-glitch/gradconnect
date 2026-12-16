@@ -13,7 +13,8 @@ This puts GradConnect on the internet at your own domain, with HTTPS, on a Hosti
 - **A Hostinger VPS** (KVM plans) with **at least 4 GB of RAM**. The first build compiles the front end and needs the memory.
 - **A domain name** (for example `gradconnect-uclm.com`), from Hostinger or any registrar. You can start without one and add it later; without it the site runs on plain HTTP only.
 - **An email account to send from**, such as `no-reply@your-domain`. New graduates must confirm their email address to sign in, so this must work. Email goes out through **Resend** (free plan is enough; verify your domain there), with a Hostinger email account as the backup.
-- **AI keys** (optional): `GEMINI_API_KEY` and `GROQ_API_KEY`, the same as in local testing.
+- **AI keys**: `GROQ_API_KEY` and `GEMINI_API_KEY`, the same as in local testing. The site runs without them, but then every new account waits for an administrator and matches get no score. Set both, so one takes over when the other is unavailable.
+- **The school's ID list** as a CSV file, so new students and staff can be verified automatically (step 11).
 
 On your own computer you need a terminal: PowerShell on Windows, or Terminal on macOS.
 
@@ -97,7 +98,8 @@ The two `openssl` lines each print a random value. In the editor:
 | `MAIL_USERNAME`, `MAIL_FROM_ADDRESS` | The sending address, e.g. `no-reply@gradconnect-uclm.com`. |
 | `MAIL_PASSWORD` | That email account's password. |
 | `RESEND_API_KEY` | Your [Resend](https://resend.com) API key; Resend sends the email, and the account above takes over if it fails. The `MAIL_FROM_ADDRESS` domain must be verified in Resend. No key? Set `MAIL_MAILER=smtp`. |
-| `GEMINI_API_KEY`, `GROQ_API_KEY` | Your AI keys, or leave empty. |
+| `GEMINI_API_KEY`, `GROQ_API_KEY` | Your AI keys. Without either, an administrator must approve every new account. |
+| `GROQ_VISION_MODEL` | Leave as it is. It is the Groq model that reads ID photos, and it must be one that accepts images. |
 
 Save with `Ctrl` + `O`, `Enter`, then exit with `Ctrl` + `X`.
 
@@ -169,9 +171,12 @@ docker compose exec app php artisan app:create-test-accounts
 
 1. Open `https://your-domain`. The home page loads, with a padlock in the address bar.
 2. Sign in with the administrator account from step 10.
-3. In a private window, register as a **Graduate Student** with a real email address you can read. The confirmation email arrives, and its link works.
-4. As the administrator, open **Colleges & Programs**. All ten UCLM colleges are there.
-5. If you set AI keys: as the graduate, upload a résumé. Within a minute or two, **Recommendations** show matches, as long as there are open job postings.
+3. As the administrator, open **Colleges & Programs**. All ten UCLM colleges are there.
+4. Open **School ID List** and upload the school's CSV file. Its columns are `id_number, last_name, first_name, role, college_code`. The role is `student`, `alumni`, `sao`, `alumni_affairs`, `department_head` or `admin`; a department head also needs a college code, such as `CCS`. Uploading again adds and updates people but removes nobody. **While the list is empty, nobody with a school ID can be verified automatically.**
+5. In a private window, register as a **Graduate Student** who is on the list, with an email address you can read, the ID number and a photo of the ID. Within a minute or so the account is let in without an administrator. The confirmation email arrives, and its link works. On a UAT server use a made-up person and card instead of a real ID, as `GradConnect-Tester-Guide.html` section 3 shows.
+6. As the graduate, upload a résumé. Within a minute or two, **Recommendations** show matches, as long as there are open job postings.
+
+> 🔒 The ID list holds personal data. Never put it in the project folder or on GitHub, and delete copies you no longer need.
 
 ---
 
@@ -181,12 +186,29 @@ Run these in `/opt/gradconnect`.
 
 | Goal | Command |
 |------|---------|
-| Update to the latest code | `git pull` then `docker compose up -d --build` |
+| Update to the latest code | See **Updating** below |
+| Match every résumé to the open jobs again | `docker compose exec app php artisan app:match-all` |
 | Apply changed settings (`.env`) | `docker compose up -d` |
 | See what's running | `docker compose ps` |
 | Follow the app log | `docker compose logs -f app` |
 | Laravel's own error log | `docker compose exec app tail -n 50 storage/logs/laravel.log` |
 | Restart everything | `docker compose restart` |
+
+**Updating.** Back up first, then build while the old version keeps running, then switch. New database migrations run by themselves at the switch, and the site is away for a few seconds:
+
+```bash
+mkdir -p /root/backups
+docker compose exec -T db pg_dump -U gradconnect gradconnect | gzip > /root/backups/before-update-$(date +%F-%H%M).sql.gz
+docker compose exec -T app tar czf - -C /app storage > /root/backups/before-update-storage-$(date +%F-%H%M).tgz
+git pull
+docker compose build
+docker compose up -d
+docker compose exec app php artisan migrate:status
+```
+
+The last command should show every migration as **Ran**. The second backup holds uploaded files, such as résumés, which the database backup does not. When you update from a version older than 16 December 2026, also run `app:match-all` once: matching now starts by itself when a résumé or job changes, which does nothing for those already there.
+
+**AI limits.** Free AI plans allow a limited number of requests a day. On 16 December 2026 that was 100 for the Groq scoring model and 20 for the Gemini model; both can change. When a limit is reached, new matches say "Not scored yet" and new accounts may wait for an administrator. Nothing is lost: run `app:match-all` after the limit resets. It skips matches that are already up to date. If you expect many sign-ups at once, such as on a demo day, use a paid plan. A Gemini key that is also used on a developer's computer shares the same limit.
 
 > ⚠️ **Never run these on the live server:** `php artisan test`, `migrate:fresh`, `db:seed`, or `docker compose down -v`. Each one erases or replaces real data. Never set `APP_DEBUG=true` either: error pages would show your settings to visitors.
 
@@ -243,6 +265,12 @@ fallocate -l 2G /swapfile && chmod 600 /swapfile && mkswap /swapfile && swapon /
 echo '/swapfile none swap sw 0 0' >> /etc/fstab
 docker compose up -d --build
 ```
+
+**Every new account waits for an administrator**
+Check that the school ID list is uploaded and that both AI keys are set. **User Management → Needs review** shows the reason for each account: "not on the school ID list" means the list, and "the AI service was not available" means the keys or their daily limit.
+
+**Matches say "Not scored yet"**
+The AI limit was reached. See *AI limits* in step 12.
 
 **A page shows "Server Error"**
 Read the last lines of Laravel's log (step 12). The real error is there; production deliberately hides it from visitors.
