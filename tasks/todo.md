@@ -151,7 +151,7 @@ Work on a new copy of `GRADCONNECT-For-Checking-Revised.docx`. The original stay
 
 ### [ ] Task 17: Bring the rest of the manuscript in line (M)
 - [x] Unit Testing cases whose tests changed in Phases A–C are rewritten (`docs/manuscript/build/data/unit-cases.json`)
-- [ ] The test run is recorded again after the code is committed, so the evidence names the right commit
+- [x] The test run is recorded again after the code is committed, so the evidence names the right commit
 - [x] Data dictionary, ERD, storyboards, List of Modules, Unit Testing, User Guide and limitations match the new system
 - [x] Contents, table and figure numbers are updated, and the PDF is exported
 - **Verify:** read the PDF page by page; compare the data dictionary with the migrations
