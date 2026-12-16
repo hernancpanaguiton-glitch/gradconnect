@@ -5,6 +5,7 @@ namespace App\Models;
 use App\Support\Roles;
 use Database\Factories\UserFactory;
 use Illuminate\Contracts\Auth\MustVerifyEmail;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
@@ -53,6 +54,12 @@ class User extends Authenticatable implements MustVerifyEmail
      */
     protected $appends = ['name'];
 
+    protected static function booted(): void
+    {
+        // The row goes with the user; the photo on disk would not.
+        static::deleting(fn (User $user) => $user->idVerification?->deletePhoto());
+    }
+
     protected function casts(): array
     {
         return [
@@ -84,6 +91,11 @@ class User extends Authenticatable implements MustVerifyEmail
     public function graduateProfile(): HasOne
     {
         return $this->hasOne(GraduateProfile::class);
+    }
+
+    public function idVerification(): HasOne
+    {
+        return $this->hasOne(IdVerification::class);
     }
 
     public function company(): HasOne
@@ -128,6 +140,24 @@ class User extends Authenticatable implements MustVerifyEmail
         return $this->notificationPreferences
             ->firstWhere('preference_key', $key)
             ?->enabled ?? true;
+    }
+
+    /** The college or program this person belongs to, if any. */
+    public function homeDepartmentId(): ?int
+    {
+        return $this->department_id ?? $this->graduateProfile?->department_id;
+    }
+
+    /** People who belong to a college, directly or through a program in it. */
+    public function scopeInCollege(Builder $query, int $collegeId): Builder
+    {
+        $ids = Department::expandToProgramIds($collegeId);
+
+        return $query->where(fn (Builder $q) => $q
+            ->whereIn('department_id', $ids)
+            ->orWhere(fn (Builder $q) => $q
+                ->whereNull('department_id')
+                ->whereHas('graduateProfile', fn (Builder $p) => $p->whereIn('department_id', $ids))));
     }
 
     /**

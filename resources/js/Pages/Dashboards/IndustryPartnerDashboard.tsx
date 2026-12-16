@@ -1,3 +1,4 @@
+import RecommendedList from '@/Components/RecommendedList';
 import StatTile from '@/Components/StatTile';
 import { Stat } from '@/Components/StatCard';
 import AuthenticatedLayout from '@/Layouts/AuthenticatedLayout';
@@ -6,9 +7,10 @@ import { Head, Link, usePage } from '@inertiajs/react';
 import { Brain, Briefcase, CheckCircle2, Users } from 'lucide-react';
 import { Bar, BarChart, CartesianGrid, Legend, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts';
 
+interface RecommendedTalent { id: number; name: string; job: string; fit_score: number | null }
 interface MonthlyFunnel { month: string; applied: number; shortlisted: number; hired: number }
 
-export default function IndustryPartnerDashboard({ stats, hiringFunnel }: PageProps<{ stats: Stat[]; hiringFunnel: MonthlyFunnel[] }>) {
+export default function IndustryPartnerDashboard({ stats, hiringFunnel, recommendedTalents }: PageProps<{ stats: Stat[]; hiringFunnel: MonthlyFunnel[]; recommendedTalents: RecommendedTalent[] }>) {
     const { auth } = usePage<PageProps>().props;
     const user = auth.user;
     const byLabel = (label: string) => stats.find((s) => s.label === label)?.value ?? '—';
@@ -33,6 +35,13 @@ export default function IndustryPartnerDashboard({ stats, hiringFunnel }: PagePr
                     <StatTile icon={CheckCircle2} color="green" label="Shortlisted" value={byLabel('Shortlisted')} />
                     <StatTile icon={Brain} color="violet" label="AI Matches" value={byLabel('AI Matches')} />
                 </div>
+
+                <RecommendedList
+                    title="Recommended talents"
+                    items={recommendedTalents.map((t) => ({ id: t.id, title: t.name, subtitle: `For ${t.job}`, fit_score: t.fit_score, href: route('candidates.show', t.id) }))}
+                    empty="Publish a job and the graduates who fit it best will appear here."
+                    more={{ label: 'Talent Search →', href: route('talent-search') }}
+                />
 
                 <div className="rounded-xl border border-border bg-card p-6 shadow-sm">
                     <div className="mb-4 flex items-center justify-between">

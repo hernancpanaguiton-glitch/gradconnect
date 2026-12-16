@@ -1,33 +1,33 @@
 <?xml version="1.0" encoding="UTF-8" ?>
-<testsuites name="vitest tests" tests="154" failures="0" errors="0" time="12.0410716">
-    <testsuite name="resources/js/Components/FitScoreBar.test.tsx" timestamp="2026-11-25T01:12:10.989Z" hostname="Carlie" tests="7" failures="0" errors="0" skipped="0" time="0.0564832">
-        <testcase classname="resources/js/Components/FitScoreBar.test.tsx" name="FitScoreBar &gt; draws a scored match proportionally" time="0.0355796">
+<testsuites name="vitest tests" tests="169" failures="0" errors="0" time="18.0285011">
+    <testsuite name="resources/js/Components/FitScoreBar.test.tsx" timestamp="2026-12-15T21:50:53.835Z" hostname="Carlie" tests="7" failures="0" errors="0" skipped="0" time="0.1758094">
+        <testcase classname="resources/js/Components/FitScoreBar.test.tsx" name="FitScoreBar &gt; draws a scored match proportionally" time="0.0630337">
         </testcase>
-        <testcase classname="resources/js/Components/FitScoreBar.test.tsx" name="FitScoreBar &gt; never draws past a full bar" time="0.0040586">
+        <testcase classname="resources/js/Components/FitScoreBar.test.tsx" name="FitScoreBar &gt; never draws past a full bar" time="0.0141022">
         </testcase>
-        <testcase classname="resources/js/Components/FitScoreBar.test.tsx" name="FitScoreBar &gt; draws an unscored match from its similarity" time="0.0029357">
+        <testcase classname="resources/js/Components/FitScoreBar.test.tsx" name="FitScoreBar &gt; draws an unscored match from its similarity" time="0.0255588">
         </testcase>
-        <testcase classname="resources/js/Components/FitScoreBar.test.tsx" name="FitScoreBar &gt; draws the weakest possible match as an empty bar, not a full one" time="0.0026754">
+        <testcase classname="resources/js/Components/FitScoreBar.test.tsx" name="FitScoreBar &gt; draws the weakest possible match as an empty bar, not a full one" time="0.0234898">
         </testcase>
-        <testcase classname="resources/js/Components/FitScoreBar.test.tsx" name="FitScoreBar &gt; treats a missing similarity as an empty bar" time="0.0028056">
+        <testcase classname="resources/js/Components/FitScoreBar.test.tsx" name="FitScoreBar &gt; treats a missing similarity as an empty bar" time="0.0361015">
         </testcase>
-        <testcase classname="resources/js/Components/FitScoreBar.test.tsx" name="FitScoreBar &gt; colours the bar by recommendation, falling back for an unknown one" time="0.004912">
+        <testcase classname="resources/js/Components/FitScoreBar.test.tsx" name="FitScoreBar &gt; colours the bar by recommendation, falling back for an unknown one" time="0.0079894">
         </testcase>
-        <testcase classname="resources/js/Components/FitScoreBar.test.tsx" name="FitScoreBar &gt; still reports the real score in the label when it is out of range" time="0.0016971">
-        </testcase>
-    </testsuite>
-    <testsuite name="resources/js/Components/GlobalSearch.test.tsx" timestamp="2026-11-25T01:12:10.991Z" hostname="Carlie" tests="3" failures="0" errors="0" skipped="0" time="0.6699293">
-        <testcase classname="resources/js/Components/GlobalSearch.test.tsx" name="Global search &gt; shows results for the query the user ended on, not an earlier one" time="0.0997656">
-        </testcase>
-        <testcase classname="resources/js/Components/GlobalSearch.test.tsx" name="Mobile search sheet &gt; reopens empty after being dismissed with Escape" time="0.4247781">
-        </testcase>
-        <testcase classname="resources/js/Components/GlobalSearch.test.tsx" name="Mobile search sheet &gt; reopens empty after being dismissed with a tap outside" time="0.143434">
+        <testcase classname="resources/js/Components/FitScoreBar.test.tsx" name="FitScoreBar &gt; still reports the real score in the label when it is out of range" time="0.0029109">
         </testcase>
     </testsuite>
-    <testsuite name="resources/js/Components/Pagination.test.tsx" timestamp="2026-11-25T01:12:10.992Z" hostname="Carlie" tests="6" failures="0" errors="0" skipped="0" time="0.1751846">
-        <testcase classname="resources/js/Components/Pagination.test.tsx" name="Pagination &gt; renders nothing for a single page" time="0.0133504">
+    <testsuite name="resources/js/Components/GlobalSearch.test.tsx" timestamp="2026-12-15T21:50:53.839Z" hostname="Carlie" tests="3" failures="0" errors="0" skipped="0" time="0.6738505">
+        <testcase classname="resources/js/Components/GlobalSearch.test.tsx" name="Global search &gt; shows results for the query the user ended on, not an earlier one" time="0.1109653">
         </testcase>
-        <testcase classname="resources/js/Components/Pagination.test.tsx" name="Pagination &gt; links every reachable page" time="0.0275451">
+        <testcase classname="resources/js/Components/GlobalSearch.test.tsx" name="Mobile search sheet &gt; reopens empty after being dismissed with Escape" time="0.4682731">
+        </testcase>
+        <testcase classname="resources/js/Components/GlobalSearch.test.tsx" name="Mobile search sheet &gt; reopens empty after being dismissed with a tap outside" time="0.0928408">
+        </testcase>
+    </testsuite>
+    <testsuite name="resources/js/Components/Pagination.test.tsx" timestamp="2026-12-15T21:50:53.840Z" hostname="Carlie" tests="6" failures="0" errors="0" skipped="0" time="0.5270794">
+        <testcase classname="resources/js/Components/Pagination.test.tsx" name="Pagination &gt; renders nothing for a single page" time="0.0175443">
+        </testcase>
+        <testcase classname="resources/js/Components/Pagination.test.tsx" name="Pagination &gt; links every reachable page" time="0.111713">
             <system-err>
 Warning: React does not recognize the `preserveScroll` prop on a DOM element. If you intentionally want it to appear in the DOM as a custom attribute, spell it as lowercase `preservescroll` instead. If you accidentally passed it from a parent component, remove it from the DOM element.
     at a
@@ -37,149 +37,179 @@ Warning: React does not recognize the `preserveScroll` prop on a DOM element. If
 
             </system-err>
         </testcase>
-        <testcase classname="resources/js/Components/Pagination.test.tsx" name="Pagination &gt; marks the current page for assistive technology" time="0.0033912">
+        <testcase classname="resources/js/Components/Pagination.test.tsx" name="Pagination &gt; marks the current page for assistive technology" time="0.0243757">
         </testcase>
-        <testcase classname="resources/js/Components/Pagination.test.tsx" name="Pagination &gt; renders an unavailable page as disabled text, not a link" time="0.0025134">
+        <testcase classname="resources/js/Components/Pagination.test.tsx" name="Pagination &gt; renders an unavailable page as disabled text, not a link" time="0.0180302">
         </testcase>
-        <testcase classname="resources/js/Components/Pagination.test.tsx" name="Pagination &gt; gives every target a comfortable tap area" time="0.0023784">
+        <testcase classname="resources/js/Components/Pagination.test.tsx" name="Pagination &gt; gives every target a comfortable tap area" time="0.0040649">
         </testcase>
-        <testcase classname="resources/js/Components/Pagination.test.tsx" name="Pagination &gt; wraps instead of overflowing a narrow screen" time="0.1239835">
-        </testcase>
-    </testsuite>
-    <testsuite name="resources/js/Components/PublicNav.test.tsx" timestamp="2026-11-25T01:12:10.994Z" hostname="Carlie" tests="7" failures="0" errors="0" skipped="0" time="0.7009572">
-        <testcase classname="resources/js/Components/PublicNav.test.tsx" name="PublicNav &gt; keeps the menu closed until it is opened" time="0.3776215">
-        </testcase>
-        <testcase classname="resources/js/Components/PublicNav.test.tsx" name="PublicNav &gt; opens a menu holding every destination" time="0.1277388">
-        </testcase>
-        <testcase classname="resources/js/Components/PublicNav.test.tsx" name="PublicNav &gt; sends &quot;For Employers&quot; to the partner sign-up" time="0.0513803">
-        </testcase>
-        <testcase classname="resources/js/Components/PublicNav.test.tsx" name="PublicNav &gt; offers sign in and sign up inside the menu for a guest" time="0.0683466">
-        </testcase>
-        <testcase classname="resources/js/Components/PublicNav.test.tsx" name="PublicNav &gt; shows a dashboard link instead once signed in" time="0.0110353">
-        </testcase>
-        <testcase classname="resources/js/Components/PublicNav.test.tsx" name="PublicNav &gt; closes the menu after a destination is chosen" time="0.0308496">
-        </testcase>
-        <testcase classname="resources/js/Components/PublicNav.test.tsx" name="PublicNav &gt; closes the menu on Escape" time="0.0226198">
+        <testcase classname="resources/js/Components/Pagination.test.tsx" name="Pagination &gt; wraps instead of overflowing a narrow screen" time="0.3495752">
         </testcase>
     </testsuite>
-    <testsuite name="resources/js/Components/ScrollTabs.test.tsx" timestamp="2026-11-25T01:12:10.995Z" hostname="Carlie" tests="4" failures="0" errors="0" skipped="0" time="0.2546076">
-        <testcase classname="resources/js/Components/ScrollTabs.test.tsx" name="ScrollTabs &gt; marks only the active tab as selected" time="0.1962953">
+    <testsuite name="resources/js/Components/PublicNav.test.tsx" timestamp="2026-12-15T21:50:53.841Z" hostname="Carlie" tests="7" failures="0" errors="0" skipped="0" time="0.7727047">
+        <testcase classname="resources/js/Components/PublicNav.test.tsx" name="PublicNav &gt; keeps the menu closed until it is opened" time="0.3224591">
         </testcase>
-        <testcase classname="resources/js/Components/ScrollTabs.test.tsx" name="ScrollTabs &gt; reports the tab that was chosen" time="0.0288531">
+        <testcase classname="resources/js/Components/PublicNav.test.tsx" name="PublicNav &gt; opens a menu holding every destination" time="0.1953417">
         </testcase>
-        <testcase classname="resources/js/Components/ScrollTabs.test.tsx" name="ScrollTabs &gt; scrolls sideways rather than widening the page" time="0.0082">
+        <testcase classname="resources/js/Components/PublicNav.test.tsx" name="PublicNav &gt; sends &quot;For Employers&quot; to the partner sign-up" time="0.0478649">
         </testcase>
-        <testcase classname="resources/js/Components/ScrollTabs.test.tsx" name="ScrollTabs &gt; keeps every label on one line" time="0.0194792">
+        <testcase classname="resources/js/Components/PublicNav.test.tsx" name="PublicNav &gt; offers sign in and sign up inside the menu for a guest" time="0.0495116">
         </testcase>
-    </testsuite>
-    <testsuite name="resources/js/Components/SkillCategoryPicker.test.tsx" timestamp="2026-11-25T01:12:10.996Z" hostname="Carlie" tests="10" failures="0" errors="0" skipped="0" time="0.312081">
-        <testcase classname="resources/js/Components/SkillCategoryPicker.test.tsx" name="SkillCategoryPicker &gt; survives a category being opened" time="0.1120329">
+        <testcase classname="resources/js/Components/PublicNav.test.tsx" name="PublicNav &gt; shows a dashboard link instead once signed in" time="0.0186219">
         </testcase>
-        <testcase classname="resources/js/Components/SkillCategoryPicker.test.tsx" name="SkillCategoryPicker &gt; survives every category being toggled twice" time="0.044565">
+        <testcase classname="resources/js/Components/PublicNav.test.tsx" name="PublicNav &gt; closes the menu after a destination is chosen" time="0.1001563">
         </testcase>
-        <testcase classname="resources/js/Components/SkillCategoryPicker.test.tsx" name="SkillCategoryPicker &gt; opens the viewer’s own college category and the shared soft skills" time="0.0125818">
-        </testcase>
-        <testcase classname="resources/js/Components/SkillCategoryPicker.test.tsx" name="SkillCategoryPicker &gt; opens a category that already holds a selected skill" time="0.0107682">
-        </testcase>
-        <testcase classname="resources/js/Components/SkillCategoryPicker.test.tsx" name="SkillCategoryPicker &gt; groups skills with no category under Other" time="0.013204">
-        </testcase>
-        <testcase classname="resources/js/Components/SkillCategoryPicker.test.tsx" name="SkillCategoryPicker &gt; reports the skill that was clicked" time="0.01483">
-        </testcase>
-        <testcase classname="resources/js/Components/SkillCategoryPicker.test.tsx" name="SkillCategoryPicker &gt; marks a selected skill as pressed" time="0.0201637">
-        </testcase>
-        <testcase classname="resources/js/Components/SkillCategoryPicker.test.tsx" name="SkillCategoryPicker &gt; shows only matching groups while filtering, and opens them" time="0.0114544">
-        </testcase>
-        <testcase classname="resources/js/Components/SkillCategoryPicker.test.tsx" name="SkillCategoryPicker &gt; restores the original open groups when the filter is cleared" time="0.0352441">
-        </testcase>
-        <testcase classname="resources/js/Components/SkillCategoryPicker.test.tsx" name="SkillCategoryPicker &gt; says so when nothing matches" time="0.0340746">
+        <testcase classname="resources/js/Components/PublicNav.test.tsx" name="PublicNav &gt; closes the menu on Escape" time="0.0365425">
         </testcase>
     </testsuite>
-    <testsuite name="resources/js/Components/TableCard.test.tsx" timestamp="2026-11-25T01:12:10.998Z" hostname="Carlie" tests="3" failures="0" errors="0" skipped="0" time="0.0263457">
-        <testcase classname="resources/js/Components/TableCard.test.tsx" name="TableCard &gt; scrolls the table instead of clipping it" time="0.0202839">
+    <testsuite name="resources/js/Components/ScrollTabs.test.tsx" timestamp="2026-12-15T21:50:53.842Z" hostname="Carlie" tests="4" failures="0" errors="0" skipped="0" time="0.6917875">
+        <testcase classname="resources/js/Components/ScrollTabs.test.tsx" name="ScrollTabs &gt; marks only the active tab as selected" time="0.5016711">
         </testcase>
-        <testcase classname="resources/js/Components/TableCard.test.tsx" name="TableCard &gt; keeps the table wide enough for its columns to stay legible" time="0.0026372">
+        <testcase classname="resources/js/Components/ScrollTabs.test.tsx" name="ScrollTabs &gt; reports the tab that was chosen" time="0.0618429">
         </testcase>
-        <testcase classname="resources/js/Components/TableCard.test.tsx" name="TableCard &gt; gives a column-heavy table more room" time="0.0018173">
+        <testcase classname="resources/js/Components/ScrollTabs.test.tsx" name="ScrollTabs &gt; scrolls sideways rather than widening the page" time="0.0335682">
         </testcase>
-    </testsuite>
-    <testsuite name="resources/js/hooks/useBodyScrollLock.test.tsx" timestamp="2026-11-25T01:12:10.999Z" hostname="Carlie" tests="5" failures="0" errors="0" skipped="0" time="0.0304119">
-        <testcase classname="resources/js/hooks/useBodyScrollLock.test.tsx" name="useBodyScrollLock &gt; locks while active and restores on unmount" time="0.0197731">
-        </testcase>
-        <testcase classname="resources/js/hooks/useBodyScrollLock.test.tsx" name="useBodyScrollLock &gt; does nothing while inactive" time="0.001719">
-        </testcase>
-        <testcase classname="resources/js/hooks/useBodyScrollLock.test.tsx" name="useBodyScrollLock &gt; leaves the page scrollable after two overlays close in either order" time="0.0030231">
-        </testcase>
-        <testcase classname="resources/js/hooks/useBodyScrollLock.test.tsx" name="useBodyScrollLock &gt; keeps the page locked while the second overlay is still open" time="0.0026225">
-        </testcase>
-        <testcase classname="resources/js/hooks/useBodyScrollLock.test.tsx" name="useBodyScrollLock &gt; restores a page that was already unscrollable for another reason" time="0.0016614">
+        <testcase classname="resources/js/Components/ScrollTabs.test.tsx" name="ScrollTabs &gt; keeps every label on one line" time="0.0907582">
         </testcase>
     </testsuite>
-    <testsuite name="resources/js/hooks/useDismiss.test.tsx" timestamp="2026-11-25T01:12:11.000Z" hostname="Carlie" tests="8" failures="0" errors="0" skipped="0" time="0.0584402">
-        <testcase classname="resources/js/hooks/useDismiss.test.tsx" name="useDismiss &gt; closes on a pointer down outside the element" time="0.0363853">
+    <testsuite name="resources/js/Components/SkillCategoryPicker.test.tsx" timestamp="2026-12-15T21:50:53.843Z" hostname="Carlie" tests="10" failures="0" errors="0" skipped="0" time="0.4986373">
+        <testcase classname="resources/js/Components/SkillCategoryPicker.test.tsx" name="SkillCategoryPicker &gt; survives a category being opened" time="0.1786496">
         </testcase>
-        <testcase classname="resources/js/hooks/useDismiss.test.tsx" name="useDismiss &gt; stays open when the pointer goes down inside" time="0.0045055">
+        <testcase classname="resources/js/Components/SkillCategoryPicker.test.tsx" name="SkillCategoryPicker &gt; survives every category being toggled twice" time="0.0893041">
         </testcase>
-        <testcase classname="resources/js/hooks/useDismiss.test.tsx" name="useDismiss &gt; closes on Escape" time="0.0029011">
+        <testcase classname="resources/js/Components/SkillCategoryPicker.test.tsx" name="SkillCategoryPicker &gt; opens the viewer’s own college category and the shared soft skills" time="0.0111953">
         </testcase>
-        <testcase classname="resources/js/hooks/useDismiss.test.tsx" name="useDismiss &gt; ignores other keys" time="0.002329">
+        <testcase classname="resources/js/Components/SkillCategoryPicker.test.tsx" name="SkillCategoryPicker &gt; opens a category that already holds a selected skill" time="0.0187492">
         </testcase>
-        <testcase classname="resources/js/hooks/useDismiss.test.tsx" name="useDismiss &gt; listens for nothing while closed" time="0.0028903">
+        <testcase classname="resources/js/Components/SkillCategoryPicker.test.tsx" name="SkillCategoryPicker &gt; groups skills with no category under Other" time="0.0129009">
         </testcase>
-        <testcase classname="resources/js/hooks/useDismiss.test.tsx" name="useDismiss &gt; can take Escape only, for a drawer with its own backdrop" time="0.002433">
+        <testcase classname="resources/js/Components/SkillCategoryPicker.test.tsx" name="SkillCategoryPicker &gt; reports the skill that was clicked" time="0.0315661">
         </testcase>
-        <testcase classname="resources/js/hooks/useDismiss.test.tsx" name="useDismiss &gt; detaches its listeners when it closes" time="0.0027771">
+        <testcase classname="resources/js/Components/SkillCategoryPicker.test.tsx" name="SkillCategoryPicker &gt; marks a selected skill as pressed" time="0.0282727">
         </testcase>
-        <testcase classname="resources/js/hooks/useDismiss.test.tsx" name="useDismiss &gt; calls the latest callback without rebinding" time="0.002208">
+        <testcase classname="resources/js/Components/SkillCategoryPicker.test.tsx" name="SkillCategoryPicker &gt; shows only matching groups while filtering, and opens them" time="0.0206513">
         </testcase>
-    </testsuite>
-    <testsuite name="resources/js/lib/confirm.test.tsx" timestamp="2026-11-25T01:12:11.002Z" hostname="Carlie" tests="3" failures="0" errors="0" skipped="0" time="0.2195558">
-        <testcase classname="resources/js/lib/confirm.test.tsx" name="confirmDialog &gt; shows the message in the app and resolves true when confirmed" time="0.1523755">
+        <testcase classname="resources/js/Components/SkillCategoryPicker.test.tsx" name="SkillCategoryPicker &gt; restores the original open groups when the filter is cleared" time="0.0767786">
         </testcase>
-        <testcase classname="resources/js/lib/confirm.test.tsx" name="confirmDialog &gt; resolves false on Cancel and on Escape, and never uses the browser box" time="0.0632069">
-        </testcase>
-        <testcase classname="resources/js/lib/confirm.test.tsx" name="pages &gt; never call the browser confirm/alert box, which shows the site address as its title" time="0.0024255">
+        <testcase classname="resources/js/Components/SkillCategoryPicker.test.tsx" name="SkillCategoryPicker &gt; says so when nothing matches" time="0.0280468">
         </testcase>
     </testsuite>
-    <testsuite name="resources/js/lib/roles.test.ts" timestamp="2026-11-25T01:12:11.003Z" hostname="Carlie" tests="9" failures="0" errors="0" skipped="0" time="0.0042458">
-        <testcase classname="resources/js/lib/roles.test.ts" name="role vocabulary &gt; offers exactly the seven roles the institution registers" time="0.0013587">
+    <testsuite name="resources/js/Components/TableCard.test.tsx" timestamp="2026-12-15T21:50:53.845Z" hostname="Carlie" tests="3" failures="0" errors="0" skipped="0" time="0.0530537">
+        <testcase classname="resources/js/Components/TableCard.test.tsx" name="TableCard &gt; scrolls the table instead of clipping it" time="0.0304585">
         </testcase>
-        <testcase classname="resources/js/lib/roles.test.ts" name="role vocabulary &gt; labels every registrable and audience role" time="0.0004665">
+        <testcase classname="resources/js/Components/TableCard.test.tsx" name="TableCard &gt; keeps the table wide enough for its columns to stay legible" time="0.0153354">
         </testcase>
-        <testcase classname="resources/js/lib/roles.test.ts" name="role vocabulary &gt; lets only graduates in without approval" time="0.0002744">
-        </testcase>
-        <testcase classname="resources/js/lib/roles.test.ts" name="role vocabulary &gt; holds every staff role, and admin, for approval" time="0.0001673">
-        </testcase>
-        <testcase classname="resources/js/lib/roles.test.ts" name="role vocabulary &gt; reads a student as a graduate student, not a student" time="0.0001002">
-        </testcase>
-        <testcase classname="resources/js/lib/roles.test.ts" name="role vocabulary &gt; spells out the offices rather than their abbreviations" time="0.0001089">
-        </testcase>
-        <testcase classname="resources/js/lib/roles.test.ts" name="role vocabulary &gt; pluralises an audience" time="0.0001295">
-        </testcase>
-        <testcase classname="resources/js/lib/roles.test.ts" name="role vocabulary &gt; humanises a role an administrator invented" time="0.0000966">
-        </testcase>
-        <testcase classname="resources/js/lib/roles.test.ts" name="role vocabulary &gt; returns nothing for a missing role rather than &quot;undefined&quot;" time="0.0000984">
+        <testcase classname="resources/js/Components/TableCard.test.tsx" name="TableCard &gt; gives a column-heavy table more room" time="0.0048482">
         </testcase>
     </testsuite>
-    <testsuite name="resources/js/Pages/Community.test.tsx" timestamp="2026-11-25T01:12:11.004Z" hostname="Carlie" tests="5" failures="0" errors="0" skipped="0" time="0.5305136">
-        <testcase classname="resources/js/Pages/Community.test.tsx" name="Community &gt; explains why a post was rejected instead of silently dropping it" time="0.3629064">
+    <testsuite name="resources/js/hooks/useBodyScrollLock.test.tsx" timestamp="2026-12-15T21:50:53.846Z" hostname="Carlie" tests="5" failures="0" errors="0" skipped="0" time="0.0414592">
+        <testcase classname="resources/js/hooks/useBodyScrollLock.test.tsx" name="useBodyScrollLock &gt; locks while active and restores on unmount" time="0.0217073">
         </testcase>
-        <testcase classname="resources/js/Pages/Community.test.tsx" name="Community &gt; keeps the text so a rejected post is not lost" time="0.0550276">
+        <testcase classname="resources/js/hooks/useBodyScrollLock.test.tsx" name="useBodyScrollLock &gt; does nothing while inactive" time="0.0020454">
         </testcase>
-        <testcase classname="resources/js/Pages/Community.test.tsx" name="Community &gt; clears the box and the error once the post lands" time="0.0288856">
+        <testcase classname="resources/js/hooks/useBodyScrollLock.test.tsx" name="useBodyScrollLock &gt; leaves the page scrollable after two overlays close in either order" time="0.0051272">
         </testcase>
-        <testcase classname="resources/js/Pages/Community.test.tsx" name="Community &gt; locks the Post button while the update is in flight" time="0.0683989">
+        <testcase classname="resources/js/hooks/useBodyScrollLock.test.tsx" name="useBodyScrollLock &gt; keeps the page locked while the second overlay is still open" time="0.0024508">
         </testcase>
-        <testcase classname="resources/js/Pages/Community.test.tsx" name="Community &gt; stops the author exceeding the server limit in the first place" time="0.0135157">
+        <testcase classname="resources/js/hooks/useBodyScrollLock.test.tsx" name="useBodyScrollLock &gt; restores a page that was already unscrollable for another reason" time="0.0082861">
         </testcase>
     </testsuite>
-    <testsuite name="resources/js/Pages/StatusBadgeFallback.test.tsx" timestamp="2026-11-25T01:12:11.005Z" hostname="Carlie" tests="4" failures="0" errors="0" skipped="0" time="0.2286873">
-        <testcase classname="resources/js/Pages/StatusBadgeFallback.test.tsx" name="Unmapped status badges &gt; styles a survey status the list has not learned yet" time="0.065755">
+    <testsuite name="resources/js/hooks/useDismiss.test.tsx" timestamp="2026-12-15T21:50:53.846Z" hostname="Carlie" tests="8" failures="0" errors="0" skipped="0" time="0.1469258">
+        <testcase classname="resources/js/hooks/useDismiss.test.tsx" name="useDismiss &gt; closes on a pointer down outside the element" time="0.0640027">
         </testcase>
-        <testcase classname="resources/js/Pages/StatusBadgeFallback.test.tsx" name="Unmapped status badges &gt; styles a scholarship status the page has not learned yet" time="0.0758329">
+        <testcase classname="resources/js/hooks/useDismiss.test.tsx" name="useDismiss &gt; stays open when the pointer goes down inside" time="0.0184619">
         </testcase>
-        <testcase classname="resources/js/Pages/StatusBadgeFallback.test.tsx" name="Unmapped status badges &gt; styles a case status the page has not learned yet" time="0.0211329">
+        <testcase classname="resources/js/hooks/useDismiss.test.tsx" name="useDismiss &gt; closes on Escape" time="0.0203068">
         </testcase>
-        <testcase classname="resources/js/Pages/StatusBadgeFallback.test.tsx" name="Unmapped status badges &gt; labels and styles an application status the dashboard has not learned yet" time="0.0639526">
+        <testcase classname="resources/js/hooks/useDismiss.test.tsx" name="useDismiss &gt; ignores other keys" time="0.0135858">
+        </testcase>
+        <testcase classname="resources/js/hooks/useDismiss.test.tsx" name="useDismiss &gt; listens for nothing while closed" time="0.0041247">
+        </testcase>
+        <testcase classname="resources/js/hooks/useDismiss.test.tsx" name="useDismiss &gt; can take Escape only, for a drawer with its own backdrop" time="0.008899">
+        </testcase>
+        <testcase classname="resources/js/hooks/useDismiss.test.tsx" name="useDismiss &gt; detaches its listeners when it closes" time="0.006825">
+        </testcase>
+        <testcase classname="resources/js/hooks/useDismiss.test.tsx" name="useDismiss &gt; calls the latest callback without rebinding" time="0.0044897">
+        </testcase>
+    </testsuite>
+    <testsuite name="resources/js/lib/confirm.test.tsx" timestamp="2026-12-15T21:50:53.848Z" hostname="Carlie" tests="3" failures="0" errors="0" skipped="0" time="0.2391764">
+        <testcase classname="resources/js/lib/confirm.test.tsx" name="confirmDialog &gt; shows the message in the app and resolves true when confirmed" time="0.1720084">
+        </testcase>
+        <testcase classname="resources/js/lib/confirm.test.tsx" name="confirmDialog &gt; resolves false on Cancel and on Escape, and never uses the browser box" time="0.063349">
+        </testcase>
+        <testcase classname="resources/js/lib/confirm.test.tsx" name="pages &gt; never call the browser confirm/alert box, which shows the site address as its title" time="0.0024729">
+        </testcase>
+    </testsuite>
+    <testsuite name="resources/js/lib/nav.test.ts" timestamp="2026-12-15T21:50:53.850Z" hostname="Carlie" tests="4" failures="0" errors="0" skipped="0" time="0.003745">
+        <testcase classname="resources/js/lib/nav.test.ts" name="activeHref &gt; lights up only the most specific link, not every link the address starts with" time="0.0015151">
+        </testcase>
+        <testcase classname="resources/js/lib/nav.test.ts" name="activeHref &gt; keeps a section link lit on its own sub-pages" time="0.0003354">
+        </testcase>
+        <testcase classname="resources/js/lib/nav.test.ts" name="activeHref &gt; matches whole path segments only" time="0.0002645">
+        </testcase>
+        <testcase classname="resources/js/lib/nav.test.ts" name="activeHref &gt; lights the dashboard only on the dashboard itself" time="0.0003223">
+        </testcase>
+    </testsuite>
+    <testsuite name="resources/js/lib/roles.test.ts" timestamp="2026-12-15T21:50:53.851Z" hostname="Carlie" tests="9" failures="0" errors="0" skipped="0" time="0.0070648">
+        <testcase classname="resources/js/lib/roles.test.ts" name="role vocabulary &gt; offers exactly the seven roles the institution registers" time="0.0024771">
+        </testcase>
+        <testcase classname="resources/js/lib/roles.test.ts" name="role vocabulary &gt; labels every registrable and audience role" time="0.0009774">
+        </testcase>
+        <testcase classname="resources/js/lib/roles.test.ts" name="role vocabulary &gt; asks only graduates for a program and year" time="0.0003094">
+        </testcase>
+        <testcase classname="resources/js/lib/roles.test.ts" name="role vocabulary &gt; explains every role on the registration form" time="0.0003377">
+        </testcase>
+        <testcase classname="resources/js/lib/roles.test.ts" name="role vocabulary &gt; reads a student as a graduate student, not a student" time="0.0003478">
+        </testcase>
+        <testcase classname="resources/js/lib/roles.test.ts" name="role vocabulary &gt; spells out the offices rather than their abbreviations" time="0.0002173">
+        </testcase>
+        <testcase classname="resources/js/lib/roles.test.ts" name="role vocabulary &gt; pluralises an audience" time="0.0001587">
+        </testcase>
+        <testcase classname="resources/js/lib/roles.test.ts" name="role vocabulary &gt; humanises a role an administrator invented" time="0.0001432">
+        </testcase>
+        <testcase classname="resources/js/lib/roles.test.ts" name="role vocabulary &gt; returns nothing for a missing role rather than &quot;undefined&quot;" time="0.0001711">
+        </testcase>
+    </testsuite>
+    <testsuite name="resources/js/Pages/CareerProgression.test.tsx" timestamp="2026-12-15T21:50:53.852Z" hostname="Carlie" tests="4" failures="0" errors="0" skipped="0" time="0.9227891">
+        <testcase classname="resources/js/Pages/CareerProgression.test.tsx" name="Career progression &gt; puts jobs and achievements on one timeline, current job first" time="0.4518738">
+        </testcase>
+        <testcase classname="resources/js/Pages/CareerProgression.test.tsx" name="Career progression &gt; saves only what was kept, with the corrections made" time="0.3738015">
+        </testcase>
+        <testcase classname="resources/js/Pages/CareerProgression.test.tsx" name="Career progression &gt; can turn everything down" time="0.0486735">
+        </testcase>
+        <testcase classname="resources/js/Pages/CareerProgression.test.tsx" name="Career progression &gt; offers another try when the résumé could not be read" time="0.0458301">
+        </testcase>
+    </testsuite>
+    <testsuite name="resources/js/Pages/Community.test.tsx" timestamp="2026-12-15T21:50:53.853Z" hostname="Carlie" tests="5" failures="0" errors="0" skipped="0" time="0.6774378">
+        <testcase classname="resources/js/Pages/Community.test.tsx" name="Community &gt; explains why a post was rejected instead of silently dropping it" time="0.4040881">
+        </testcase>
+        <testcase classname="resources/js/Pages/Community.test.tsx" name="Community &gt; keeps the text so a rejected post is not lost" time="0.1010126">
+        </testcase>
+        <testcase classname="resources/js/Pages/Community.test.tsx" name="Community &gt; clears the box and the error once the post lands" time="0.0326866">
+        </testcase>
+        <testcase classname="resources/js/Pages/Community.test.tsx" name="Community &gt; locks the Post button while the update is in flight" time="0.1060723">
+        </testcase>
+        <testcase classname="resources/js/Pages/Community.test.tsx" name="Community &gt; stops the author exceeding the server limit in the first place" time="0.0313574">
+        </testcase>
+    </testsuite>
+    <testsuite name="resources/js/Pages/SkillGap.test.tsx" timestamp="2026-12-15T21:50:53.854Z" hostname="Carlie" tests="4" failures="0" errors="0" skipped="0" time="0.6159994">
+        <testcase classname="resources/js/Pages/SkillGap.test.tsx" name="Skill gap page &gt; says matching is under way instead of asking for another upload" time="0.4855793">
+        </testcase>
+        <testcase classname="resources/js/Pages/SkillGap.test.tsx" name="Skill gap page &gt; lets a graduate without matches choose a job" time="0.0676892">
+        </testcase>
+        <testcase classname="resources/js/Pages/SkillGap.test.tsx" name="Skill gap page &gt; tells skills they have from skills to learn in words, not only by colour" time="0.0469089">
+        </testcase>
+        <testcase classname="resources/js/Pages/SkillGap.test.tsx" name="Recommended list &gt; does not pass an unscored match off as a score" time="0.0140552">
+        </testcase>
+    </testsuite>
+    <testsuite name="resources/js/Pages/StatusBadgeFallback.test.tsx" timestamp="2026-12-15T21:50:53.854Z" hostname="Carlie" tests="4" failures="0" errors="0" skipped="0" time="0.1256439">
+        <testcase classname="resources/js/Pages/StatusBadgeFallback.test.tsx" name="Unmapped status badges &gt; styles a survey status the list has not learned yet" time="0.0392953">
+        </testcase>
+        <testcase classname="resources/js/Pages/StatusBadgeFallback.test.tsx" name="Unmapped status badges &gt; styles a scholarship status the page has not learned yet" time="0.0384417">
+        </testcase>
+        <testcase classname="resources/js/Pages/StatusBadgeFallback.test.tsx" name="Unmapped status badges &gt; styles a case status the page has not learned yet" time="0.0071819">
+        </testcase>
+        <testcase classname="resources/js/Pages/StatusBadgeFallback.test.tsx" name="Unmapped status badges &gt; labels and styles an application status the dashboard has not learned yet" time="0.0390358">
             <system-err>
 The width(0) and height(0) of chart should be greater than 0,
        please check the style of container, or the props width(100%) and height(100%),
@@ -189,196 +219,204 @@ The width(0) and height(0) of chart should be greater than 0,
             </system-err>
         </testcase>
     </testsuite>
-    <testsuite name="resources/js/Components/Landing/AiMatchShowcase.test.tsx" timestamp="2026-11-25T01:12:11.006Z" hostname="Carlie" tests="10" failures="0" errors="0" skipped="0" time="0.7472434">
-        <testcase classname="resources/js/Components/Landing/AiMatchShowcase.test.tsx" name="AiMatchShowcase &gt; shows the first college and a chip for each one" time="0.3961115">
+    <testsuite name="resources/js/Components/Landing/AiMatchShowcase.test.tsx" timestamp="2026-12-15T21:50:53.856Z" hostname="Carlie" tests="10" failures="0" errors="0" skipped="0" time="0.9646823">
+        <testcase classname="resources/js/Components/Landing/AiMatchShowcase.test.tsx" name="AiMatchShowcase &gt; shows the first college and a chip for each one" time="0.5537424">
         </testcase>
-        <testcase classname="resources/js/Components/Landing/AiMatchShowcase.test.tsx" name="AiMatchShowcase &gt; rotates to the next college on its own" time="0.0751771">
+        <testcase classname="resources/js/Components/Landing/AiMatchShowcase.test.tsx" name="AiMatchShowcase &gt; rotates to the next college on its own" time="0.0887581">
         </testcase>
-        <testcase classname="resources/js/Components/Landing/AiMatchShowcase.test.tsx" name="AiMatchShowcase &gt; shows the college a visitor picks" time="0.1298404">
+        <testcase classname="resources/js/Components/Landing/AiMatchShowcase.test.tsx" name="AiMatchShowcase &gt; shows the college a visitor picks" time="0.0831691">
         </testcase>
-        <testcase classname="resources/js/Components/Landing/AiMatchShowcase.test.tsx" name="AiMatchShowcase &gt; stops rotating once paused" time="0.0473628">
+        <testcase classname="resources/js/Components/Landing/AiMatchShowcase.test.tsx" name="AiMatchShowcase &gt; stops rotating once paused" time="0.0744475">
         </testcase>
-        <testcase classname="resources/js/Components/Landing/AiMatchShowcase.test.tsx" name="AiMatchShowcase &gt; pauses while the pointer is over the card" time="0.033536">
+        <testcase classname="resources/js/Components/Landing/AiMatchShowcase.test.tsx" name="AiMatchShowcase &gt; pauses while the pointer is over the card" time="0.0726682">
         </testcase>
-        <testcase classname="resources/js/Components/Landing/AiMatchShowcase.test.tsx" name="AiMatchShowcase &gt; does not rotate when the visitor prefers reduced motion" time="0.0266918">
+        <testcase classname="resources/js/Components/Landing/AiMatchShowcase.test.tsx" name="AiMatchShowcase &gt; does not rotate when the visitor prefers reduced motion" time="0.0289296">
         </testcase>
-        <testcase classname="resources/js/Components/Landing/AiMatchShowcase.test.tsx" name="AiMatchShowcase &gt; formats the salary the way local job ads do" time="0.0197769">
+        <testcase classname="resources/js/Components/Landing/AiMatchShowcase.test.tsx" name="AiMatchShowcase &gt; formats the salary the way local job ads do" time="0.0167355">
         </testcase>
-        <testcase classname="resources/js/Components/Landing/AiMatchShowcase.test.tsx" name="AiMatchShowcase &gt; says the example is illustrative rather than a live posting" time="0.0062787">
+        <testcase classname="resources/js/Components/Landing/AiMatchShowcase.test.tsx" name="AiMatchShowcase &gt; says the example is illustrative rather than a live posting" time="0.021328">
         </testcase>
-        <testcase classname="resources/js/Components/Landing/AiMatchShowcase.test.tsx" name="AiMatchShowcase &gt; renders nothing when there is no showcase data" time="0.0026041">
+        <testcase classname="resources/js/Components/Landing/AiMatchShowcase.test.tsx" name="AiMatchShowcase &gt; renders nothing when there is no showcase data" time="0.0033471">
         </testcase>
-        <testcase classname="resources/js/Components/Landing/AiMatchShowcase.test.tsx" name="AiMatchShowcase &gt; does not rotate a single college" time="0.007828">
-        </testcase>
-    </testsuite>
-    <testsuite name="resources/js/Pages/Admin/Skills.test.tsx" timestamp="2026-11-25T01:12:11.008Z" hostname="Carlie" tests="2" failures="0" errors="0" skipped="0" time="0.4506163">
-        <testcase classname="resources/js/Pages/Admin/Skills.test.tsx" name="Skill taxonomy alias form &gt; shows why an alias was rejected instead of appearing to do nothing" time="0.0868847">
-        </testcase>
-        <testcase classname="resources/js/Pages/Admin/Skills.test.tsx" name="Skill taxonomy alias form &gt; posts the alias for the skill it was typed against" time="0.3606089">
+        <testcase classname="resources/js/Components/Landing/AiMatchShowcase.test.tsx" name="AiMatchShowcase &gt; does not rotate a single college" time="0.0192226">
         </testcase>
     </testsuite>
-    <testsuite name="resources/js/Pages/Admin/UserEditRoles.test.tsx" timestamp="2026-11-25T01:12:11.009Z" hostname="Carlie" tests="5" failures="0" errors="0" skipped="0" time="0.7086668">
-        <testcase classname="resources/js/Pages/Admin/UserEditRoles.test.tsx" name="Admin user roles &gt; keeps both roles when two are ticked before the next render" time="0.4559308">
+    <testsuite name="resources/js/Pages/Admin/Skills.test.tsx" timestamp="2026-12-15T21:50:53.857Z" hostname="Carlie" tests="2" failures="0" errors="0" skipped="0" time="0.5207712">
+        <testcase classname="resources/js/Pages/Admin/Skills.test.tsx" name="Skill taxonomy alias form &gt; shows why an alias was rejected instead of appearing to do nothing" time="0.1004997">
         </testcase>
-        <testcase classname="resources/js/Pages/Admin/UserEditRoles.test.tsx" name="Admin user roles &gt; sends every ticked role when saved" time="0.1352418">
-        </testcase>
-        <testcase classname="resources/js/Pages/Admin/UserEditRoles.test.tsx" name="Admin user roles &gt; unticks a role that was already held" time="0.056443">
-        </testcase>
-        <testcase classname="resources/js/Pages/Admin/UserEditRoles.test.tsx" name="Admin user roles &gt; labels a role by its display name rather than its raw key" time="0.0490971">
-        </testcase>
-        <testcase classname="resources/js/Pages/Admin/UserEditRoles.test.tsx" name="Admin user roles &gt; submits once per save" time="0.0080889">
+        <testcase classname="resources/js/Pages/Admin/Skills.test.tsx" name="Skill taxonomy alias form &gt; posts the alias for the skill it was typed against" time="0.4183637">
         </testcase>
     </testsuite>
-    <testsuite name="resources/js/Pages/Company/Edit.test.tsx" timestamp="2026-11-25T01:12:11.009Z" hostname="Carlie" tests="6" failures="0" errors="0" skipped="0" time="0.0813407">
-        <testcase classname="resources/js/Pages/Company/Edit.test.tsx" name="Company profile form &gt; shows the server error for name" time="0.0397784">
+    <testsuite name="resources/js/Pages/Admin/UserEditRoles.test.tsx" timestamp="2026-12-15T21:50:53.858Z" hostname="Carlie" tests="5" failures="0" errors="0" skipped="0" time="0.9772638">
+        <testcase classname="resources/js/Pages/Admin/UserEditRoles.test.tsx" name="Admin user roles &gt; keeps both roles when two are ticked before the next render" time="0.6360818">
         </testcase>
-        <testcase classname="resources/js/Pages/Company/Edit.test.tsx" name="Company profile form &gt; shows the server error for website" time="0.0055635">
+        <testcase classname="resources/js/Pages/Admin/UserEditRoles.test.tsx" name="Admin user roles &gt; sends every ticked role when saved" time="0.1212275">
         </testcase>
-        <testcase classname="resources/js/Pages/Company/Edit.test.tsx" name="Company profile form &gt; shows the server error for industry" time="0.0048405">
+        <testcase classname="resources/js/Pages/Admin/UserEditRoles.test.tsx" name="Admin user roles &gt; unticks a role that was already held" time="0.0509761">
         </testcase>
-        <testcase classname="resources/js/Pages/Company/Edit.test.tsx" name="Company profile form &gt; shows the server error for location" time="0.0086906">
+        <testcase classname="resources/js/Pages/Admin/UserEditRoles.test.tsx" name="Admin user roles &gt; labels a role by its display name rather than its raw key" time="0.1011706">
         </testcase>
-        <testcase classname="resources/js/Pages/Company/Edit.test.tsx" name="Company profile form &gt; shows the server error for description" time="0.0052579">
-        </testcase>
-        <testcase classname="resources/js/Pages/Company/Edit.test.tsx" name="Company profile form &gt; shows nothing when the save succeeded" time="0.015463">
+        <testcase classname="resources/js/Pages/Admin/UserEditRoles.test.tsx" name="Admin user roles &gt; submits once per save" time="0.0649627">
         </testcase>
     </testsuite>
-    <testsuite name="resources/js/Pages/Graduate/ProfileEditRecords.test.tsx" timestamp="2026-11-25T01:12:11.011Z" hostname="Carlie" tests="4" failures="0" errors="0" skipped="0" time="0.7640707">
-        <testcase classname="resources/js/Pages/Graduate/ProfileEditRecords.test.tsx" name="Profile education and employment records &gt; shows why an education record was rejected" time="0.4740965">
+    <testsuite name="resources/js/Pages/Auth/VerifyIdentity.test.tsx" timestamp="2026-12-15T21:50:53.859Z" hostname="Carlie" tests="3" failures="0" errors="0" skipped="0" time="0.6051342">
+        <testcase classname="resources/js/Pages/Auth/VerifyIdentity.test.tsx" name="Verification status page &gt; offers another try, with what was typed, after a failed check" time="0.3922669">
         </testcase>
-        <testcase classname="resources/js/Pages/Graduate/ProfileEditRecords.test.tsx" name="Profile education and employment records &gt; shows why an employment record was rejected" time="0.102088">
+        <testcase classname="resources/js/Pages/Auth/VerifyIdentity.test.tsx" name="Verification status page &gt; offers no form while an administrator decides" time="0.0265697">
         </testcase>
-        <testcase classname="resources/js/Pages/Graduate/ProfileEditRecords.test.tsx" name="Profile education and employment records &gt; clears the message once the record is accepted" time="0.1060455">
-        </testcase>
-        <testcase classname="resources/js/Pages/Graduate/ProfileEditRecords.test.tsx" name="Profile education and employment records &gt; locks Add while the record is in flight" time="0.0801084">
+        <testcase classname="resources/js/Pages/Auth/VerifyIdentity.test.tsx" name="Registration requirements &gt; asks each kind of applicant for their own document" time="0.1842194">
         </testcase>
     </testsuite>
-    <testsuite name="resources/js/Pages/Graduate/ResumeBuilder.test.tsx" timestamp="2026-11-25T01:12:11.012Z" hostname="Carlie" tests="5" failures="0" errors="0" skipped="0" time="0.6042612">
-        <testcase classname="resources/js/Pages/Graduate/ResumeBuilder.test.tsx" name="Resume builder &gt; renders a profile that has no relations loaded yet" time="0.0351425">
+    <testsuite name="resources/js/Pages/Company/Edit.test.tsx" timestamp="2026-12-15T21:50:53.860Z" hostname="Carlie" tests="6" failures="0" errors="0" skipped="0" time="0.2326983">
+        <testcase classname="resources/js/Pages/Company/Edit.test.tsx" name="Company profile form &gt; shows the server error for name" time="0.1175696">
         </testcase>
-        <testcase classname="resources/js/Pages/Graduate/ResumeBuilder.test.tsx" name="Resume builder &gt; offers to build once the profile has only a program" time="0.3497701">
+        <testcase classname="resources/js/Pages/Company/Edit.test.tsx" name="Company profile form &gt; shows the server error for website" time="0.0208167">
         </testcase>
-        <testcase classname="resources/js/Pages/Graduate/ResumeBuilder.test.tsx" name="Resume builder &gt; refuses to build a genuinely empty profile" time="0.0662933">
+        <testcase classname="resources/js/Pages/Company/Edit.test.tsx" name="Company profile form &gt; shows the server error for industry" time="0.017129">
         </testcase>
-        <testcase classname="resources/js/Pages/Graduate/ResumeBuilder.test.tsx" name="Resume builder &gt; does not claim a finished job is still current" time="0.1091104">
+        <testcase classname="resources/js/Pages/Company/Edit.test.tsx" name="Company profile form &gt; shows the server error for location" time="0.0376608">
         </testcase>
-        <testcase classname="resources/js/Pages/Graduate/ResumeBuilder.test.tsx" name="Resume builder &gt; still says Present for a role the graduate holds now" time="0.0414411">
+        <testcase classname="resources/js/Pages/Company/Edit.test.tsx" name="Company profile form &gt; shows the server error for description" time="0.0175193">
         </testcase>
-    </testsuite>
-    <testsuite name="resources/js/Pages/Jobs/formatSalary.test.ts" timestamp="2026-11-25T01:12:11.013Z" hostname="Carlie" tests="6" failures="0" errors="0" skipped="0" time="0.0143498">
-        <testcase classname="resources/js/Pages/Jobs/formatSalary.test.ts" name="formatSalary &gt; keeps a comma-grouped range intact" time="0.0116846">
-        </testcase>
-        <testcase classname="resources/js/Pages/Jobs/formatSalary.test.ts" name="formatSalary &gt; formats a plain unseparated range" time="0.0004161">
-        </testcase>
-        <testcase classname="resources/js/Pages/Jobs/formatSalary.test.ts" name="formatSalary &gt; keeps the plus on an open-ended figure" time="0.000226">
-        </testcase>
-        <testcase classname="resources/js/Pages/Jobs/formatSalary.test.ts" name="formatSalary &gt; formats a single figure" time="0.0002141">
-        </testcase>
-        <testcase classname="resources/js/Pages/Jobs/formatSalary.test.ts" name="formatSalary &gt; leaves text with no figures alone" time="0.0002062">
-        </testcase>
-        <testcase classname="resources/js/Pages/Jobs/formatSalary.test.ts" name="formatSalary &gt; never renders a lone thousands group as if it were the upper bound" time="0.0004608">
+        <testcase classname="resources/js/Pages/Company/Edit.test.tsx" name="Company profile form &gt; shows nothing when the save succeeded" time="0.0198674">
         </testcase>
     </testsuite>
-    <testsuite name="resources/js/Pages/LearningResources/LearningResourceForm.test.tsx" timestamp="2026-11-25T01:12:11.014Z" hostname="Carlie" tests="6" failures="0" errors="0" skipped="0" time="0.7888455">
-        <testcase classname="resources/js/Pages/LearningResources/LearningResourceForm.test.tsx" name="Learning resource form &gt; renders the create page from the payload the controller actually sends" time="0.5234972">
+    <testsuite name="resources/js/Pages/Graduate/ProfileEditRecords.test.tsx" timestamp="2026-12-15T21:50:53.862Z" hostname="Carlie" tests="4" failures="0" errors="0" skipped="0" time="1.0910301">
+        <testcase classname="resources/js/Pages/Graduate/ProfileEditRecords.test.tsx" name="Profile education and employment records &gt; shows why an education record was rejected" time="0.5614113">
         </testcase>
-        <testcase classname="resources/js/Pages/LearningResources/LearningResourceForm.test.tsx" name="Learning resource form &gt; renders the edit page from the same payload" time="0.0382389">
+        <testcase classname="resources/js/Pages/Graduate/ProfileEditRecords.test.tsx" name="Profile education and employment records &gt; shows why an employment record was rejected" time="0.1909676">
         </testcase>
-        <testcase classname="resources/js/Pages/LearningResources/LearningResourceForm.test.tsx" name="Learning resource form &gt; groups every program under its college" time="0.0251029">
+        <testcase classname="resources/js/Pages/Graduate/ProfileEditRecords.test.tsx" name="Profile education and employment records &gt; clears the message once the record is accepted" time="0.1475427">
         </testcase>
-        <testcase classname="resources/js/Pages/LearningResources/LearningResourceForm.test.tsx" name="Learning resource form &gt; keeps a program whose college was removed selectable" time="0.103878">
-        </testcase>
-        <testcase classname="resources/js/Pages/LearningResources/LearningResourceForm.test.tsx" name="Learning resource form &gt; offers &quot;Everyone&quot; so a resource need not be restricted" time="0.0488435">
-        </testcase>
-        <testcase classname="resources/js/Pages/LearningResources/LearningResourceForm.test.tsx" name="Learning resource form &gt; preselects the program an existing resource is restricted to" time="0.0476017">
+        <testcase classname="resources/js/Pages/Graduate/ProfileEditRecords.test.tsx" name="Profile education and employment records &gt; locks Add while the record is in flight" time="0.1836181">
         </testcase>
     </testsuite>
-    <testsuite name="resources/js/Pages/Postings/Candidates.test.tsx" timestamp="2026-11-25T01:12:11.015Z" hostname="Carlie" tests="3" failures="0" errors="0" skipped="0" time="0.5995935">
-        <testcase classname="resources/js/Pages/Postings/Candidates.test.tsx" name="Posting applicant list &gt; offers the résumé the employer is entitled to read" time="0.5667082">
+    <testsuite name="resources/js/Pages/Graduate/ResumeBuilder.test.tsx" timestamp="2026-12-15T21:50:53.862Z" hostname="Carlie" tests="5" failures="0" errors="0" skipped="0" time="0.6851581">
+        <testcase classname="resources/js/Pages/Graduate/ResumeBuilder.test.tsx" name="Resume builder &gt; renders a profile that has no relations loaded yet" time="0.0537582">
         </testcase>
-        <testcase classname="resources/js/Pages/Postings/Candidates.test.tsx" name="Posting applicant list &gt; offers no link when the applicant attached no résumé" time="0.0180503">
+        <testcase classname="resources/js/Pages/Graduate/ResumeBuilder.test.tsx" name="Resume builder &gt; offers to build once the profile has only a program" time="0.4291895">
         </testcase>
-        <testcase classname="resources/js/Pages/Postings/Candidates.test.tsx" name="Posting applicant list &gt; offers no link when the viewer may not download the file" time="0.0129925">
+        <testcase classname="resources/js/Pages/Graduate/ResumeBuilder.test.tsx" name="Resume builder &gt; refuses to build a genuinely empty profile" time="0.1200038">
         </testcase>
-    </testsuite>
-    <testsuite name="resources/js/Pages/Postings/Matches.test.tsx" timestamp="2026-11-25T01:12:11.015Z" hostname="Carlie" tests="4" failures="0" errors="0" skipped="0" time="0.4348134">
-        <testcase classname="resources/js/Pages/Postings/Matches.test.tsx" name="Employer rematch &gt; does not reload a page the employer has already left" time="0.2597549">
+        <testcase classname="resources/js/Pages/Graduate/ResumeBuilder.test.tsx" name="Resume builder &gt; does not claim a finished job is still current" time="0.0487781">
         </testcase>
-        <testcase classname="resources/js/Pages/Postings/Matches.test.tsx" name="Employer rematch &gt; queues one matching run however fast the button is clicked" time="0.0661265">
-        </testcase>
-        <testcase classname="resources/js/Pages/Postings/Matches.test.tsx" name="Employer rematch &gt; reloads once the wait is over and re-enables the button" time="0.0664241">
-        </testcase>
-        <testcase classname="resources/js/Pages/Postings/Matches.test.tsx" name="Employer rematch &gt; re-enables the button when matching could not be started" time="0.0405223">
+        <testcase classname="resources/js/Pages/Graduate/ResumeBuilder.test.tsx" name="Resume builder &gt; still says Present for a role the graduate holds now" time="0.0316341">
         </testcase>
     </testsuite>
-    <testsuite name="resources/js/Pages/Postings/PostingFormFields.test.tsx" timestamp="2026-11-25T01:12:11.016Z" hostname="Carlie" tests="7" failures="0" errors="0" skipped="0" time="0.8530199">
-        <testcase classname="resources/js/Pages/Postings/PostingFormFields.test.tsx" name="Job title autocomplete &gt; shows suggestions for the query the user ended on, not an earlier one" time="0.1513203">
+    <testsuite name="resources/js/Pages/Jobs/formatSalary.test.ts" timestamp="2026-12-15T21:50:53.863Z" hostname="Carlie" tests="6" failures="0" errors="0" skipped="0" time="0.0213292">
+        <testcase classname="resources/js/Pages/Jobs/formatSalary.test.ts" name="formatSalary &gt; keeps a comma-grouped range intact" time="0.0175753">
         </testcase>
-        <testcase classname="resources/js/Pages/Postings/PostingFormFields.test.tsx" name="Skill autocomplete &gt; shows suggestions for the query the user ended on, not an earlier one" time="0.0485132">
+        <testcase classname="resources/js/Pages/Jobs/formatSalary.test.ts" name="formatSalary &gt; formats a plain unseparated range" time="0.0006141">
         </testcase>
-        <testcase classname="resources/js/Pages/Postings/PostingFormFields.test.tsx" name="Skill autocomplete &gt; keeps the spinner up when an abandoned lookup settles under a newer one" time="0.0237246">
+        <testcase classname="resources/js/Pages/Jobs/formatSalary.test.ts" name="formatSalary &gt; keeps the plus on an open-ended figure" time="0.0002857">
         </testcase>
-        <testcase classname="resources/js/Pages/Postings/PostingFormFields.test.tsx" name="Skill autocomplete &gt; takes down the dropdown when the query falls below the minimum length" time="0.0659562">
+        <testcase classname="resources/js/Pages/Jobs/formatSalary.test.ts" name="formatSalary &gt; formats a single figure" time="0.0002189">
         </testcase>
-        <testcase classname="resources/js/Pages/Postings/PostingFormFields.test.tsx" name="Skill selection &gt; keeps both skills when two chips are clicked before a re-render" time="0.5125916">
+        <testcase classname="resources/js/Pages/Jobs/formatSalary.test.ts" name="formatSalary &gt; leaves text with no figures alone" time="0.0001232">
         </testcase>
-        <testcase classname="resources/js/Pages/Postings/PostingFormFields.test.tsx" name="Server validation errors &gt; shows the error for a field the form renders but never reported on" time="0.0189607">
-        </testcase>
-        <testcase classname="resources/js/Pages/Postings/PostingFormFields.test.tsx" name="Server validation errors &gt; shows a rejected skill row, which comes back keyed per index" time="0.0293988">
+        <testcase classname="resources/js/Pages/Jobs/formatSalary.test.ts" name="formatSalary &gt; never renders a lone thousands group as if it were the upper bound" time="0.0005608">
         </testcase>
     </testsuite>
-    <testsuite name="resources/js/Pages/Postings/PostingsPagination.test.tsx" timestamp="2026-11-25T01:12:11.018Z" hostname="Carlie" tests="2" failures="0" errors="0" skipped="0" time="0.4287808">
-        <testcase classname="resources/js/Pages/Postings/PostingsPagination.test.tsx" name="Employer posting list &gt; offers a way to reach the postings past the first page" time="0.4126069">
+    <testsuite name="resources/js/Pages/LearningResources/LearningResourceForm.test.tsx" timestamp="2026-12-15T21:50:53.864Z" hostname="Carlie" tests="6" failures="0" errors="0" skipped="0" time="0.9133929">
+        <testcase classname="resources/js/Pages/LearningResources/LearningResourceForm.test.tsx" name="Learning resource form &gt; renders the create page from the payload the controller actually sends" time="0.6489205">
         </testcase>
-        <testcase classname="resources/js/Pages/Postings/PostingsPagination.test.tsx" name="Employer posting list &gt; shows no pagination when everything fits on one page" time="0.0145454">
+        <testcase classname="resources/js/Pages/LearningResources/LearningResourceForm.test.tsx" name="Learning resource form &gt; renders the edit page from the same payload" time="0.0411574">
         </testcase>
-    </testsuite>
-    <testsuite name="resources/js/Pages/Recommendations/Index.test.tsx" timestamp="2026-11-25T01:12:11.018Z" hostname="Carlie" tests="4" failures="0" errors="0" skipped="0" time="0.2940537">
-        <testcase classname="resources/js/Pages/Recommendations/Index.test.tsx" name="Graduate rematch &gt; does not reload a page the graduate has already left" time="0.2080447">
+        <testcase classname="resources/js/Pages/LearningResources/LearningResourceForm.test.tsx" name="Learning resource form &gt; groups every program under its college" time="0.0309169">
         </testcase>
-        <testcase classname="resources/js/Pages/Recommendations/Index.test.tsx" name="Graduate rematch &gt; queues one matching run however fast the button is clicked" time="0.0322959">
+        <testcase classname="resources/js/Pages/LearningResources/LearningResourceForm.test.tsx" name="Learning resource form &gt; keeps a program whose college was removed selectable" time="0.0822707">
         </testcase>
-        <testcase classname="resources/js/Pages/Recommendations/Index.test.tsx" name="Graduate rematch &gt; reloads once the wait is over and re-enables the button" time="0.0240197">
+        <testcase classname="resources/js/Pages/LearningResources/LearningResourceForm.test.tsx" name="Learning resource form &gt; offers &quot;Everyone&quot; so a resource need not be restricted" time="0.0578113">
         </testcase>
-        <testcase classname="resources/js/Pages/Recommendations/Index.test.tsx" name="Graduate rematch &gt; re-enables the button when matching could not be started" time="0.0279505">
+        <testcase classname="resources/js/Pages/LearningResources/LearningResourceForm.test.tsx" name="Learning resource form &gt; preselects the program an existing resource is restricted to" time="0.0505199">
         </testcase>
     </testsuite>
-    <testsuite name="resources/js/Pages/Reports/Employability.test.tsx" timestamp="2026-11-25T01:12:11.019Z" hostname="Carlie" tests="5" failures="0" errors="0" skipped="0" time="0.6443383">
-        <testcase classname="resources/js/Pages/Reports/Employability.test.tsx" name="Employability report survey response rates &gt; tells two surveys of the same title apart" time="0.1108881">
+    <testsuite name="resources/js/Pages/Postings/Candidates.test.tsx" timestamp="2026-12-15T21:50:53.865Z" hostname="Carlie" tests="3" failures="0" errors="0" skipped="0" time="0.5464884">
+        <testcase classname="resources/js/Pages/Postings/Candidates.test.tsx" name="Posting applicant list &gt; offers the résumé the employer is entitled to read" time="0.4577308">
         </testcase>
-        <testcase classname="resources/js/Pages/Reports/Employability.test.tsx" name="Employability report graduation year filter &gt; recomputes the report once for a year that was typed a digit at a time" time="0.1018759">
+        <testcase classname="resources/js/Pages/Postings/Candidates.test.tsx" name="Posting applicant list &gt; offers no link when the applicant attached no résumé" time="0.048084">
         </testcase>
-        <testcase classname="resources/js/Pages/Reports/Employability.test.tsx" name="Employability report graduation year filter &gt; shows every digit as it is typed" time="0.0156933">
-        </testcase>
-        <testcase classname="resources/js/Pages/Reports/Employability.test.tsx" name="Employability report graduation year filter &gt; still lets a college be filtered in one go" time="0.3875775">
-        </testcase>
-        <testcase classname="resources/js/Pages/Reports/Employability.test.tsx" name="Employability report graduation year filter &gt; takes the server&apos;s year back when a new report arrives" time="0.0253948">
+        <testcase classname="resources/js/Pages/Postings/Candidates.test.tsx" name="Posting applicant list &gt; offers no link when the viewer may not download the file" time="0.038451">
         </testcase>
     </testsuite>
-    <testsuite name="resources/js/Pages/Surveys/Results.test.tsx" timestamp="2026-11-25T01:12:11.021Z" hostname="Carlie" tests="5" failures="0" errors="0" skipped="0" time="0.0830587">
-        <testcase classname="resources/js/Pages/Surveys/Results.test.tsx" name="Survey results &gt; charts a choice question that has answers" time="0.0468765">
+    <testsuite name="resources/js/Pages/Postings/Matches.test.tsx" timestamp="2026-12-15T21:50:53.866Z" hostname="Carlie" tests="4" failures="0" errors="0" skipped="0" time="0.5442715">
+        <testcase classname="resources/js/Pages/Postings/Matches.test.tsx" name="Employer rematch &gt; does not reload a page the employer has already left" time="0.3736072">
         </testcase>
-        <testcase classname="resources/js/Pages/Surveys/Results.test.tsx" name="Survey results &gt; says there are no answers yet for an unanswered choice question" time="0.0174208">
+        <testcase classname="resources/js/Pages/Postings/Matches.test.tsx" name="Employer rematch &gt; queues one matching run however fast the button is clicked" time="0.0741425">
         </testcase>
-        <testcase classname="resources/js/Pages/Surveys/Results.test.tsx" name="Survey results &gt; lists free-text answers when there is no distribution" time="0.0041948">
+        <testcase classname="resources/js/Pages/Postings/Matches.test.tsx" name="Employer rematch &gt; reloads once the wait is over and re-enables the button" time="0.0543609">
         </testcase>
-        <testcase classname="resources/js/Pages/Surveys/Results.test.tsx" name="Survey results &gt; does not reorder the results array it was given" time="0.0047303">
-        </testcase>
-        <testcase classname="resources/js/Pages/Surveys/Results.test.tsx" name="Survey results &gt; still displays the questions in their intended order" time="0.0079087">
+        <testcase classname="resources/js/Pages/Postings/Matches.test.tsx" name="Employer rematch &gt; re-enables the button when matching could not be started" time="0.0403764">
         </testcase>
     </testsuite>
-    <testsuite name="resources/js/Pages/Surveys/SurveyForm.test.tsx" timestamp="2026-11-25T01:12:11.022Z" hostname="Carlie" tests="6" failures="0" errors="0" skipped="0" time="1.2765757">
-        <testcase classname="resources/js/Pages/Surveys/SurveyForm.test.tsx" name="Survey builder question rows &gt; keeps a per-question error on its own question after an earlier one is removed" time="0.759604">
+    <testsuite name="resources/js/Pages/Postings/PostingFormFields.test.tsx" timestamp="2026-12-15T21:50:53.867Z" hostname="Carlie" tests="7" failures="0" errors="0" skipped="0" time="1.1373928">
+        <testcase classname="resources/js/Pages/Postings/PostingFormFields.test.tsx" name="Job title autocomplete &gt; shows suggestions for the query the user ended on, not an earlier one" time="0.1691443">
         </testcase>
-        <testcase classname="resources/js/Pages/Surveys/SurveyForm.test.tsx" name="Survey builder question rows &gt; does not hand a newly added question somebody else&apos;s error" time="0.2186257">
+        <testcase classname="resources/js/Pages/Postings/PostingFormFields.test.tsx" name="Skill autocomplete &gt; shows suggestions for the query the user ended on, not an earlier one" time="0.1085885">
         </testcase>
-        <testcase classname="resources/js/Pages/Surveys/SurveyForm.test.tsx" name="Survey builder question rows &gt; keeps each question in its own row when an earlier one is removed" time="0.1057605">
+        <testcase classname="resources/js/Pages/Postings/PostingFormFields.test.tsx" name="Skill autocomplete &gt; keeps the spinner up when an abandoned lookup settles under a newer one" time="0.0426624">
         </testcase>
-        <testcase classname="resources/js/Pages/Surveys/SurveyForm.test.tsx" name="Survey schedule fields &gt; shows a UTC instant as the browser&apos;s own wall clock" time="0.0567765">
+        <testcase classname="resources/js/Pages/Postings/PostingFormFields.test.tsx" name="Skill autocomplete &gt; takes down the dropdown when the query falls below the minimum length" time="0.1164317">
         </testcase>
-        <testcase classname="resources/js/Pages/Surveys/SurveyForm.test.tsx" name="Survey schedule fields &gt; saves an untouched schedule back as the same instant" time="0.0693762">
+        <testcase classname="resources/js/Pages/Postings/PostingFormFields.test.tsx" name="Skill selection &gt; keeps both skills when two chips are clicked before a re-render" time="0.6248874">
         </testcase>
-        <testcase classname="resources/js/Pages/Surveys/SurveyForm.test.tsx" name="Survey schedule fields &gt; sends the instant the admin meant when the local time is edited" time="0.0636311">
+        <testcase classname="resources/js/Pages/Postings/PostingFormFields.test.tsx" name="Server validation errors &gt; shows the error for a field the form renders but never reported on" time="0.0447053">
+        </testcase>
+        <testcase classname="resources/js/Pages/Postings/PostingFormFields.test.tsx" name="Server validation errors &gt; shows a rejected skill row, which comes back keyed per index" time="0.0284699">
+        </testcase>
+    </testsuite>
+    <testsuite name="resources/js/Pages/Postings/PostingsPagination.test.tsx" timestamp="2026-12-15T21:50:53.868Z" hostname="Carlie" tests="2" failures="0" errors="0" skipped="0" time="0.450545">
+        <testcase classname="resources/js/Pages/Postings/PostingsPagination.test.tsx" name="Employer posting list &gt; offers a way to reach the postings past the first page" time="0.4216307">
+        </testcase>
+        <testcase classname="resources/js/Pages/Postings/PostingsPagination.test.tsx" name="Employer posting list &gt; shows no pagination when everything fits on one page" time="0.0268265">
+        </testcase>
+    </testsuite>
+    <testsuite name="resources/js/Pages/Recommendations/Index.test.tsx" timestamp="2026-12-15T21:50:53.869Z" hostname="Carlie" tests="4" failures="0" errors="0" skipped="0" time="0.6111125">
+        <testcase classname="resources/js/Pages/Recommendations/Index.test.tsx" name="Graduate rematch &gt; does not reload a page the graduate has already left" time="0.402664">
+        </testcase>
+        <testcase classname="resources/js/Pages/Recommendations/Index.test.tsx" name="Graduate rematch &gt; queues one matching run however fast the button is clicked" time="0.0866258">
+        </testcase>
+        <testcase classname="resources/js/Pages/Recommendations/Index.test.tsx" name="Graduate rematch &gt; reloads once the wait is over and re-enables the button" time="0.0626962">
+        </testcase>
+        <testcase classname="resources/js/Pages/Recommendations/Index.test.tsx" name="Graduate rematch &gt; re-enables the button when matching could not be started" time="0.0575022">
+        </testcase>
+    </testsuite>
+    <testsuite name="resources/js/Pages/Reports/Employability.test.tsx" timestamp="2026-12-15T21:50:53.870Z" hostname="Carlie" tests="5" failures="0" errors="0" skipped="0" time="0.792207">
+        <testcase classname="resources/js/Pages/Reports/Employability.test.tsx" name="Employability report survey response rates &gt; tells two surveys of the same title apart" time="0.1638283">
+        </testcase>
+        <testcase classname="resources/js/Pages/Reports/Employability.test.tsx" name="Employability report graduation year filter &gt; recomputes the report once for a year that was typed a digit at a time" time="0.1143221">
+        </testcase>
+        <testcase classname="resources/js/Pages/Reports/Employability.test.tsx" name="Employability report graduation year filter &gt; shows every digit as it is typed" time="0.0433095">
+        </testcase>
+        <testcase classname="resources/js/Pages/Reports/Employability.test.tsx" name="Employability report graduation year filter &gt; still lets a college be filtered in one go" time="0.4458064">
+        </testcase>
+        <testcase classname="resources/js/Pages/Reports/Employability.test.tsx" name="Employability report graduation year filter &gt; takes the server&apos;s year back when a new report arrives" time="0.0207774">
+        </testcase>
+    </testsuite>
+    <testsuite name="resources/js/Pages/Surveys/Results.test.tsx" timestamp="2026-12-15T21:50:53.871Z" hostname="Carlie" tests="5" failures="0" errors="0" skipped="0" time="0.1402552">
+        <testcase classname="resources/js/Pages/Surveys/Results.test.tsx" name="Survey results &gt; charts a choice question that has answers" time="0.0685686">
+        </testcase>
+        <testcase classname="resources/js/Pages/Surveys/Results.test.tsx" name="Survey results &gt; says there are no answers yet for an unanswered choice question" time="0.0119143">
+        </testcase>
+        <testcase classname="resources/js/Pages/Surveys/Results.test.tsx" name="Survey results &gt; lists free-text answers when there is no distribution" time="0.0293048">
+        </testcase>
+        <testcase classname="resources/js/Pages/Surveys/Results.test.tsx" name="Survey results &gt; does not reorder the results array it was given" time="0.0201765">
+        </testcase>
+        <testcase classname="resources/js/Pages/Surveys/Results.test.tsx" name="Survey results &gt; still displays the questions in their intended order" time="0.008541">
+        </testcase>
+    </testsuite>
+    <testsuite name="resources/js/Pages/Surveys/SurveyForm.test.tsx" timestamp="2026-12-15T21:50:53.872Z" hostname="Carlie" tests="6" failures="0" errors="0" skipped="0" time="1.6216047">
+        <testcase classname="resources/js/Pages/Surveys/SurveyForm.test.tsx" name="Survey builder question rows &gt; keeps a per-question error on its own question after an earlier one is removed" time="0.9249172">
+        </testcase>
+        <testcase classname="resources/js/Pages/Surveys/SurveyForm.test.tsx" name="Survey builder question rows &gt; does not hand a newly added question somebody else&apos;s error" time="0.3375939">
+        </testcase>
+        <testcase classname="resources/js/Pages/Surveys/SurveyForm.test.tsx" name="Survey builder question rows &gt; keeps each question in its own row when an earlier one is removed" time="0.1612838">
+        </testcase>
+        <testcase classname="resources/js/Pages/Surveys/SurveyForm.test.tsx" name="Survey schedule fields &gt; shows a UTC instant as the browser&apos;s own wall clock" time="0.0446846">
+        </testcase>
+        <testcase classname="resources/js/Pages/Surveys/SurveyForm.test.tsx" name="Survey schedule fields &gt; saves an untouched schedule back as the same instant" time="0.0635651">
+        </testcase>
+        <testcase classname="resources/js/Pages/Surveys/SurveyForm.test.tsx" name="Survey schedule fields &gt; sends the instant the admin meant when the local time is edited" time="0.0874424">
         </testcase>
     </testsuite>
 </testsuites>

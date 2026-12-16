@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Models\Concerns\TargetsCollege;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
@@ -10,10 +11,10 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class Event extends Model
 {
-    use HasFactory;
+    use HasFactory, TargetsCollege;
 
     protected $fillable = [
-        'created_by_user_id', 'title', 'description', 'type',
+        'created_by_user_id', 'department_id', 'title', 'description', 'type',
         'location', 'starts_at', 'ends_at', 'capacity', 'status',
     ];
 

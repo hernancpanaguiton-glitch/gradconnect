@@ -18,7 +18,7 @@ class AccountDataExportController extends Controller
     {
         $user = $request->user();
         $profile = $user->graduateProfile()
-            ->with(['educationRecords', 'employmentRecords', 'skills', 'resumes', 'jobApplications.jobPosting'])
+            ->with(['educationRecords', 'employmentRecords', 'achievements', 'skills', 'resumes', 'jobApplications.jobPosting'])
             ->first();
 
         $data = [
@@ -31,6 +31,7 @@ class AccountDataExportController extends Controller
             ]),
             'education' => $profile?->educationRecords->makeHidden(['id', 'graduate_profile_id', 'created_at', 'updated_at'])->values(),
             'employment' => $profile?->employmentRecords->makeHidden(['id', 'graduate_profile_id', 'created_at', 'updated_at'])->values(),
+            'achievements' => $profile?->achievements->map->only(['title', 'issuer', 'date_awarded'])->values(),
             'skills' => $profile?->skillNames() ?? [],
             'resumes' => $profile?->resumes->map(fn ($resume) => [
                 'filename' => $resume->original_filename,

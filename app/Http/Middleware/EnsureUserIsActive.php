@@ -10,7 +10,14 @@ class EnsureUserIsActive
 {
     public function handle(Request $request, Closure $next): Response
     {
-        if ($request->user() && $request->user()->status !== 'active') {
+        $user = $request->user();
+
+        // An applicant keeps their session, but only to follow their check.
+        if ($user?->status === 'pending' && $user->idVerification !== null) {
+            return redirect()->route('id-verification.show');
+        }
+
+        if ($user && $user->status !== 'active') {
             auth()->logout();
 
             // Tear the session down properly rather than just forgetting the

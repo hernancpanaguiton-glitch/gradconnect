@@ -1,3 +1,4 @@
+import CollegeSelect from '@/Components/CollegeSelect';
 import { toLocalDatetime, toUtcInstant } from '@/lib/datetime';
 import AuthenticatedLayout from '@/Layouts/AuthenticatedLayout';
 import { PageProps } from '@/types';
@@ -16,11 +17,11 @@ interface SurveyQuestion {
 }
 interface Survey {
     id: number; title: string; description: string | null; type: string; status: string;
-    target_role: string | null; target_graduation_year: number | null;
+    target_role: string | null; target_graduation_year: number | null; department_id?: number | null;
     opens_at: string | null; closes_at: string | null;
     questions: StoredQuestion[];
 }
-interface Props extends PageProps { survey: Survey }
+interface Props extends PageProps { survey: Survey; colleges?: Array<{ id: number; name: string }> }
 
 let nextUid = 0;
 
@@ -38,10 +39,10 @@ const MAPS_TO_OPTIONS = [
     { value: 'industry', label: 'Industry' },
 ];
 
-export default function SurveyEdit({ survey }: Props) {
+export default function SurveyEdit({ survey, colleges = [] }: Props) {
     const { data, setData, patch, processing, errors } = useForm<{
         title: string; description: string; type: string; status: string;
-        target_role: string; target_graduation_year: string; opens_at: string; closes_at: string;
+        target_role: string; department_id: string; target_graduation_year: string; opens_at: string; closes_at: string;
         questions: SurveyQuestion[];
     }>({
         title: survey.title,
@@ -49,6 +50,7 @@ export default function SurveyEdit({ survey }: Props) {
         type: survey.type,
         status: survey.status,
         target_role: survey.target_role ?? '',
+        department_id: survey.department_id ? String(survey.department_id) : '',
         target_graduation_year: survey.target_graduation_year ? String(survey.target_graduation_year) : '',
         opens_at: survey.opens_at ?? '',
         closes_at: survey.closes_at ?? '',
@@ -150,6 +152,7 @@ export default function SurveyEdit({ survey }: Props) {
                                     <option value="student">Student</option>
                                 </select>
                             </div>
+                            <CollegeSelect colleges={colleges} value={data.department_id} onChange={(v) => setData('department_id', v)} error={errors.department_id} />
                             <div>
                                 <label className="block text-sm font-medium text-foreground mb-1">Target Graduation Year</label>
                                 <input type="number" value={data.target_graduation_year} onChange={(e) => setData('target_graduation_year', e.target.value)}

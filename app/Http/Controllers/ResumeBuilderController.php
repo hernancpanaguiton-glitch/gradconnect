@@ -2,7 +2,6 @@
 
 namespace App\Http\Controllers;
 
-use App\Jobs\GenerateResumeEmbedding;
 use App\Models\GraduateProfile;
 use App\Models\User;
 use Illuminate\Http\RedirectResponse;
@@ -67,7 +66,7 @@ class ResumeBuilderController extends Controller
             'embedding_status' => 'pending',
         ]);
 
-        GenerateResumeEmbedding::dispatch($resume->id);
+        $resume->queueProcessing();
 
         return redirect()->route('resumes.index')->with('success', 'Résumé built and saved.');
     }

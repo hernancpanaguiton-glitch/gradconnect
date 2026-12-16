@@ -1,3 +1,4 @@
+import CollegeSelect from '@/Components/CollegeSelect';
 import { toLocalDatetime, toUtcInstant } from '@/lib/datetime';
 import AuthenticatedLayout from '@/Layouts/AuthenticatedLayout';
 import { PageProps } from '@/types';
@@ -7,7 +8,7 @@ import { FormEvent, useState } from 'react';
 interface Question {
     uid: string; prompt: string; type: string; options: string; is_required: boolean; maps_to: string;
 }
-interface Props extends PageProps {}
+interface Props extends PageProps { colleges?: Array<{ id: number; name: string }> }
 
 let nextUid = 0;
 
@@ -25,14 +26,14 @@ const MAPS_TO_OPTIONS = [
     { value: 'industry', label: 'Industry' },
 ];
 
-export default function SurveyCreate({}: Props) {
+export default function SurveyCreate({ colleges = [] }: Props) {
     const { data, setData, post, processing, errors } = useForm<{
         title: string; description: string; type: string; target_role: string;
-        target_graduation_year: string; opens_at: string; closes_at: string;
+        department_id: string; target_graduation_year: string; opens_at: string; closes_at: string;
         questions: Question[];
     }>({
         title: '', description: '', type: 'employability', target_role: '',
-        target_graduation_year: '', opens_at: '', closes_at: '', questions: [],
+        department_id: '', target_graduation_year: '', opens_at: '', closes_at: '', questions: [],
     });
 
     function addQuestion() {
@@ -115,6 +116,7 @@ export default function SurveyCreate({}: Props) {
                                     <option value="student">Student</option>
                                 </select>
                             </div>
+                            <CollegeSelect colleges={colleges} value={data.department_id} onChange={(v) => setData('department_id', v)} error={errors.department_id} />
                             <div>
                                 <label className="block text-sm font-medium text-foreground mb-1">Target Graduation Year</label>
                                 <input type="number" value={data.target_graduation_year} onChange={(e) => setData('target_graduation_year', e.target.value)}

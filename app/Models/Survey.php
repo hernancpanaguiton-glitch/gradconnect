@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Models\Concerns\TargetsCollege;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
@@ -11,10 +12,10 @@ use Illuminate\Support\Collection;
 
 class Survey extends Model
 {
-    use HasFactory;
+    use HasFactory, TargetsCollege;
 
     protected $fillable = [
-        'created_by_user_id', 'title', 'description', 'type',
+        'created_by_user_id', 'department_id', 'title', 'description', 'type',
         'target_role', 'target_graduation_year', 'status', 'opens_at', 'closes_at',
     ];
 
@@ -63,6 +64,7 @@ class Survey extends Model
         $year = $profile?->graduation_year ?? $profile?->expected_graduation_year;
 
         return $query
+            ->forCollegeOf($user)
             ->where(function (Builder $q) use ($user) {
                 $q->whereNull('target_role')->orWhereIn('target_role', $user->getRoleNames());
             })
@@ -85,6 +87,7 @@ class Survey extends Model
     {
         return User::where('status', 'active')
             ->when($this->target_role, fn (Builder $q) => $q->role($this->target_role))
+            ->when($this->department_id, fn (Builder $q, int $id) => $q->inCollege($id))
             ->with(['graduateProfile', 'notificationPreferences'])
             ->get()
             ->reject(fn (User $u) => $u->hasPermissionTo('surveys.manage'))

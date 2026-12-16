@@ -1,13 +1,13 @@
 {
   "U6": {
     "kind": "app",
-    "action": "The registration form is completed with \"Graduate Student\" as the role",
-    "result": "The new student is signed in straight away (asked only to confirm the email address)"
+    "action": "The form is completed as a Graduate Student with the ID number and a photo of the ID",
+    "result": "The ID is verified and the student is signed in, asked only to confirm the email address"
   },
   "U7": {
     "kind": "app",
-    "action": "The registration form is completed with \"Industry Partner\" as the role",
-    "result": "The user is returned to the log-in page: the account awaits administrator approval"
+    "action": "The form is completed as an Industry Partner with the company name, permit number and permit photo",
+    "result": "The permit is verified and the partner is signed in, asked only to confirm the email address"
   },
   "U8": {
     "kind": "app",

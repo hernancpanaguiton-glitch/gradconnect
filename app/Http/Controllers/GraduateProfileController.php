@@ -3,7 +3,6 @@
 namespace App\Http\Controllers;
 
 use App\Http\Requests\UpdateGraduateProfileRequest;
-use App\Jobs\GenerateResumeEmbedding;
 use App\Models\Department;
 use App\Models\GraduateProfile;
 use App\Models\Skill;
@@ -100,7 +99,7 @@ class GraduateProfileController extends Controller
         // The résumé embedding blends the profile text, so refresh it when the
         // profile changes to keep future recommendations in sync.
         if ($primaryResume = $profile->primaryResume) {
-            GenerateResumeEmbedding::dispatch($primaryResume->id);
+            $primaryResume->queueProcessing();
         }
 
         return back()->with('success', 'Profile updated.');

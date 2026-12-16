@@ -1,138 +1,236 @@
 [
   {
-    "id": "I1",
+    "id": "INT-001",
     "module1": "Registration Process",
-    "process": "A new Industry Partner registers; the account is held for admin approval",
+    "process": "A new Industry Partner registers with a business permit that matches the company name and permit number",
     "module2": "User Management",
-    "precondition": "Registration is enabled",
-    "testRef": "Tests.Feature.Auth.RegistrationTest::test_staff_and_employer_roles_are_pending_and_not_logged_in with data set \"industry partner\""
+    "precondition": "Registration is enabled and the permit has not been used",
+    "testRef": "Tests.Feature.Integration.PanelFlowsTest::test_int_001_an_employer_is_activated_by_permit_with_a_company_ready",
+    "expected": "The account is activated without an admin, and its company is ready for job postings"
   },
   {
-    "id": "I2",
+    "id": "INT-002",
     "module1": "Registration Process",
-    "process": "Admins are notified that an account awaits approval",
+    "process": "Admins are notified that an account needs their decision",
     "module2": "Notification Management",
-    "precondition": "At least one active admin exists",
-    "testRef": "Tests.Feature.NotificationTest::test_admins_are_notified_when_a_pending_account_registers"
+    "precondition": "The ID cannot be verified automatically, and an active admin exists",
+    "testRef": "Tests.Feature.NotificationTest::test_admins_are_notified_when_an_account_needs_their_decision",
+    "expected": "Every active admin receives a notification about the account"
   },
   {
-    "id": "I3",
+    "id": "INT-003",
     "module1": "User Management",
     "process": "Admin approves the account and the user is notified",
     "module2": "Notification Management",
     "precondition": "The account is pending",
-    "testRef": "Tests.Feature.NotificationTest::test_user_is_notified_when_admin_approves_their_account"
+    "testRef": "Tests.Feature.NotificationTest::test_user_is_notified_when_admin_approves_their_account",
+    "expected": "The account becomes active and its owner receives an approval notification"
   },
   {
-    "id": "I4",
+    "id": "INT-004",
     "module1": "Job Opportunity Management",
     "process": "The embedding job prepares a posting’s AI representation for matching",
     "module2": "AI Resume Matching",
     "precondition": "The posting exists",
-    "testRef": "Tests.Feature.Jobs.GenerateJobPostingEmbeddingTest::test_it_embeds_the_posting_and_marks_it_done_on_success"
+    "testRef": "Tests.Feature.Jobs.GenerateJobPostingEmbeddingTest::test_it_embeds_the_posting_and_marks_it_done_on_success",
+    "expected": "The posting is marked as embedded and can be matched"
   },
   {
-    "id": "I5",
+    "id": "INT-005",
     "module1": "AI Resume Matching",
     "process": "Matching a job scores and stores a result for each shortlisted résumé",
     "module2": "Applicant Management",
     "precondition": "Résumés with embeddings exist",
-    "testRef": "Tests.Unit.Services.ResumeMatchingServiceTest::test_matching_a_job_to_candidates_upserts_a_match_result_per_shortlisted_resume"
+    "testRef": "Tests.Unit.Services.ResumeMatchingServiceTest::test_matching_a_job_to_candidates_upserts_a_match_result_per_shortlisted_resume",
+    "expected": "One match result is stored for each shortlisted résumé"
   },
   {
-    "id": "I6",
+    "id": "INT-006",
     "module1": "AI Resume Matching",
     "process": "Scored candidates appear on the partner’s matches page, best first",
     "module2": "Applicant Management",
     "precondition": "Match results exist for the posting",
-    "testRef": "Tests.Feature.CandidateMatchControllerTest::test_the_owning_partner_sees_ranked_candidates"
+    "testRef": "Tests.Feature.CandidateMatchControllerTest::test_the_owning_partner_sees_ranked_candidates",
+    "expected": "The candidates are listed by score, highest first"
   },
   {
-    "id": "I7",
+    "id": "INT-007",
     "module1": "Job Application",
     "process": "A graduate applies and the employer is notified",
     "module2": "Notification Management",
     "precondition": "The posting is open",
-    "testRef": "Tests.Feature.NotificationTest::test_employer_is_notified_when_a_candidate_applies"
+    "testRef": "Tests.Feature.NotificationTest::test_employer_is_notified_when_a_candidate_applies",
+    "expected": "The employer receives a notification about the application"
   },
   {
-    "id": "I8",
+    "id": "INT-008",
     "module1": "Applicant Management",
     "process": "The employer changes an application’s status and the applicant is notified",
     "module2": "Notification Management",
     "precondition": "An application exists",
-    "testRef": "Tests.Feature.NotificationTest::test_applicant_is_notified_on_status_change"
+    "testRef": "Tests.Feature.NotificationTest::test_applicant_is_notified_on_status_change",
+    "expected": "The applicant receives a notification with the new status"
   },
   {
-    "id": "I9",
+    "id": "INT-009",
     "module1": "Tracer Survey Management",
     "process": "An employment-status survey answer updates the graduate’s profile",
     "module2": "Alumni Profile Management",
     "precondition": "The question is mapped to employment status",
-    "testRef": "Tests.Feature.SurveyDistributionTest::test_employment_status_answer_writes_back_to_profile"
+    "testRef": "Tests.Feature.SurveyDistributionTest::test_employment_status_answer_writes_back_to_profile",
+    "expected": "The employment status on the profile changes to the answer given"
   },
   {
-    "id": "I10",
+    "id": "INT-010",
     "module1": "Tracer Survey Management",
     "process": "An employer survey answer creates the current employment record",
     "module2": "Employment History",
     "precondition": "The questions are mapped to employer fields",
-    "testRef": "Tests.Feature.SurveyDistributionTest::test_employer_answers_create_a_current_employment_record"
+    "testRef": "Tests.Feature.SurveyDistributionTest::test_employer_answers_create_a_current_employment_record",
+    "expected": "A current employment record with the employer's details is created"
   },
   {
-    "id": "I11",
+    "id": "INT-011",
     "module1": "Alumni Profile Management",
     "process": "A changed employment status is reflected in the employability report",
     "module2": "Reports and Analytics",
     "precondition": "The graduate has a profile",
-    "testRef": "Tests.Feature.GraduateProfileUpdateTest::test_employability_report_reflects_status_change"
+    "testRef": "Tests.Feature.GraduateProfileUpdateTest::test_employability_report_reflects_status_change",
+    "expected": "The report counts the graduate under the new status"
   },
   {
-    "id": "I12",
+    "id": "INT-012",
     "module1": "Resume Management",
     "process": "Uploading a résumé queues it for AI analysis",
     "module2": "AI Resume Matching",
     "precondition": "The graduate has a profile",
-    "testRef": "Tests.Feature.ResumeControllerTest::test_uploading_a_resume_dispatches_the_embedding_job"
+    "testRef": "Tests.Feature.ResumeControllerTest::test_uploading_a_resume_dispatches_the_embedding_job",
+    "expected": "The résumé is stored and its analysis is queued"
   },
   {
-    "id": "I13",
+    "id": "INT-013",
     "module1": "Resume Management",
     "process": "The uploaded résumé’s text is extracted and embedded",
     "module2": "AI Resume Matching",
     "precondition": "The résumé file is readable",
-    "testRef": "Tests.Feature.Jobs.GenerateResumeEmbeddingTest::test_it_extracts_text_and_marks_the_resume_embedded_on_success"
+    "testRef": "Tests.Feature.Jobs.GenerateResumeEmbeddingTest::test_it_extracts_text_and_marks_the_resume_embedded_on_success",
+    "expected": "The text is extracted and the résumé is marked as embedded"
   },
   {
-    "id": "I14",
+    "id": "INT-014",
     "module1": "User Profile Management",
     "process": "Résumé analysis flags a profile skill missing from the résumé",
     "module2": "AI Resume Matching",
     "precondition": "The graduate has a résumé and skills",
-    "testRef": "Tests.Feature.ResumeAnalysisTest::test_flags_profile_skill_missing_from_resume"
+    "testRef": "Tests.Feature.ResumeAnalysisTest::test_flags_profile_skill_missing_from_resume",
+    "expected": "The analysis lists the skill as missing from the résumé"
   },
   {
-    "id": "I15",
+    "id": "INT-015",
     "module1": "Skill Gap Analysis",
     "process": "A skill gap recommends a matching learning resource",
     "module2": "Learning Resources",
     "precondition": "A resource is linked to the missing skill",
-    "testRef": "Tests.Feature.SkillGapControllerTest::test_gaps_include_recommended_learning_resources"
+    "testRef": "Tests.Feature.SkillGapControllerTest::test_gaps_include_recommended_learning_resources",
+    "expected": "The learning resource appears beside the missing skill"
   },
   {
-    "id": "I16",
+    "id": "INT-016",
     "module1": "Announcements",
     "process": "Publishing an announcement notifies only the targeted role",
     "module2": "Notification Management",
     "precondition": "The announcement targets one role",
-    "testRef": "Tests.Feature.AnnouncementControllerTest::test_publishing_notifies_the_targeted_audience_only"
+    "testRef": "Tests.Feature.AnnouncementControllerTest::test_publishing_notifies_the_targeted_audience_only",
+    "expected": "Only users with the targeted role are notified"
   },
   {
-    "id": "I17",
+    "id": "INT-017",
     "module1": "User Management",
     "process": "Deleting a staff account keeps their surveys and the answers given to them",
     "module2": "Tracer Survey Management",
     "precondition": "The staff member created a survey with answers",
-    "testRef": "Tests.Feature.StaffDeletionRetainsContentTest::test_deleting_the_creator_keeps_their_content_and_survey_answers"
+    "testRef": "Tests.Feature.StaffDeletionRetainsContentTest::test_deleting_the_creator_keeps_their_content_and_survey_answers",
+    "expected": "The surveys and their answers remain after the account is deleted"
+  },
+  {
+    "id": "INT-018",
+    "module1": "User Management",
+    "process": "The admin uploads the official ID list, then a person on it registers with a matching ID",
+    "module2": "Registration Process",
+    "precondition": "The ID is on the list with the role chosen",
+    "testRef": "Tests.Feature.Integration.PanelFlowsTest::test_int_018_the_uploaded_id_list_activates_a_matching_registration",
+    "expected": "The account is activated without an admin and takes its college from the list"
+  },
+  {
+    "id": "INT-019",
+    "module1": "Registration Process",
+    "process": "A verified user confirms their email address and logs in",
+    "module2": "Login Process",
+    "precondition": "The ID has been verified",
+    "testRef": "Tests.Feature.Integration.PanelFlowsTest::test_int_019_a_verified_registration_can_confirm_email_and_log_in",
+    "expected": "The dashboard is closed until the email is confirmed, then opens for the user's role"
+  },
+  {
+    "id": "INT-020",
+    "module1": "Registration Process",
+    "process": "An ID that cannot be verified is sent to the admin",
+    "module2": "User Management",
+    "precondition": "The AI service is not available",
+    "testRef": "Tests.Feature.Integration.PanelFlowsTest::test_int_020_a_registration_that_cannot_be_verified_reaches_the_admin",
+    "expected": "The account stays pending and the admin sees the uploaded ID photo"
+  },
+  {
+    "id": "INT-021",
+    "module1": "User Management",
+    "process": "The admin approves a waiting account and the user opens the system",
+    "module2": "Dashboard Management",
+    "precondition": "The account is waiting for a decision",
+    "testRef": "Tests.Feature.Integration.PanelFlowsTest::test_int_021_an_account_the_admin_approves_can_be_used",
+    "expected": "The user reaches the dashboard for their role"
+  },
+  {
+    "id": "INT-022",
+    "module1": "Resume Management",
+    "process": "A graduate uploads a résumé and opens Skill Gap Analysis and the dashboard",
+    "module2": "Skill Gap Analysis",
+    "precondition": "An open job lists its required skills",
+    "testRef": "Tests.Feature.Integration.PanelFlowsTest::test_int_022_an_uploaded_resume_fills_skill_gap_and_recommended_jobs",
+    "expected": "The missing and matched skills and the recommended job appear without pressing refresh"
+  },
+  {
+    "id": "INT-023",
+    "module1": "Job Opportunity Management",
+    "process": "An employer publishes a job and opens the dashboard",
+    "module2": "Dashboard Management",
+    "precondition": "A graduate has a processed résumé",
+    "testRef": "Tests.Feature.Integration.PanelFlowsTest::test_int_023_a_published_job_shows_recommended_talents_to_the_employer",
+    "expected": "The graduate appears under Recommended talents for that job"
+  },
+  {
+    "id": "INT-024",
+    "module1": "Resume Management",
+    "process": "Jobs and achievements found in an uploaded résumé are confirmed by the graduate",
+    "module2": "Employment History",
+    "precondition": "The résumé lists a job and an achievement",
+    "testRef": "Tests.Feature.Integration.PanelFlowsTest::test_int_024_jobs_found_in_a_resume_join_the_timeline_once_confirmed",
+    "expected": "Nothing is saved before confirmation; afterwards both appear on the career timeline"
+  },
+  {
+    "id": "INT-025",
+    "module1": "Tracer Survey Management",
+    "process": "An alumnus answers a tracer survey and the dean opens the dashboard",
+    "module2": "Department Head Module",
+    "precondition": "The question is mapped to employment status",
+    "testRef": "Tests.Feature.Integration.PanelFlowsTest::test_int_025_a_tracer_answer_changes_the_deans_dashboard",
+    "expected": "The employed count and the survey response rate both increase"
+  },
+  {
+    "id": "INT-026",
+    "module1": "Announcements",
+    "process": "An announcement for one college is published",
+    "module2": "Notification Management",
+    "precondition": "Graduates belong to different colleges",
+    "testRef": "Tests.Feature.Integration.PanelFlowsTest::test_int_026_a_college_announcement_reaches_only_that_colleges_inboxes",
+    "expected": "Only graduates of that college receive it"
   }
 ]

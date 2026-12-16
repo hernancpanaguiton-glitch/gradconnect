@@ -1,3 +1,4 @@
+import CollegeSelect from '@/Components/CollegeSelect';
 import { AUDIENCE_ROLES, roleAudienceLabel } from '@/lib/roles';
 import AuthenticatedLayout from '@/Layouts/AuthenticatedLayout';
 import { PageProps } from '@/types';
@@ -5,21 +6,21 @@ import { Head, Link, useForm } from '@inertiajs/react';
 import { FormEvent } from 'react';
 
 interface Announcement {
-    id: number; title: string; body: string; audience: string | null; status: 'draft' | 'published';
+    id: number; title: string; body: string; audience: string | null; department_id?: number | null; status: 'draft' | 'published';
 }
-interface Props extends PageProps { announcement: Announcement }
+interface Props extends PageProps { announcement: Announcement; colleges?: Array<{ id: number; name: string }> }
 
 const AUDIENCES = [
     { value: '', label: 'Everyone' },
     ...AUDIENCE_ROLES.map((role) => ({ value: role, label: roleAudienceLabel(role) })),
 ];
 
-export default function AnnouncementEdit({ announcement }: Props) {
+export default function AnnouncementEdit({ announcement, colleges = [] }: Props) {
     const { data, setData, patch, processing, errors } = useForm<{
-        title: string; body: string; audience: string; status: 'draft' | 'published';
+        title: string; body: string; audience: string; department_id: string; status: 'draft' | 'published';
     }>({
         title: announcement.title, body: announcement.body,
-        audience: announcement.audience ?? '', status: announcement.status,
+        audience: announcement.audience ?? '', department_id: announcement.department_id ? String(announcement.department_id) : '', status: announcement.status,
     });
 
     function handleSubmit(e: FormEvent) {
@@ -57,6 +58,7 @@ export default function AnnouncementEdit({ announcement }: Props) {
                                     {AUDIENCES.map((a) => <option key={a.value} value={a.value}>{a.label}</option>)}
                                 </select>
                             </div>
+                            <CollegeSelect colleges={colleges} value={data.department_id} onChange={(v) => setData('department_id', v)} error={errors.department_id} />
                             <div>
                                 <label className="block text-sm font-medium text-foreground mb-1">Status</label>
                                 <select value={data.status} onChange={(e) => setData('status', e.target.value as 'draft' | 'published')}

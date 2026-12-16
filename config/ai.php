@@ -31,6 +31,8 @@ return [
     'http' => [
         'connect_timeout' => (int) env('AI_CONNECT_TIMEOUT', 5),
         'timeout' => (int) env('AI_TIMEOUT', 20),
+        // Reading a photo takes longer, and runs in the queue where it can.
+        'image_timeout' => (int) env('AI_IMAGE_TIMEOUT', 45),
     ],
 
     'matching' => [

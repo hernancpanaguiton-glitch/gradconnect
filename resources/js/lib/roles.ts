@@ -21,7 +21,7 @@ export const ROLE_LABELS: Record<string, string> = {
     [ROLE_INDUSTRY_PARTNER]: 'Industry Partner',
     [ROLE_SAO]: 'Student Affairs Office',
     [ROLE_ALUMNI_AFFAIRS]: 'Alumni Affairs Office',
-    [ROLE_DEPARTMENT_HEAD]: 'Department Head',
+    [ROLE_DEPARTMENT_HEAD]: 'Dean / Department Head',
     [ROLE_ADMIN]: 'Admin',
 };
 
@@ -32,8 +32,19 @@ export const ROLE_AUDIENCE_LABELS: Record<string, string> = {
     [ROLE_INDUSTRY_PARTNER]: 'Industry Partners',
     [ROLE_SAO]: 'Student Affairs Office',
     [ROLE_ALUMNI_AFFAIRS]: 'Alumni Affairs Office',
-    [ROLE_DEPARTMENT_HEAD]: 'Department Heads',
+    [ROLE_DEPARTMENT_HEAD]: 'Deans / Department Heads',
     [ROLE_ADMIN]: 'Admins',
+};
+
+/** Who each role is for, shown under the choice on the registration form. */
+export const ROLE_DESCRIPTIONS: Record<string, string> = {
+    [ROLE_STUDENT]: 'For students about to graduate who want job matches and career guidance.',
+    [ROLE_ALUMNI]: 'For graduates who want job matches and who answer tracer surveys.',
+    [ROLE_INDUSTRY_PARTNER]: 'For employers who post jobs and look for graduates to hire.',
+    [ROLE_SAO]: 'For the office that handles student welfare, clearance and scholarships.',
+    [ROLE_ALUMNI_AFFAIRS]: 'For the office that runs tracer surveys and alumni activities.',
+    [ROLE_DEPARTMENT_HEAD]: 'For the dean or head of a college. Other faculty members do not need an account.',
+    [ROLE_ADMIN]: 'For the people who run GradConnect. An existing admin also confirms this account.',
 };
 
 /** Roles offered on the public registration form, in display order. */
@@ -47,7 +58,7 @@ export const REGISTRATION_ROLES: ReadonlyArray<string> = [
     ROLE_ADMIN,
 ];
 
-/** Roles that become active on sign-up; the rest await admin approval. */
+/** Graduates, who give their program and year when they register. */
 export const SELF_SERVICE_ROLES: ReadonlyArray<string> = [ROLE_STUDENT, ROLE_ALUMNI];
 
 /** Audiences an announcement or survey can target. */
@@ -86,6 +97,6 @@ export function roleAudienceLabel(role: string | null | undefined): string {
     return ROLE_AUDIENCE_LABELS[role] ?? humanize(role);
 }
 
-export function requiresApproval(role: string): boolean {
-    return !SELF_SERVICE_ROLES.includes(role);
+export function isGraduateRole(role: string): boolean {
+    return SELF_SERVICE_ROLES.includes(role);
 }

@@ -13,6 +13,8 @@ use Illuminate\Support\Facades\Log;
  */
 class AiChatClient
 {
+    public const IMAGE_TRIES = 3;
+
     public function hasProvider(): bool
     {
         return (bool) (config('services.groq.api_key') || config('services.gemini.api_key'));
@@ -46,14 +48,45 @@ class AiChatClient
         return $raw !== null && trim($raw) !== '' ? trim($raw) : null;
     }
 
-    private function send(string $prompt, bool $json): ?string
+    /**
+     * Ask about one image and decode a JSON object reply, or null when the
+     * service cannot answer.
+     *
+     * Groq answers in seconds but its free tier takes only a few photos a
+     * minute (and none above 4 MB), so Gemini covers the rest.
+     *
+     * @return array<string, mixed>|null
+     */
+    public function readImage(string $prompt, string $absolutePath): ?array
+    {
+        if (! is_readable($absolutePath)) {
+            return null;
+        }
+
+        try {
+            // "High demand" refusals pass in seconds, and the caller's only
+            // other option is to make a person wait for an administrator.
+            $raw = retry(self::IMAGE_TRIES, fn (): string => $this->send($prompt, json: true, imagePath: $absolutePath)
+                ?? throw new \RuntimeException('No answer'), 10_000);
+        } catch (\Throwable $e) {
+            Log::warning('AI image reading failed', ['exception' => class_basename($e)]);
+
+            return null;
+        }
+
+        $decoded = json_decode($raw, true);
+
+        return is_array($decoded) ? $decoded : null;
+    }
+
+    private function send(string $prompt, bool $json, ?string $imagePath = null): ?string
     {
         // Each provider gets its own guard: wrapping both together meant a
         // Groq timeout threw past the Gemini fallback, so the fallback only
         // ever ran when Groq returned cleanly but empty.
         foreach (['callGroq', 'callGemini'] as $provider) {
             try {
-                $result = $this->{$provider}($prompt, $json);
+                $result = $this->{$provider}($prompt, $json, $imagePath);
 
                 if ($result !== null) {
                     return $result;
@@ -70,7 +103,7 @@ class AiChatClient
         return null;
     }
 
-    private function callGroq(string $prompt, bool $json): ?string
+    private function callGroq(string $prompt, bool $json, ?string $imagePath = null): ?string
     {
         $apiKey = config('services.groq.api_key');
 
@@ -84,6 +117,17 @@ class AiChatClient
             'temperature' => 0.3,
         ];
 
+        if ($imagePath !== null) {
+            $payload['model'] = config('services.groq.vision_model');
+            $payload['temperature'] = 0;
+            $payload['messages'][0]['content'] = [
+                ['type' => 'text', 'text' => $prompt],
+                ['type' => 'image_url', 'image_url' => [
+                    'url' => 'data:'.$this->mimeType($imagePath).';base64,'.base64_encode((string) file_get_contents($imagePath)),
+                ]],
+            ];
+        }
+
         if ($json) {
             $payload['response_format'] = ['type' => 'json_object'];
         }
@@ -96,7 +140,7 @@ class AiChatClient
         return $response->successful() ? $response->json('choices.0.message.content') : null;
     }
 
-    private function callGemini(string $prompt, bool $json): ?string
+    private function callGemini(string $prompt, bool $json, ?string $imagePath = null): ?string
     {
         $apiKey = config('services.gemini.api_key');
 
@@ -108,6 +152,13 @@ class AiChatClient
 
         $payload = ['contents' => [['parts' => [['text' => $prompt]]]]];
 
+        if ($imagePath !== null) {
+            $payload['contents'][0]['parts'][] = ['inline_data' => [
+                'mime_type' => $this->mimeType($imagePath),
+                'data' => base64_encode((string) file_get_contents($imagePath)),
+            ]];
+        }
+
         if ($json) {
             $payload['generationConfig'] = ['responseMimeType' => 'application/json'];
         }
@@ -116,9 +167,18 @@ class AiChatClient
         // in it ends up in exception messages, logs and proxy access logs.
         $response = Http::withHeaders(['x-goog-api-key' => $apiKey])
             ->connectTimeout((int) config('ai.http.connect_timeout'))
-            ->timeout((int) config('ai.http.timeout'))
+            ->timeout((int) config($imagePath === null ? 'ai.http.timeout' : 'ai.http.image_timeout'))
             ->post($url, $payload);
 
+        if ($response->failed()) {
+            Log::warning('Gemini refused a request', ['status' => $response->status()]);
+        }
+
         return $response->successful() ? $response->json('candidates.0.content.parts.0.text') : null;
+    }
+
+    private function mimeType(string $imagePath): string
+    {
+        return mime_content_type($imagePath) ?: 'image/jpeg';
     }
 }

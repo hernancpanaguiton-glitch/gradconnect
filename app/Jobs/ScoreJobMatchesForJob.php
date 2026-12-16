@@ -4,14 +4,20 @@ namespace App\Jobs;
 
 use App\Models\JobPosting;
 use App\Services\ResumeMatchingService;
+use Illuminate\Contracts\Queue\ShouldBeUniqueUntilProcessing;
 use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Foundation\Queue\Queueable;
 
-class ScoreJobMatchesForJob implements ShouldQueue
+// Unique until it starts: a run costs up to 20 AI calls, and several saves in
+// a row need only one. A change made during a run still queues the next.
+class ScoreJobMatchesForJob implements ShouldBeUniqueUntilProcessing, ShouldQueue
 {
     use Queueable;
 
     public int $tries = 3;
+
+    /** Frees the lock if a queued run is ever lost. */
+    public int $uniqueFor = 900;
 
     // Must exceed ai.matching.time_budget, and queue retry_after must
     // exceed this, or a slow run is handed to a second worker while the
@@ -22,6 +28,11 @@ class ScoreJobMatchesForJob implements ShouldQueue
     public array $backoff = [10, 30, 60];
 
     public function __construct(public int $jobPostingId) {}
+
+    public function uniqueId(): string
+    {
+        return (string) $this->jobPostingId;
+    }
 
     public function handle(ResumeMatchingService $matchingService): void
     {

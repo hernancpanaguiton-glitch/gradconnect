@@ -1,3 +1,4 @@
+import RecommendedList from '@/Components/RecommendedList';
 import StatTile from '@/Components/StatTile';
 import { Stat } from '@/Components/StatCard';
 import AuthenticatedLayout from '@/Layouts/AuthenticatedLayout';
@@ -5,10 +6,11 @@ import { PageProps } from '@/types';
 import { Head, Link, usePage } from '@inertiajs/react';
 import { AlertTriangle, BarChart2, Briefcase, CheckCircle2, Target } from 'lucide-react';
 
+interface RecommendedJob { id: number; title: string; company: string | null; fit_score: number | null }
 interface RankedSkill { skill: string; count: number; percent: number }
 interface SkillPreview { gaps: RankedSkill[]; strengths: RankedSkill[]; hasMatches: boolean }
 
-export default function StudentDashboard({ stats, skillPreview }: PageProps<{ stats: Stat[]; skillPreview: SkillPreview }>) {
+export default function StudentDashboard({ stats, skillPreview, recommendedJobs }: PageProps<{ stats: Stat[]; skillPreview: SkillPreview; recommendedJobs: RecommendedJob[] }>) {
     const { auth } = usePage<PageProps>().props;
     const user = auth.user;
     const byLabel = (label: string) => stats.find((s) => s.label === label)?.value ?? '—';
@@ -32,6 +34,13 @@ export default function StudentDashboard({ stats, skillPreview }: PageProps<{ st
                     <StatTile icon={BarChart2} color="violet" label="Skills Listed" value={byLabel('Skills Listed')} />
                     <StatTile icon={Briefcase} color="green" label="Open Positions" value={byLabel('Open Positions')} />
                 </div>
+
+                <RecommendedList
+                    title="Jobs recommended to you"
+                    items={recommendedJobs.map((job) => ({ id: job.id, title: job.title, subtitle: job.company, fit_score: job.fit_score, href: route('jobs.show', job.id) }))}
+                    empty="Upload a résumé and the jobs that fit you best will appear here."
+                    more={{ label: 'See all →', href: route('recommendations.index') }}
+                />
 
                 <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
                     <div className="rounded-xl border border-border bg-card p-6 shadow-sm lg:col-span-2">

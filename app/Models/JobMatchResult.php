@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
@@ -25,6 +26,23 @@ class JobMatchResult extends Model
             'matched_skills' => 'array',
             'scored_at' => 'datetime',
         ];
+    }
+
+    /**
+     * Matches worth recommending, best first: the job is open and the score
+     * is not below the administrator's floor ('matching_min_fit_score').
+     * Unscored pairs come last rather than disappearing during an AI outage.
+     */
+    public function scopeRecommended(Builder $query): Builder
+    {
+        $minimum = Setting::getInt('matching_min_fit_score', 0);
+
+        return $query
+            ->whereHas('jobPosting', fn (Builder $q) => $q->where('status', 'open'))
+            ->where(fn (Builder $q) => $q->whereNull('fit_score')->orWhere('fit_score', '>=', $minimum))
+            ->orderByRaw('fit_score is null')
+            ->orderByDesc('fit_score')
+            ->orderByDesc('similarity');
     }
 
     public function jobPosting(): BelongsTo

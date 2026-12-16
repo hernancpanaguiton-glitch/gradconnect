@@ -1,21 +1,24 @@
 <?php
 
+use App\Http\Controllers\AccountDataExportController;
+use App\Http\Controllers\AchievementController;
 use App\Http\Controllers\Admin\AuditLogController;
 use App\Http\Controllers\Admin\BackupController;
 use App\Http\Controllers\Admin\DepartmentController;
 use App\Http\Controllers\Admin\JobModerationController;
 use App\Http\Controllers\Admin\PlatformStatusController;
 use App\Http\Controllers\Admin\RolePermissionController;
+use App\Http\Controllers\Admin\SchoolIdController;
 use App\Http\Controllers\Admin\SkillTaxonomyController;
 use App\Http\Controllers\Admin\SystemSettingController;
 use App\Http\Controllers\Admin\UserController as AdminUserController;
-use App\Http\Controllers\AccountDataExportController;
 use App\Http\Controllers\AnnouncementController;
 use App\Http\Controllers\Api\JobMatchController;
 use App\Http\Controllers\CandidateController;
 use App\Http\Controllers\CandidateMatchController;
 use App\Http\Controllers\CareerProgressionController;
 use App\Http\Controllers\CareerReadinessController;
+use App\Http\Controllers\CareerSuggestionController;
 use App\Http\Controllers\ClearanceController;
 use App\Http\Controllers\CommunityController;
 use App\Http\Controllers\CompanyController;
@@ -107,6 +110,14 @@ Route::middleware(['auth', 'verified', 'active'])->group(function () {
         Route::post('/graduate/employment', [EmploymentRecordController::class, 'store'])->name('employment.store');
         Route::patch('/graduate/employment/{employment}', [EmploymentRecordController::class, 'update'])->name('employment.update');
         Route::delete('/graduate/employment/{employment}', [EmploymentRecordController::class, 'destroy'])->name('employment.destroy');
+
+        // Achievements, and the review of what was found in an uploaded résumé
+        Route::post('/graduate/achievements', [AchievementController::class, 'store'])->name('achievements.store');
+        Route::patch('/graduate/achievements/{achievement}', [AchievementController::class, 'update'])->name('achievements.update');
+        Route::delete('/graduate/achievements/{achievement}', [AchievementController::class, 'destroy'])->name('achievements.destroy');
+        Route::post('/graduate/resumes/{resume}/career-suggestions', [CareerSuggestionController::class, 'store'])->name('career-suggestions.store');
+        Route::post('/graduate/resumes/{resume}/career-suggestions/scan', [CareerSuggestionController::class, 'scan'])
+            ->middleware('throttle:6,1')->name('career-suggestions.scan');
 
         // Resumes
         Route::get('/graduate/resumes', [ResumeController::class, 'index'])->name('resumes.index');
@@ -290,6 +301,13 @@ Route::middleware(['auth', 'verified', 'active'])->group(function () {
         Route::get('/users/{user}/edit', [AdminUserController::class, 'edit'])->name('users.edit');
         Route::patch('/users/{user}', [AdminUserController::class, 'update'])->name('users.update');
         Route::delete('/users/{user}', [AdminUserController::class, 'destroy'])->name('users.destroy');
+        Route::get('/users/{user}/id-photo', [AdminUserController::class, 'idPhoto'])->name('users.id-photo');
+        Route::post('/users/{user}/reject', [AdminUserController::class, 'reject'])->name('users.reject');
+
+        // Official ID list that registration is verified against.
+        Route::get('/school-ids', [SchoolIdController::class, 'index'])->name('school-ids.index');
+        Route::post('/school-ids', [SchoolIdController::class, 'store'])->name('school-ids.store');
+        Route::delete('/school-ids/{schoolIdRecord}', [SchoolIdController::class, 'destroy'])->name('school-ids.destroy');
 
         // Colleges & programs — the institution's own structure, which every
         // department-scoped screen reads from.

@@ -43,17 +43,17 @@
     "id": "U6",
     "module": "Registration Process",
     "unit": "Register",
-    "description": "Register as a Graduate Student",
-    "expected": "The account is active and signed in immediately",
-    "testRef": "Tests.Feature.Auth.RegistrationTest::test_student_registers_active_and_is_logged_in"
+    "description": "Register as a Graduate Student with an ID that is on the school list",
+    "expected": "The account is activated without an admin and the student is signed in",
+    "testRef": "Tests.Feature.Auth.RegistrationTest::test_a_listed_person_is_activated_without_an_admin with data set \"student\""
   },
   {
     "id": "U7",
     "module": "Registration Process",
     "unit": "Register",
-    "description": "Register as an Industry Partner",
-    "expected": "The account is held for admin approval and not signed in",
-    "testRef": "Tests.Feature.Auth.RegistrationTest::test_staff_and_employer_roles_are_pending_and_not_logged_in with data set \"industry partner\""
+    "description": "Register as an Industry Partner with a matching business permit",
+    "expected": "The account is activated without an admin and the company is created",
+    "testRef": "Tests.Feature.Auth.RegistrationTest::test_an_employer_is_activated_by_a_matching_permit"
   },
   {
     "id": "U8",
@@ -61,7 +61,7 @@
     "unit": "Register",
     "description": "Register without ticking the privacy consent",
     "expected": "Registration is refused",
-    "testRef": "Tests.Feature.Auth.RegistrationTest::test_consent_is_required"
+    "testRef": "Tests.Feature.Auth.RegistrationTest::test_requirements_are_enforced with data set \"consent\""
   },
   {
     "id": "U9",

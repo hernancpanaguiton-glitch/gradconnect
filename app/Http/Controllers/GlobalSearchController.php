@@ -135,6 +135,7 @@ class GlobalSearchController extends Controller
         if ($user->hasPermissionTo('surveys.respond')) {
             return Survey::query()
                 ->open()
+                ->visibleTo($user)
                 ->where('title', $like, "%{$query}%")
                 ->limit(5)
                 ->get()

@@ -11,6 +11,7 @@ const SECTIONS: Array<{ title: string; body: React.ReactNode }> = [
                 <p>GradConnect collects information you provide directly, including:</p>
                 <ul className="ml-5 list-disc space-y-1">
                     <li>Account details — name, ID number, email, and password.</li>
+                    <li>A photo of your school ID or, for employers, of your business permit, used once to verify your account.</li>
                     <li>Graduate/alumni profile data — program, graduation year, contact details, headline, summary, skills, education, and employment history.</li>
                     <li>Uploaded or built résumés/CVs, including the text extracted from them for AI matching.</li>
                     <li>Job postings and applications submitted by industry partners and graduates.</li>
@@ -27,8 +28,11 @@ const SECTIONS: Array<{ title: string; body: React.ReactNode }> = [
                 Data is used to operate the platform's core functions: authenticating accounts, matching graduates
                 to job opportunities using AI (résumé/job similarity scoring), tracking employment outcomes for
                 CHED-mandated tracer studies, and generating institutional reports for the Alumni Affairs Office,
-                Student Affairs Office, Department Heads, and Admin. Résumé text sent to AI providers is used only
-                to compute compatibility scores and is not used to train third-party models.
+                Student Affairs Office, Department Heads, and Admin. Résumé text is sent to AI providers to
+                compute compatibility scores, give feedback on the résumé, and find the jobs and achievements in it,
+                which are added to your profile only if you confirm them.
+                Your ID or permit photo is sent to an AI service (Groq or Google Gemini) to read the name and number on it,
+                which are then compared with what you entered and with the school's official ID list.
             </p>
         ),
     },
@@ -61,7 +65,8 @@ const SECTIONS: Array<{ title: string; body: React.ReactNode }> = [
             <p>
                 Data is stored in a centralized database with role-based access control and is retained for as
                 long as your account is active or as needed for institutional record-keeping and accreditation
-                requirements. Passwords are encrypted; access to sensitive records is limited by permission.
+                requirements. ID and permit photos are deleted as soon as your account is decided, and after
+                30 days at the latest. Passwords are encrypted; access to sensitive records is limited by permission.
             </p>
         ),
     },

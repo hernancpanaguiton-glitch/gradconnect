@@ -15,6 +15,7 @@ interface UserRow {
     email: string;
     id_number: string | null;
     status: string;
+    id_verification?: { status: string } | null;
     roles: Array<{ id: number; name: string }>;
 }
 
@@ -101,6 +102,11 @@ export default function Users({ users, filters }: Props) {
                                         <span className={`inline-block rounded-full px-2 py-0.5 text-xs font-medium ${statusColors[user.status] ?? 'bg-muted text-muted-foreground'}`}>
                                             {user.status}
                                         </span>
+                                        {user.status === 'pending' && user.id_verification?.status === 'review' && (
+                                            <Link href={route('admin.users.edit', user.id)} className="ml-2 text-xs font-medium text-primary hover:underline">
+                                                Needs review
+                                            </Link>
+                                        )}
                                     </td>
                                     <td className="px-4 py-3">
                                         <div className="flex flex-wrap gap-1">

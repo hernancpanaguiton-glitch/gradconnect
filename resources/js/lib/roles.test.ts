@@ -2,8 +2,8 @@ import {
     AUDIENCE_ROLES,
     REGISTRATION_ROLES,
     ROLE_LABELS,
-    SELF_SERVICE_ROLES,
-    requiresApproval,
+    ROLE_DESCRIPTIONS,
+    isGraduateRole,
     roleAudienceLabel,
     roleLabel,
 } from '@/lib/roles';
@@ -17,7 +17,7 @@ describe('role vocabulary', () => {
             'Industry Partner',
             'Student Affairs Office',
             'Alumni Affairs Office',
-            'Department Head',
+            'Dean / Department Head',
             'Admin',
         ]);
     });
@@ -28,17 +28,13 @@ describe('role vocabulary', () => {
         });
     });
 
-    it('lets only graduates in without approval', () => {
-        expect(SELF_SERVICE_ROLES).toEqual(['student', 'alumni']);
-
-        expect(requiresApproval('student')).toBe(false);
-        expect(requiresApproval('alumni')).toBe(false);
+    it('asks only graduates for a program and year', () => {
+        expect(REGISTRATION_ROLES.filter(isGraduateRole)).toEqual(['student', 'alumni']);
     });
 
-    it('holds every staff role, and admin, for approval', () => {
-        // An account that could approve itself would be a privilege escalation.
-        ['industry_partner', 'sao', 'alumni_affairs', 'department_head', 'admin'].forEach((role) => {
-            expect(requiresApproval(role), `${role} should need approval`).toBe(true);
+    it('explains every role on the registration form', () => {
+        REGISTRATION_ROLES.forEach((role) => {
+            expect(ROLE_DESCRIPTIONS[role], `no description for "${role}"`).toBeTruthy();
         });
     });
 
@@ -54,7 +50,7 @@ describe('role vocabulary', () => {
 
     it('pluralises an audience', () => {
         expect(roleAudienceLabel('student')).toBe('Graduate Students');
-        expect(roleAudienceLabel('department_head')).toBe('Department Heads');
+        expect(roleAudienceLabel('department_head')).toBe('Deans / Department Heads');
     });
 
     it('humanises a role an administrator invented', () => {

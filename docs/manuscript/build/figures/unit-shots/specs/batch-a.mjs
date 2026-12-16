@@ -9,11 +9,20 @@ const submit = (page, t, label) => Promise.all([
 ]).then(() => settle());
 
 /** Fill the registration form (does not submit). */
-async function fillRegister(t, page, { first, last, role, email, consent = true }) {
+async function fillRegister(t, page, { first, last, role, email, consent = true, number = '900101', photo = process.env.SHOTS_ID, company = null }) {
     await t.go(page, '/register');
     await t.fill(page, '#first_name', first);
     await t.fill(page, '#last_name', last);
     await page.select('#role', role);
+    if (role === 'student' || role === 'alumni') {
+        const program = await page.$$eval('#program_id option', (os) => os.find((o) => /Information Technology/.test(o.textContent))?.value);
+        await page.select('#program_id', program);
+        await t.fill(page, '#graduation_year', '2027');
+    }
+    if (company) await t.fill(page, '#company_name', company);
+    await t.fill(page, '#id_number', number);
+    // A made-up card or permit; never a real person's document.
+    await (await page.$('#photo')).uploadFile(photo);
     await t.fill(page, '#email', email);
     await t.fill(page, '#password', 'password-12345');
     await t.fill(page, '#password_confirmation', 'password-12345');
@@ -74,25 +83,28 @@ export default {
     async U6(t) {
         const email = `ut-a-student-${stamp}@example.com`;
         const page = await t.guest();
-        await fillRegister(t, page, { first: '[UT-A]', last: 'Student', role: 'student', email });
-        await t.mark(page, '#role');
-        await t.shot(page, 'action', 'The registration form is completed with "Graduate Student" as the role');
+        await fillRegister(t, page, { first: 'Ana Marie', last: 'Reyes', role: 'student', email });
+        await t.mark(page, '#photo');
+        await t.shot(page, 'action', 'The form is completed as a Graduate Student with the ID number and a photo of the ID');
         await submit(page, t, 'Register');
-        await t.shot(page, 'result', 'The new student is signed in straight away (asked only to confirm the email address)');
+        await page.waitForFunction(() => location.pathname !== '/verify-identity' && location.pathname !== '/register', { timeout: 120000 });
+        await settle(1500);
+        await t.shot(page, 'result', 'The ID is verified and the student is signed in, asked only to confirm the email address');
     },
     async U7(t) {
         const email = `ut-a-partner-${stamp}@example.com`;
         const page = await t.guest();
-        await fillRegister(t, page, { first: '[UT-A]', last: 'Partner', role: 'industry_partner', email });
-        await t.mark(page, '#role');
-        await t.shot(page, 'action', 'The registration form is completed with "Industry Partner" as the role');
+        await fillRegister(t, page, { first: 'Paolo', last: 'Mercado', role: 'industry_partner', email, number: 'BP-2026-00417', photo: process.env.SHOTS_PERMIT, company: 'Brightpath Sample Solutions' });
+        await t.mark(page, '#company_name');
+        await t.shot(page, 'action', 'The form is completed as an Industry Partner with the company name, permit number and permit photo');
         await submit(page, t, 'Register');
-        await t.mark(page, 'administrator');
-        await t.shot(page, 'result', 'The user is returned to the log-in page: the account awaits administrator approval');
+        await page.waitForFunction(() => location.pathname !== '/verify-identity' && location.pathname !== '/register', { timeout: 120000 });
+        await settle(1500);
+        await t.shot(page, 'result', 'The permit is verified and the partner is signed in, asked only to confirm the email address');
     },
     async U8(t) {
         const page = await t.guest();
-        await fillRegister(t, page, { first: '[UT-A]', last: 'NoConsent', role: 'student', email: `ut-a-noconsent-${stamp}@example.com`, consent: false });
+        await fillRegister(t, page, { first: 'Ana Marie', last: 'Reyes', role: 'student', email: `ut-a-noconsent-${stamp}@example.com`, consent: false });
         await t.mark(page, 'label:has(input[name="consent"])');
         await t.shot(page, 'action', 'The form is completed but the privacy consent box is left unticked');
         await submit(page, t, 'Register');

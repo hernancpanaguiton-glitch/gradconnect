@@ -6,6 +6,7 @@ use App\Models\Company;
 use App\Models\GraduateProfile;
 use App\Models\JobPosting;
 use App\Models\LearningResource;
+use App\Models\Resume;
 use App\Models\Skill;
 use App\Models\User;
 use Database\Seeders\RolePermissionSeeder;
@@ -147,5 +148,79 @@ class SkillGapControllerTest extends TestCase
                 ->has('gaps.0.resources', 1)
                 ->where('gaps.0.resources.0.title', 'Docker for Beginners')
             );
+    }
+
+    public function test_one_skill_under_two_names_is_counted_once(): void
+    {
+        $alumni = User::factory()->alumni()->create();
+        $profile = GraduateProfile::factory()->for($alumni, 'user')->create();
+        Skill::findOrCreateByName('JavaScript')->aliases()->create(['alias' => 'JS', 'alias_slug' => 'js']);
+
+        foreach (['JS', 'javascript'] as $name) {
+            $profile->matchResults()->create([
+                'job_posting_id' => $this->makeOpenPosting()->id, 'fit_score' => 50,
+                'skill_gaps' => [$name], 'matched_skills' => [],
+            ]);
+        }
+
+        $this->actingAs($alumni)->get(route('skill-gap'))
+            ->assertInertia(fn ($page) => $page
+                ->has('gaps', 1)
+                ->where('gaps.0.skill', 'JavaScript')
+                ->where('gaps.0.count', 2));
+    }
+
+    public function test_a_graduate_sees_each_skill_of_a_job_they_choose(): void
+    {
+        $alumni = User::factory()->alumni()->create();
+        $profile = GraduateProfile::factory()->for($alumni, 'user')->create();
+        [$php, $docker] = [Skill::findOrCreateByName('PHP'), Skill::findOrCreateByName('Docker')];
+        $profile->skills()->attach($php->id, ['source' => 'self']);
+        LearningResource::factory()->create(['title' => 'Docker for Beginners'])->skills()->attach($docker->id);
+
+        // Not one of their matches: any open job can be a goal.
+        $job = $this->makeOpenPosting();
+        $job->skills()->attach([$php->id => ['is_required' => true], $docker->id => ['is_required' => false]]);
+
+        $this->actingAs($alumni)->get(route('skill-gap', ['job' => $job->id]))
+            ->assertInertia(fn ($page) => $page
+                ->where('target.id', $job->id)
+                ->where('target.skills.0', ['skill' => 'PHP', 'required' => true, 'have' => true, 'resources' => []])
+                ->where('target.skills.1.skill', 'Docker')
+                ->where('target.skills.1.have', false)
+                ->where('target.skills.1.resources.0.title', 'Docker for Beginners')
+                ->has('jobs', 1));
+    }
+
+    public function test_a_closed_job_cannot_be_chosen(): void
+    {
+        $alumni = User::factory()->alumni()->create();
+        GraduateProfile::factory()->for($alumni, 'user')->create();
+        $job = $this->makeOpenPosting();
+        $job->update(['status' => 'closed']);
+
+        $this->actingAs($alumni)->get(route('skill-gap', ['job' => $job->id]))
+            ->assertInertia(fn ($page) => $page->where('target', null)->has('jobs', 0));
+    }
+
+    public function test_the_page_says_why_there_are_no_matches(): void
+    {
+        $alumni = User::factory()->alumni()->create();
+        $profile = GraduateProfile::factory()->for($alumni, 'user')->create();
+        $state = fn () => $this->actingAs($alumni->fresh())->get(route('skill-gap'))->viewData('page')['props']['matching'];
+
+        $this->assertSame('no_resume', $state());
+
+        $resume = Resume::factory()->for($profile)->create(['is_primary' => true, 'embedding_status' => 'pending']);
+        $this->assertSame('running', $state());
+
+        $resume->update(['embedding_status' => 'failed']);
+        $this->assertSame('failed', $state());
+
+        $resume->update(['embedding_status' => 'done', 'embedded_at' => now()]);
+        $this->assertSame('running', $state());
+
+        $resume->update(['embedded_at' => now()->subHour()]);
+        $this->assertSame('none', $state());
     }
 }

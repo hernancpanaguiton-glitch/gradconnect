@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Http\Requests\StoreEventRequest;
+use App\Models\Department;
 use App\Models\Event;
 use App\Models\EventRsvp;
 use App\Models\User;
@@ -25,9 +26,9 @@ class EventController extends Controller
         $user = $request->user();
         $canManage = $this->canManage($user);
 
-        $query = Event::with('createdBy')->orderBy('starts_at');
+        $query = Event::with(['createdBy', 'department:id,name'])->orderBy('starts_at');
         if (! $canManage) {
-            $query->published();
+            $query->published()->forCollegeOf($user);
         }
         $events = $query->get();
 
@@ -47,11 +48,13 @@ class EventController extends Controller
                 'ends_at' => $event->ends_at,
                 'capacity' => $event->capacity,
                 'status' => $event->status,
+                'college' => $event->department?->name,
                 'created_by' => $event->createdBy?->name ?? 'Former staff member',
                 'going_count' => $goingCounts->get($event->id, 0),
                 'my_rsvp' => $myRsvps->get($event->id),
             ])->values(),
             'canManage' => $canManage,
+            'colleges' => $canManage ? Department::colleges()->orderBy('name')->get(['id', 'name']) : [],
         ]);
     }
 
@@ -92,7 +95,8 @@ class EventController extends Controller
         // reachable by ID, so a draft or cancelled event could collect RSVPs.
         // Managers may still RSVP to their own drafts while previewing.
         abort_unless(
-            $event->status === 'published' || $this->canManage($request->user()),
+            $this->canManage($request->user())
+                || Event::whereKey($event->id)->published()->forCollegeOf($request->user())->exists(),
             422,
             'This event is not open for RSVPs.',
         );

@@ -11,6 +11,7 @@ use App\Models\JobPosting;
 use App\Models\Survey;
 use App\Models\SurveyResponse;
 use App\Models\User;
+use App\Services\ReportService;
 use App\Services\SkillGapAnalyzer;
 use Illuminate\Http\Request;
 use Illuminate\Support\Collection;
@@ -20,7 +21,10 @@ use Spatie\Permission\Models\Role;
 
 class DashboardController extends Controller
 {
-    public function __construct(private readonly SkillGapAnalyzer $skillGapAnalyzer) {}
+    public function __construct(
+        private readonly SkillGapAnalyzer $skillGapAnalyzer,
+        private readonly ReportService $reports,
+    ) {}
 
     public function index(Request $request): Response
     {
@@ -29,7 +33,7 @@ class DashboardController extends Controller
         [$component, $stats] = match (true) {
             $user->hasRole('admin') => ['Dashboards/AdminDashboard', $this->adminStats()],
             $user->hasRole('alumni_affairs') => ['Dashboards/AlumniAffairsDashboard', $this->alumniAffairsStats()],
-            $user->hasRole('department_head') => ['Dashboards/DepartmentHeadDashboard', $this->departmentHeadStats($user)],
+            $user->hasRole('department_head') => ['Dashboards/DepartmentHeadDashboard', $this->departmentHeadStats($summary = $this->departmentSummary($user))],
             $user->hasRole('industry_partner') => ['Dashboards/IndustryPartnerDashboard', $this->industryPartnerStats($user)],
             $user->hasRole('sao') => ['Dashboards/SaoDashboard', $this->saoStats()],
             $user->hasRole('student') => ['Dashboards/StudentDashboard', $this->graduateStats($user, isStudent: true)],
@@ -48,17 +52,22 @@ class DashboardController extends Controller
         } elseif ($user->hasRole('department_head')) {
             $props['colleges'] = Department::colleges()->orderBy('name')->get(['id', 'name', 'code']);
             $props['placementByProgram'] = $this->placementByProgram($user->scopedDepartmentIds());
+            $props['otherStatuses'] = $this->otherStatuses($summary);
+            $props['skillsByProgram'] = $this->skillsByProgram($user->scopedDepartmentIds());
         } elseif ($user->hasRole('industry_partner')) {
             $postingIds = $user->company?->jobPostings()->pluck('id') ?? collect();
             $props['hiringFunnel'] = $this->hiringFunnel($postingIds);
+            $props['recommendedTalents'] = $this->recommendedTalents($postingIds);
         } elseif ($user->hasRole('sao')) {
             $props['profileCompletionByProgram'] = $this->profileCompletionByProgram();
         } elseif ($user->hasRole('student')) {
             $props['skillPreview'] = $this->skillPreview($user->graduateProfile);
+            $props['recommendedJobs'] = $this->recommendedJobs($user->graduateProfile);
         } else {
             // Alumni.
             $props['applicationActivity'] = $this->applicationActivityByMonth($user);
             $props['recentApplications'] = $this->recentApplications($user);
+            $props['recommendedJobs'] = $this->recommendedJobs($user->graduateProfile);
             $props['profileChecklist'] = $this->profileChecklist($user->graduateProfile);
         }
 
@@ -95,27 +104,130 @@ class DashboardController extends Controller
     }
 
     /**
+     * @param  array<string, mixed>  $summary
      * @return array<int, array<string, mixed>>
      */
-    private function departmentHeadStats(User $user): array
+    private function departmentHeadStats(array $summary): array
     {
-        $departmentIds = $user->scopedDepartmentIds();
-
-        $profileIds = GraduateProfile::whereIn('department_id', $departmentIds)->pluck('id');
-        $total = $profileIds->count();
-        $employed = GraduateProfile::whereIn('id', $profileIds)
-            ->where('current_employment_status', 'employed')
-            ->count();
-
-        $currentEmployment = EmploymentRecord::whereIn('graduate_profile_id', $profileIds)->where('is_current', true);
-        $currentCount = (clone $currentEmployment)->count();
-        $relatedCount = (clone $currentEmployment)->where('is_related_to_course', true)->count();
+        $total = $summary['totalGraduates'];
+        $employed = $summary['employmentBreakdown']['employed'] ?? 0;
+        $surveys = collect($summary['surveyResponseRates']);
 
         return [
-            ['label' => 'Graduates', 'value' => $total, 'sub' => 'In your department'],
-            ['label' => 'Employment Rate', 'value' => $this->percent($employed, $total), 'sub' => 'Based on profiles'],
-            ['label' => 'Related Employment', 'value' => $this->percent($relatedCount, $currentCount), 'sub' => 'Jobs related to degree'],
+            ['label' => 'Graduates', 'value' => $total],
+            ['label' => 'Employed', 'value' => $employed],
+            ['label' => 'Unemployed', 'value' => $summary['employmentBreakdown']['unemployed'] ?? 0],
+            ['label' => 'Employment Rate', 'value' => $this->percent($employed, $total)],
+            ['label' => 'Related Employment', 'value' => ($summary['jobRelevanceRate'] ?? 0).'%'],
+            ['label' => 'Survey Response Rate', 'value' => $this->percent($surveys->sum('submitted'), $surveys->sum('eligible'))],
         ];
+    }
+
+    /**
+     * The Employability Report's own figures for the head's college, so the
+     * dashboard and the report can never disagree.
+     *
+     * @return array<string, mixed>
+     */
+    private function departmentSummary(User $user): array
+    {
+        // ReportService reads an empty list as "everyone"; a head with no
+        // college must see nobody.
+        return $this->reports->employabilitySummary(['department_ids' => $user->scopedDepartmentIds() ?: [0]]);
+    }
+
+    /**
+     * Graduates who are neither employed nor unemployed, so the two counts
+     * visibly add up to the total.
+     *
+     * @param  array<string, mixed>  $summary
+     * @return array<string, int>
+     */
+    private function otherStatuses(array $summary): array
+    {
+        $breakdown = $summary['employmentBreakdown'];
+
+        return array_filter([
+            ...array_diff_key($breakdown, ['employed' => 0, 'unemployed' => 0]),
+            'not_stated' => $summary['totalGraduates'] - array_sum($breakdown),
+        ]);
+    }
+
+    /**
+     * The skills most graduates of each program have, and those their job
+     * matches most often found missing.
+     *
+     * @param  array<int, int>  $departmentIds
+     * @return array<int, array{program: string, skills: array<int, mixed>, gaps: array<int, mixed>}>
+     */
+    private function skillsByProgram(array $departmentIds): array
+    {
+        return $this->programsIn($departmentIds)->map(fn (Department $program) => [
+            'program' => $program->name,
+            'skills' => $this->reports->topSkills([$program->id], 5),
+            'gaps' => $this->reports->skillAnalytics(['department_ids' => [$program->id]], 5)['topSkillGaps'],
+        ])->values()->all();
+    }
+
+    /**
+     * The programs in scope, or the departments themselves when none of them
+     * is a program (a head assigned directly to one).
+     *
+     * @param  array<int, int>  $departmentIds
+     * @return Collection<int, Department>
+     */
+    private function programsIn(array $departmentIds): Collection
+    {
+        $departments = Department::whereIn('id', $departmentIds)->orderBy('name')->get(['id', 'name', 'type']);
+        $programs = $departments->where('type', 'program');
+
+        return ($programs->isEmpty() ? $departments : $programs)->toBase();
+    }
+
+    /** @return array<int, array<string, mixed>> */
+    private function recommendedJobs(?GraduateProfile $profile): array
+    {
+        return $profile === null ? [] : $profile->matchResults()
+            ->recommended()
+            ->with('jobPosting.company')
+            ->limit(5)
+            ->get()
+            ->map(fn (JobMatchResult $match) => [
+                'id' => $match->job_posting_id,
+                'title' => $match->jobPosting->title,
+                'company' => $match->jobPosting->company?->name,
+                'fit_score' => $match->fit_score,
+            ])
+            ->all();
+    }
+
+    /**
+     * The best candidates across a partner's open postings, each person once
+     * under the job they fit best. Name and score only, like the matches page.
+     *
+     * @param  Collection<int, int>  $postingIds
+     * @return array<int, array<string, mixed>>
+     */
+    private function recommendedTalents(Collection $postingIds): array
+    {
+        return JobMatchResult::whereIn('job_posting_id', $postingIds)
+            ->recommended()
+            ->with(['jobPosting:id,title', 'graduateProfile.user'])
+            // ponytail: enough rows to find five different people; raise it
+            // if partners ever run dozens of similar postings at once.
+            ->limit(100)
+            ->get()
+            ->filter(fn (JobMatchResult $match) => $match->graduateProfile?->user !== null)
+            ->unique('graduate_profile_id')
+            ->take(5)
+            ->map(fn (JobMatchResult $match) => [
+                'id' => $match->graduate_profile_id,
+                'name' => $match->graduateProfile->user->name,
+                'job' => $match->jobPosting->title,
+                'fit_score' => $match->fit_score,
+            ])
+            ->values()
+            ->all();
     }
 
     /**
@@ -280,12 +392,7 @@ class DashboardController extends Controller
      */
     private function placementByProgram(array $departmentIds): array
     {
-        $programs = Department::whereIn('id', $departmentIds)->where('type', 'program')->get(['id', 'name']);
-        if ($programs->isEmpty()) {
-            $programs = Department::whereIn('id', $departmentIds)->get(['id', 'name']);
-        }
-
-        return $programs->map(function (Department $dept) {
+        return $this->programsIn($departmentIds)->map(function (Department $dept) {
             $profileIds = GraduateProfile::where('department_id', $dept->id)->pluck('id');
             $total = $profileIds->count();
             $employed = GraduateProfile::whereIn('id', $profileIds)->where('current_employment_status', 'employed')->count();

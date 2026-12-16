@@ -108,6 +108,7 @@ describe('Unmapped status badges', () => {
                 stats={[{ label: 'Profile Completion', value: '80%' }] as never}
                 applicationActivity={[]}
                 profileChecklist={[]}
+                recommendedJobs={[]}
                 recentApplications={[
                     {
                         company: 'Acme',

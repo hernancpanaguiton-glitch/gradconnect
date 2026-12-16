@@ -4,6 +4,7 @@ namespace App\Http\Requests;
 
 use Illuminate\Contracts\Validation\ValidationRule;
 use Illuminate\Foundation\Http\FormRequest;
+use Illuminate\Validation\Rule;
 
 class StoreEventRequest extends FormRequest
 {
@@ -30,6 +31,7 @@ class StoreEventRequest extends FormRequest
             'starts_at' => ['required', 'date'],
             'ends_at' => ['nullable', 'date', 'after_or_equal:starts_at'],
             'capacity' => ['nullable', 'integer', 'min:1'],
+            'department_id' => ['nullable', Rule::exists('departments', 'id')->where('type', 'college')],
             'status' => ['required', 'in:draft,published,cancelled'],
         ];
     }

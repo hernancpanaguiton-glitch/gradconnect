@@ -37,7 +37,7 @@ final class Roles
         self::INDUSTRY_PARTNER => 'Industry Partner',
         self::SAO => 'Student Affairs Office',
         self::ALUMNI_AFFAIRS => 'Alumni Affairs Office',
-        self::DEPARTMENT_HEAD => 'Department Head',
+        self::DEPARTMENT_HEAD => 'Dean / Department Head',
         self::ADMIN => 'Admin',
     ];
 
@@ -57,8 +57,7 @@ final class Roles
     ];
 
     /**
-     * Roles that become active on sign-up. Everyone else waits for an
-     * administrator to approve the account.
+     * Graduates, who give their program and year when they register.
      *
      * @var array<int, string>
      */

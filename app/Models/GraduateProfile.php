@@ -48,6 +48,11 @@ class GraduateProfile extends Model
         return $this->hasMany(EmploymentRecord::class);
     }
 
+    public function achievements(): HasMany
+    {
+        return $this->hasMany(Achievement::class);
+    }
+
     public function skills(): BelongsToMany
     {
         return $this->belongsToMany(Skill::class, 'graduate_skill')
@@ -98,7 +103,7 @@ class GraduateProfile extends Model
      */
     public function buildProfileText(): string
     {
-        $this->loadMissing(['skills', 'educationRecords', 'employmentRecords']);
+        $this->loadMissing(['skills', 'educationRecords', 'employmentRecords', 'achievements']);
 
         $education = $this->educationRecords
             ->map(fn ($record) => trim(implode(' — ', array_filter([
@@ -126,6 +131,7 @@ class GraduateProfile extends Model
             $skills ? 'Skills: '.implode(', ', $skills) : null,
             $education ? "Education:\n".implode("\n", $education) : null,
             $employment ? "Employment:\n".implode("\n", $employment) : null,
+            $this->achievements->isNotEmpty() ? "Achievements:\n".$this->achievements->pluck('title')->implode("\n") : null,
         ]));
     }
 }

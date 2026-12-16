@@ -6,24 +6,30 @@ use App\Http\Controllers\Controller;
 use App\Http\Requests\AdminUpdateUserRequest;
 use App\Models\AuditLog;
 use App\Models\Department;
+use App\Models\IdVerification;
 use App\Models\User;
 use App\Notifications\AccountApproved;
+use App\Services\IdVerificationService;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Storage;
 use Illuminate\Validation\ValidationException;
 use Inertia\Inertia;
 use Inertia\Response;
 use Spatie\Permission\Models\Role;
+use Symfony\Component\HttpFoundation\StreamedResponse;
 
 class UserController extends Controller
 {
+    public function __construct(private readonly IdVerificationService $verification) {}
+
     /**
      * List all users with their roles, paginated.
      */
     public function index(Request $request): Response
     {
-        $users = User::with('roles')
+        $users = User::with(['roles', 'idVerification:id,user_id,status'])
             ->when($request->input('search'), function ($query, $search) {
                 $like = DB::getDriverName() === 'pgsql' ? 'ilike' : 'like';
                 $query->where(function ($q) use ($search, $like) {
@@ -57,6 +63,10 @@ class UserController extends Controller
             'user' => $user,
             'roles' => $roles,
             'colleges' => $colleges,
+            'verification' => $user->idVerification ? [
+                ...$user->idVerification->only(['status', 'reason', 'claimed_number', 'company_name', 'attempts']),
+                'has_photo' => $user->idVerification->photo_path !== null,
+            ] : null,
         ]);
     }
 
@@ -75,6 +85,16 @@ class UserController extends Controller
         ]);
         $user->syncRoles($request->roles);
 
+        // However the admin settles a waiting account, its ID photo goes.
+        $claim = $user->idVerification;
+        if ($claim !== null && $claim->status !== IdVerification::VERIFIED) {
+            match ($request->status) {
+                'active' => $this->verification->approve($claim),
+                'suspended' => $this->verification->reject($claim),
+                default => null,
+            };
+        }
+
         AuditLog::record(
             'user.updated',
             $request->user(),
@@ -87,6 +107,31 @@ class UserController extends Controller
         }
 
         return redirect()->route('admin.users.index')->with('success', 'User updated.');
+    }
+
+    /** The ID or permit an applicant uploaded, while it waits for a decision. */
+    public function idPhoto(User $user): StreamedResponse
+    {
+        $path = $user->idVerification?->photo_path;
+
+        abort_if($path === null || ! Storage::disk('local')->exists($path), 404);
+
+        return Storage::disk('local')->response($path, headers: [
+            'Cache-Control' => 'no-store, private',
+            'X-Content-Type-Options' => 'nosniff',
+        ]);
+    }
+
+    /** Turn down an application. The account stays pending and cannot be used. */
+    public function reject(Request $request, User $user): RedirectResponse
+    {
+        abort_unless($user->status === 'pending' && $user->idVerification !== null, 422, 'This account is not waiting for approval.');
+
+        abort_unless($this->verification->reject($user->idVerification), 422, 'This account has already been verified.');
+
+        AuditLog::record('user.rejected', $request->user(), "Rejected the application of {$user->email}");
+
+        return redirect()->route('admin.users.index')->with('success', 'Application rejected.');
     }
 
     /**

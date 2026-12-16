@@ -94,8 +94,8 @@ test('rows claim no more than their tests check (final review findings)', () => 
     assert.doesNotMatch(byId.U23.expected, /exactly/);
     assert.match(byId.U91.description, /Mark all as read/);
     assert.equal(byId.U77.expected, 'The band reads "Needs Improvement"');
-    assert.doesNotMatch(byId.I4.process, /saved posting/i);
-    assert.doesNotMatch(byId.I17.process, /answers they created/);
+    assert.doesNotMatch(byId["INT-004"].process, /saved posting/i);
+    assert.doesNotMatch(byId["INT-017"].process, /answers they created/);
 });
 
 test('every unit case names a real module', () => {

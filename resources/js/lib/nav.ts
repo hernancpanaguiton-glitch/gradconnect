@@ -12,6 +12,7 @@ import {
     FileText,
     FolderKanban,
     GraduationCap,
+    IdCard,
     LayoutDashboard,
     Layers,
     Lightbulb,
@@ -70,6 +71,7 @@ export function getNavFor(user: User): NavSection[] {
                 title: 'Administration',
                 items: [
                     { label: 'User Management', href: '/admin/users', icon: Users },
+                    { label: 'School ID List', href: '/admin/school-ids', icon: IdCard },
                     { label: 'Roles & Permissions', href: '/admin/roles', icon: Shield },
                     { label: 'Colleges & Programs', href: '/admin/colleges', icon: School },
                     { label: 'Job Management', href: '/admin/jobs', icon: Briefcase },

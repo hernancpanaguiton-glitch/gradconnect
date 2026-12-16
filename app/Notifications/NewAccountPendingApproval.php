@@ -44,7 +44,7 @@ class NewAccountPendingApproval extends Notification implements ShouldQueue
             'type' => 'account_pending',
             'title' => 'Account awaiting approval',
             'message' => "{$this->pendingUser->name} ({$this->roleLabel()}) registered and needs approval.",
-            'url' => '/admin/users',
+            'url' => "/admin/users/{$this->pendingUser->id}/edit",
         ];
     }
 

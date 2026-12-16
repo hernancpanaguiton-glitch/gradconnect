@@ -1,4 +1,5 @@
 import ProgressRing from '@/Components/ProgressRing';
+import RecommendedList from '@/Components/RecommendedList';
 import StatTile from '@/Components/StatTile';
 import { Stat } from '@/Components/StatCard';
 import AuthenticatedLayout from '@/Layouts/AuthenticatedLayout';
@@ -7,6 +8,7 @@ import { Head, Link, usePage } from '@inertiajs/react';
 import { CheckCircle2, Circle, ClipboardList, ListChecks, Star, Target } from 'lucide-react';
 import { Area, AreaChart, CartesianGrid, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts';
 
+interface RecommendedJob { id: number; title: string; company: string | null; fit_score: number | null }
 interface MonthlyApplied { month: string; applied: number }
 interface RecentApplication {
     company: string;
@@ -22,6 +24,7 @@ interface Props extends PageProps<{
     applicationActivity: MonthlyApplied[];
     recentApplications: RecentApplication[];
     profileChecklist: ChecklistItem[];
+    recommendedJobs: RecommendedJob[];
 }> {}
 
 // Keyed loosely on purpose: the application status vocabulary lives in the
@@ -51,7 +54,7 @@ function humaniseStatus(status: string): string {
     return status.replace(/_/g, ' ').replace(/\b\w/g, (letter) => letter.toUpperCase());
 }
 
-export default function AlumniDashboard({ stats, applicationActivity, recentApplications, profileChecklist }: Props) {
+export default function AlumniDashboard({ stats, applicationActivity, recentApplications, profileChecklist, recommendedJobs }: Props) {
     const { auth } = usePage<PageProps>().props;
     const user = auth.user;
 
@@ -84,6 +87,13 @@ export default function AlumniDashboard({ stats, applicationActivity, recentAppl
                     <StatTile icon={ListChecks} color="green" label="Applications" value={byLabel('Applications')} />
                     <StatTile icon={ClipboardList} color="amber" label="Pending Surveys" value={byLabel('Pending Surveys')} />
                 </div>
+
+                <RecommendedList
+                    title="Jobs recommended to you"
+                    items={recommendedJobs.map((job) => ({ id: job.id, title: job.title, subtitle: job.company, fit_score: job.fit_score, href: route('jobs.show', job.id) }))}
+                    empty="Upload a résumé and the jobs that fit you best will appear here."
+                    more={{ label: 'See all →', href: route('recommendations.index') }}
+                />
 
                 {/* Chart + Profile completion */}
                 <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">

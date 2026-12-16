@@ -31,13 +31,13 @@
   },
   "U6": {
     "file": "tests/Feature/Auth/RegistrationTest.php",
-    "command": "php artisan test tests\\Feature\\Auth\\RegistrationTest.php --filter=test_student_registers_active_and_is_logged_in",
-    "ranOn": "2026-11-25"
+    "command": "php artisan test tests\\Feature\\Auth\\RegistrationTest.php --filter=\"test_a_listed_person_is_activated_without_an_admin@student\"",
+    "ranOn": "2026-12-15"
   },
   "U8": {
     "file": "tests/Feature/Auth/RegistrationTest.php",
-    "command": "php artisan test tests\\Feature\\Auth\\RegistrationTest.php --filter=test_consent_is_required",
-    "ranOn": "2026-11-25"
+    "command": "php artisan test tests\\Feature\\Auth\\RegistrationTest.php --filter=\"test_requirements_are_enforced@consent\"",
+    "ranOn": "2026-12-15"
   },
   "U9": {
     "file": "tests/Feature/Auth/EmailVerificationTest.php",
@@ -756,7 +756,7 @@
   },
   "U7": {
     "file": "tests/Feature/Auth/RegistrationTest.php",
-    "command": "php artisan test tests\\Feature\\Auth\\RegistrationTest.php --filter=\"test_staff_and_employer_roles_are_pending_and_not_logged_in@industry partner\"",
-    "ranOn": "2026-11-25"
+    "command": "php artisan test tests\\Feature\\Auth\\RegistrationTest.php --filter=test_an_employer_is_activated_by_a_matching_permit",
+    "ranOn": "2026-12-15"
   }
 }

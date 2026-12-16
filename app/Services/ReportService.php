@@ -6,6 +6,7 @@ use App\Models\EmployerFeedback;
 use App\Models\EmploymentRecord;
 use App\Models\GraduateProfile;
 use App\Models\JobMatchResult;
+use App\Models\Skill;
 use App\Models\Survey;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Support\Carbon;
@@ -141,6 +142,8 @@ class ReportService
     private function surveyResponseRates(array $departmentIds, ?int $graduationYear): array
     {
         return Survey::whereIn('type', ['employability', 'tracer'])
+            // Drafts have been sent to nobody.
+            ->where('status', '!=', 'draft')
             ->latest()
             ->limit(10)
             ->get()
@@ -183,6 +186,25 @@ class ReportService
     }
 
     /**
+     * The skills most graduates in these departments list.
+     *
+     * @param  array<int, int>  $departmentIds
+     * @return array<int, array{skill: string, count: int}>
+     */
+    public function topSkills(array $departmentIds, int $limit = 10): array
+    {
+        return Skill::query()
+            ->withCount(['graduates' => fn ($query) => $query->whereIn('department_id', $departmentIds)])
+            ->whereHas('graduates', fn ($query) => $query->whereIn('department_id', $departmentIds))
+            ->orderByDesc('graduates_count')
+            ->orderBy('name')
+            ->limit($limit)
+            ->get()
+            ->map(fn (Skill $skill) => ['skill' => $skill->name, 'count' => $skill->graduates_count])
+            ->all();
+    }
+
+    /**
      * @param  Collection<int, int>  $profileIds
      * @return array<int, array{skill: string, count: int}>
      */
@@ -190,10 +212,11 @@ class ReportService
     {
         $matches = JobMatchResult::whereIn('graduate_profile_id', $profileIds)->get(['skill_gaps']);
 
+        $names = Skill::canonicalNames($matches->pluck('skill_gaps')->flatten()->filter()->map(fn ($s) => trim((string) $s))->unique()->all());
         $counts = [];
         foreach ($matches as $match) {
             foreach ($match->skill_gaps ?? [] as $skill) {
-                $skill = trim((string) $skill);
+                $skill = $names[trim((string) $skill)] ?? '';
                 if ($skill === '') {
                     continue;
                 }

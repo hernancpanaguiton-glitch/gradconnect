@@ -94,6 +94,9 @@ class Department extends Model
             'graduate profiles' => $this->graduateProfiles()->count(),
             'learning resources' => $this->learningResources()->count(),
             'programs' => $this->children()->count(),
+            'announcements' => Announcement::where('department_id', $this->id)->count(),
+            'events' => Event::where('department_id', $this->id)->count(),
+            'surveys' => Survey::where('department_id', $this->id)->count(),
         ]);
     }
 

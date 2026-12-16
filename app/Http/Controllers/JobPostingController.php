@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Http\Presenters\CandidatePresenter;
 use App\Http\Requests\StoreJobPostingRequest;
 use App\Jobs\GenerateJobPostingEmbedding;
+use App\Jobs\ScoreJobMatchesForJob;
 use App\Models\Company;
 use App\Models\JobApplication;
 use App\Models\JobPosting;
@@ -78,7 +79,7 @@ class JobPostingController extends Controller
             $posting->skills()->sync($skillPivot);
         }
 
-        GenerateJobPostingEmbedding::dispatch($posting->id);
+        $this->embedThenMatch($posting);
 
         return redirect()->route('postings.index')->with('success', 'Job posting created.');
     }
@@ -107,6 +108,7 @@ class JobPostingController extends Controller
         $this->authorize('update', $posting);
 
         $posting->fill($request->safe()->except('skills'))->save();
+        $skillsChanged = false;
 
         if ($request->has('skills')) {
             $skillPivot = collect($request->skills)->mapWithKeys(
@@ -117,14 +119,25 @@ class JobPostingController extends Controller
                     ],
                 ]
             );
-            $posting->skills()->sync($skillPivot);
+            $changes = $posting->skills()->sync($skillPivot);
+            $skillsChanged = array_filter($changes) !== [];
         }
 
         if ($posting->wasChanged(['title', 'description', 'responsibilities', 'qualifications'])) {
-            GenerateJobPostingEmbedding::dispatch($posting->id);
+            $this->embedThenMatch($posting);
+        } elseif ($posting->status === 'open' && ($skillsChanged || $posting->wasChanged('status'))) {
+            ScoreJobMatchesForJob::dispatch($posting->id);
         }
 
         return back()->with('success', 'Job posting updated.');
+    }
+
+    /** A draft is only embedded; its candidates are found once it is published. */
+    private function embedThenMatch(JobPosting $posting): void
+    {
+        GenerateJobPostingEmbedding::withChain(
+            $posting->status === 'open' ? [new ScoreJobMatchesForJob($posting->id)] : []
+        )->dispatch($posting->id);
     }
 
     /**

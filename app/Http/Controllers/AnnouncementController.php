@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Http\Requests\StoreAnnouncementRequest;
 use App\Models\Announcement;
+use App\Models\Department;
 use App\Notifications\AnnouncementPublished;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -23,7 +24,7 @@ class AnnouncementController extends Controller
     {
         abort_unless($request->user()->hasPermissionTo('announcements.manage'), 403);
 
-        $announcements = Announcement::with('createdBy')->latest()->get();
+        $announcements = Announcement::with(['createdBy', 'department:id,name'])->latest()->get();
 
         return Inertia::render('Announcements/Index', [
             'announcements' => $announcements,
@@ -34,7 +35,7 @@ class AnnouncementController extends Controller
     {
         abort_unless($request->user()->hasPermissionTo('announcements.manage'), 403);
 
-        return Inertia::render('Announcements/Create');
+        return Inertia::render('Announcements/Create', ['colleges' => Department::colleges()->orderBy('name')->get(['id', 'name'])]);
     }
 
     public function store(StoreAnnouncementRequest $request): RedirectResponse
@@ -60,6 +61,7 @@ class AnnouncementController extends Controller
 
         return Inertia::render('Announcements/Edit', [
             'announcement' => $announcement,
+            'colleges' => Department::colleges()->orderBy('name')->get(['id', 'name']),
         ]);
     }
 

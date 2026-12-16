@@ -9,6 +9,7 @@ interface Announcement {
     title: string;
     body: string;
     audience: string | null;
+    department?: { id: number; name: string } | null;
     status: 'draft' | 'published';
     published_at: string | null;
     created_at: string;
@@ -48,7 +49,7 @@ export default function AnnouncementsIndex({ announcements }: Props) {
                                             {a.status}
                                         </span>
                                         <span className="rounded-full bg-blue-50 px-2 py-0.5 text-xs text-blue-700">
-                                            {a.audience ? roleAudienceLabel(a.audience) : 'Everyone'}
+                                            {a.audience ? roleAudienceLabel(a.audience) : 'Everyone'}{a.department && ` · ${a.department.name}`}
                                         </span>
                                     </div>
                                     <p className="mt-2 line-clamp-2 text-sm text-muted-foreground">{a.body}</p>

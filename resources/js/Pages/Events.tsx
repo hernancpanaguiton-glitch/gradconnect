@@ -1,3 +1,4 @@
+import CollegeSelect from '@/Components/CollegeSelect';
 import PageHeader from '@/Components/PageHeader';
 import AuthenticatedLayout from '@/Layouts/AuthenticatedLayout';
 import { PageProps } from '@/types';
@@ -10,18 +11,18 @@ interface EventItem {
     id: number; title: string; description: string | null; type: string;
     location: string | null; starts_at: string; ends_at: string | null;
     capacity: number | null; status: string; created_by: string;
-    going_count: number; my_rsvp: string | null;
+    college?: string | null; going_count: number; my_rsvp: string | null;
 }
-interface Props extends PageProps { events: EventItem[]; canManage: boolean }
+interface Props extends PageProps { events: EventItem[]; canManage: boolean; colleges?: Array<{ id: number; name: string }> }
 
 const TYPE_LABELS: Record<string, string> = {
     career_fair: 'Career Fair', workshop: 'Workshop', networking: 'Networking',
     seminar: 'Seminar', other: 'Other',
 };
 
-function CreateEventForm({ onDone }: { onDone: () => void }) {
+function CreateEventForm({ colleges, onDone }: { colleges: Array<{ id: number; name: string }>; onDone: () => void }) {
     const { data, setData, post, processing, errors } = useForm({
-        title: '', description: '', type: 'other', location: '',
+        title: '', description: '', type: 'other', location: '', department_id: '',
         starts_at: '', ends_at: '', capacity: '', status: 'published',
     });
 
@@ -56,6 +57,7 @@ function CreateEventForm({ onDone }: { onDone: () => void }) {
                     <option value="draft">Draft</option>
                 </select>
             </div>
+            <CollegeSelect colleges={colleges} value={data.department_id} onChange={(v) => setData('department_id', v)} error={errors.department_id} />
             {errors.starts_at && <p className="text-xs text-destructive">{errors.starts_at}</p>}
             <div className="flex justify-end gap-2">
                 <button type="button" onClick={onDone} className="rounded-lg px-3 py-1.5 text-sm text-muted-foreground hover:bg-muted">Cancel</button>
@@ -65,7 +67,7 @@ function CreateEventForm({ onDone }: { onDone: () => void }) {
     );
 }
 
-export default function Events({ events, canManage }: Props) {
+export default function Events({ events, canManage, colleges = [] }: Props) {
     const [showForm, setShowForm] = useState(false);
 
     function rsvp(eventId: number, status: string) {
@@ -92,7 +94,7 @@ export default function Events({ events, canManage }: Props) {
                     ) : undefined}
                 />
 
-                {showForm && <CreateEventForm onDone={() => setShowForm(false)} />}
+                {showForm && <CreateEventForm colleges={colleges} onDone={() => setShowForm(false)} />}
 
                 <div className="grid gap-4 sm:grid-cols-2">
                     {events.map((e) => (
@@ -107,6 +109,7 @@ export default function Events({ events, canManage }: Props) {
                             {e.description && <p className="mt-2 text-sm text-muted-foreground">{e.description}</p>}
                             <div className="mt-3 space-y-1 text-sm text-muted-foreground">
                                 <p className="flex items-center gap-2"><Calendar size={14} /> {new Date(e.starts_at).toLocaleString()}</p>
+                                {e.college && <p>For {e.college}</p>}
                                 {e.location && <p className="flex items-center gap-2"><MapPin size={14} /> {e.location}</p>}
                                 <p className="flex items-center gap-2"><Users size={14} /> {e.going_count}{e.capacity ? ` / ${e.capacity}` : ''} going</p>
                             </div>

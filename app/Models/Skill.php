@@ -81,6 +81,28 @@ class Skill extends Model
         return static::create(['name' => $name, 'slug' => $slug]);
     }
 
+    /**
+     * The name each raw skill name is known by here, following aliases. The AI
+     * writes "JS" for one job and "JavaScript" for the next; counted apart,
+     * one gap looks like two smaller ones.
+     *
+     * @param  array<int, string>  $names
+     * @return array<string, string> Raw name => canonical name (itself when unknown).
+     */
+    public static function canonicalNames(array $names): array
+    {
+        $slugs = [];
+        foreach ($names as $name) {
+            $slugs[$name] = static::slugFor((string) $name);
+        }
+
+        $known = SkillAlias::with('skill')->whereIn('alias_slug', $slugs)->get()->toBase()
+            ->mapWithKeys(fn (SkillAlias $alias) => [$alias->alias_slug => $alias->skill->name])
+            ->merge(static::whereIn('slug', $slugs)->pluck('name', 'slug'));
+
+        return collect($slugs)->map(fn (string $slug, $name) => $known->get($slug, (string) $name))->all();
+    }
+
     public function graduates(): BelongsToMany
     {
         return $this->belongsToMany(GraduateProfile::class, 'graduate_skill')

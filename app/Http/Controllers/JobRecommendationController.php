@@ -3,7 +3,6 @@
 namespace App\Http\Controllers;
 
 use App\Models\JobMatchResult;
-use App\Models\Setting;
 use App\Services\LearningResourceMatcher;
 use Illuminate\Http\Request;
 use Inertia\Inertia;
@@ -20,21 +19,8 @@ class JobRecommendationController extends Controller
     {
         $profile = $request->user()->graduateProfile;
 
-        // Admin-configurable noise floor (Setting 'matching_min_fit_score'):
-        // the feedback loop's threshold-tuning lever — if match_feedback
-        // shows low-scored matches are rated unhelpful, admin can raise this
-        // to stop surfacing them, without any code change.
-        $minFitScore = Setting::getInt('matching_min_fit_score', 0);
-
         $matches = $profile
-            ? $profile->matchResults()
-                ->with(['jobPosting.company'])
-                ->whereHas('jobPosting', fn ($query) => $query->where('status', 'open'))
-                ->where(fn ($query) => $query->whereNull('fit_score')->orWhere('fit_score', '>=', $minFitScore))
-                ->orderByRaw('fit_score is null')
-                ->orderByDesc('fit_score')
-                ->orderByDesc('similarity')
-                ->get()
+            ? $profile->matchResults()->recommended()->with(['jobPosting.company'])->get()
             : collect();
 
         $myFeedback = $profile

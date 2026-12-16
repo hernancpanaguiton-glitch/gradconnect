@@ -44,6 +44,10 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
 # Composer (copied from the official image).
 COPY --from=composer:2 /usr/bin/composer /usr/bin/composer
 
+# The same upload limits as production; PHP's default 2 MB refuses most
+# phone photos of an ID.
+COPY docker/production/php.ini "$PHP_INI_DIR/conf.d/zz-gradconnect.ini"
+
 WORKDIR /var/www/html
 
 # Install PHP dependencies first for better layer caching.

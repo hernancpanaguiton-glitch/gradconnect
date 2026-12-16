@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Http\Requests\StoreSurveyRequest;
+use App\Models\Department;
 use App\Models\Survey;
 use App\Models\SurveyQuestion;
 use App\Models\SurveyResponse;
@@ -58,7 +59,7 @@ class SurveyController extends Controller
     {
         $this->authorize('create', Survey::class);
 
-        return Inertia::render('Surveys/Create');
+        return Inertia::render('Surveys/Create', ['colleges' => Department::colleges()->orderBy('name')->get(['id', 'name'])]);
     }
 
     /**
@@ -105,6 +106,7 @@ class SurveyController extends Controller
 
         return Inertia::render('Surveys/Edit', [
             'survey' => $survey,
+            'colleges' => Department::colleges()->orderBy('name')->get(['id', 'name']),
         ]);
     }
 
@@ -243,11 +245,18 @@ class SurveyController extends Controller
     /**
      * Show the results of a survey.
      */
-    public function results(Survey $survey): Response
+    public function results(Request $request, Survey $survey): Response
     {
         $this->authorize('viewResults', $survey);
 
-        $survey->load(['questions', 'responses.answers']);
+        $user = $request->user();
+
+        // A department head reads their own college's answers only.
+        $survey->load(['questions', 'responses' => fn ($query) => $query
+            ->with('answers')
+            ->unless($user->hasPermissionTo('surveys.manage'), fn ($q) => $q
+                ->whereHas('user', fn ($u) => $u->inCollege($user->department_id ?? 0))),
+        ]);
 
         $totalResponses = $survey->responses->where('status', 'submitted')->count();
 
@@ -277,7 +286,8 @@ class SurveyController extends Controller
         });
 
         return Inertia::render('Surveys/Results', [
-            'survey' => $survey,
+            // Without the raw responses, which name who answered what.
+            'survey' => $survey->withoutRelations(),
             'results' => $results,
             'totalResponses' => $totalResponses,
         ]);

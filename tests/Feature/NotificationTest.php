@@ -6,6 +6,7 @@ use App\Models\Company;
 use App\Models\GraduateProfile;
 use App\Models\JobApplication;
 use App\Models\JobPosting;
+use App\Models\SchoolIdRecord;
 use App\Models\User;
 use App\Notifications\AccountApproved;
 use App\Notifications\ApplicationReceived;
@@ -13,7 +14,10 @@ use App\Notifications\ApplicationStatusUpdated;
 use App\Notifications\NewAccountPendingApproval;
 use Database\Seeders\RolePermissionSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Http\UploadedFile;
+use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Notification;
+use Illuminate\Support\Facades\Storage;
 use Tests\TestCase;
 
 class NotificationTest extends TestCase
@@ -101,31 +105,44 @@ class NotificationTest extends TestCase
         Notification::assertNothingSentTo($active);
     }
 
-    public function test_admins_are_notified_when_a_pending_account_registers(): void
+    /** @return array<string, mixed> */
+    private function staffApplication(): array
+    {
+        Storage::fake('local');
+
+        return [
+            'first_name' => 'Dina', 'last_name' => 'Cruz',
+            'email' => 'dean@example.com', 'password' => 'password',
+            'password_confirmation' => 'password', 'role' => 'dean', 'consent' => true,
+            'id_number' => '900001', 'photo' => UploadedFile::fake()->image('id.jpg'),
+        ];
+    }
+
+    public function test_admins_are_notified_when_an_account_needs_their_decision(): void
     {
         Notification::fake();
         $admin = User::factory()->admin()->create();
 
-        $this->post('/register', [
-            'first_name' => 'Dean', 'last_name' => 'Cruz',
-            'email' => 'dean@example.com', 'password' => 'password',
-            'password_confirmation' => 'password', 'role' => 'dean', 'consent' => true,
-        ])->assertRedirect(route('login'));
+        // No AI key in tests: the ID cannot be read, so an admin must look.
+        $this->post('/register', $this->staffApplication())->assertSessionHasNoErrors();
 
         Notification::assertSentTo($admin, NewAccountPendingApproval::class);
     }
 
-    public function test_admins_are_not_notified_when_a_graduate_registers(): void
+    public function test_admins_are_not_notified_about_accounts_verified_automatically(): void
     {
         Notification::fake();
         $admin = User::factory()->admin()->create();
+        config(['services.gemini.api_key' => 'test-key']);
+        SchoolIdRecord::create(['id_number' => '900001', 'last_name' => 'Cruz', 'first_name' => 'Dina', 'role' => 'department_head']);
+        Http::fake(['*' => Http::response(['candidates' => [['content' => ['parts' => [['text' => json_encode([
+            'document_type' => 'school_id', 'school' => 'University of Cebu', 'campus' => 'Lapu-Lapu & Mandaue Campus',
+            'id_number' => '900001', 'full_name' => 'CRUZ, DINA',
+        ])]]]]]])]);
 
-        $this->post('/register', [
-            'first_name' => 'Stu', 'last_name' => 'Dent',
-            'email' => 'stu@example.com', 'password' => 'password',
-            'password_confirmation' => 'password', 'role' => 'student', 'consent' => true,
-        ]);
+        $this->post('/register', $this->staffApplication())->assertSessionHasNoErrors();
 
+        $this->assertSame('active', User::firstWhere('email', 'dean@example.com')->status);
         Notification::assertNotSentTo($admin, NewAccountPendingApproval::class);
     }
 

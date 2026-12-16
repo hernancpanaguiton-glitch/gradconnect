@@ -3,12 +3,14 @@ import InputError from '@/Components/InputError';
 import InputLabel from '@/Components/InputLabel';
 import PrimaryButton from '@/Components/PrimaryButton';
 import TextInput from '@/Components/TextInput';
+import IdPhotoField from '@/Components/IdPhotoField';
 import GuestLayout from '@/Layouts/GuestLayout';
 import {
     REGISTRATION_ROLES,
-    ROLE_ADMIN,
-    ROLE_DEPARTMENT_HEAD,
-    requiresApproval,
+    ROLE_ALUMNI,
+    ROLE_DESCRIPTIONS,
+    ROLE_INDUSTRY_PARTNER,
+    isGraduateRole,
     roleLabel,
 } from '@/lib/roles';
 import { Head, Link, useForm } from '@inertiajs/react';
@@ -17,7 +19,7 @@ import { FormEventHandler } from 'react';
 interface College {
     id: number;
     name: string;
-    code: string | null;
+    children: Array<{ id: number; name: string }>;
 }
 
 export default function Register({ colleges = [] }: { colleges?: College[] }) {
@@ -33,11 +35,16 @@ export default function Register({ colleges = [] }: { colleges?: College[] }) {
         password: '',
         password_confirmation: '',
         role: initialRole,
-        department_id: '',
+        id_number: '',
+        photo: null as File | null,
+        company_name: '',
+        program_id: '',
+        graduation_year: '',
         consent: false as boolean,
     });
 
-    const needsApproval = requiresApproval(data.role);
+    const isGraduate = isGraduateRole(data.role);
+    const isEmployer = data.role === ROLE_INDUSTRY_PARTNER;
 
     const submit: FormEventHandler = (e) => {
         e.preventDefault();
@@ -103,44 +110,95 @@ export default function Register({ colleges = [] }: { colleges?: College[] }) {
                         ))}
                     </select>
 
-                    <p className="mt-2 text-sm text-muted-foreground">
-                        {data.role === ROLE_ADMIN
-                            ? 'An existing administrator must approve this account, and will verify who you are first.'
-                            : needsApproval
-                              ? 'Staff and employer accounts are reviewed by an administrator before you can sign in.'
-                              : 'You will receive a confirmation email to activate your account.'}
-                    </p>
+                    <p className="mt-2 text-sm text-muted-foreground">{ROLE_DESCRIPTIONS[data.role]}</p>
 
                     <InputError message={errors.role} className="mt-2" />
                 </div>
 
-                {/* Only a department head is scoped to one college. */}
-                {data.role === ROLE_DEPARTMENT_HEAD && colleges.length > 0 && (
+                {isGraduate && (
+                    <>
+                        <div className="mt-4">
+                            <InputLabel htmlFor="program_id" value="Program" />
+
+                            <select
+                                id="program_id"
+                                name="program_id"
+                                value={data.program_id}
+                                onChange={(e) => setData('program_id', e.target.value)}
+                                className="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500"
+                                required
+                            >
+                                <option value="">— Select —</option>
+                                {colleges.map((college) => (
+                                    <optgroup key={college.id} label={college.name}>
+                                        {college.children.map((program) => (
+                                            <option key={program.id} value={program.id}>{program.name}</option>
+                                        ))}
+                                    </optgroup>
+                                ))}
+                            </select>
+
+                            <InputError message={errors.program_id} className="mt-2" />
+                        </div>
+
+                        <div className="mt-4">
+                            <InputLabel
+                                htmlFor="graduation_year"
+                                value={data.role === ROLE_ALUMNI ? 'Year you graduated' : 'Year you expect to graduate'}
+                            />
+
+                            <TextInput
+                                id="graduation_year"
+                                name="graduation_year"
+                                type="number"
+                                min={1950}
+                                max={new Date().getFullYear() + 6}
+                                value={data.graduation_year}
+                                className="mt-1 block w-full"
+                                onChange={(e) => setData('graduation_year', e.target.value)}
+                                required
+                            />
+
+                            <InputError message={errors.graduation_year} className="mt-2" />
+                        </div>
+                    </>
+                )}
+
+                {isEmployer && (
                     <div className="mt-4">
-                        <InputLabel htmlFor="department_id" value="College" />
+                        <InputLabel htmlFor="company_name" value="Company name, as on the permit" />
 
-                        <select
-                            id="department_id"
-                            name="department_id"
-                            value={data.department_id}
-                            onChange={(e) => setData('department_id', e.target.value)}
-                            className="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500"
-                        >
-                            <option value="">— Select —</option>
-                            {colleges.map((college) => (
-                                <option key={college.id} value={college.id}>
-                                    {college.name}
-                                </option>
-                            ))}
-                        </select>
+                        <TextInput
+                            id="company_name"
+                            name="company_name"
+                            value={data.company_name}
+                            className="mt-1 block w-full"
+                            autoComplete="organization"
+                            onChange={(e) => setData('company_name', e.target.value)}
+                            required
+                        />
 
-                        <p className="mt-2 text-sm text-muted-foreground">
-                            Optional — an administrator can set or change this when approving your account.
-                        </p>
-
-                        <InputError message={errors.department_id} className="mt-2" />
+                        <InputError message={errors.company_name} className="mt-2" />
                     </div>
                 )}
+
+                <div className="mt-4">
+                    <InputLabel htmlFor="id_number" value={isEmployer ? 'Business permit number' : 'School ID number'} />
+
+                    <TextInput
+                        id="id_number"
+                        name="id_number"
+                        value={data.id_number}
+                        className="mt-1 block w-full"
+                        autoComplete="off"
+                        onChange={(e) => setData('id_number', e.target.value)}
+                        required
+                    />
+
+                    <InputError message={errors.id_number} className="mt-2" />
+                </div>
+
+                <IdPhotoField isEmployer={isEmployer} onChange={(file) => setData('photo', file)} error={errors.photo} />
 
                 <div className="mt-4">
                     <InputLabel htmlFor="email" value="Email" />
@@ -213,8 +271,8 @@ export default function Register({ colleges = [] }: { colleges?: College[] }) {
                             <Link href="/privacy" target="_blank" className="text-primary underline hover:text-indigo-800">
                                 Privacy Policy
                             </Link>
-                            , and consent to the collection and processing of my data as described, in accordance
-                            with the Data Privacy Act of 2012 (RA 10173).
+                            , and consent to the collection and processing of my data as described, including having an
+                            AI service read my ID or permit photo, in accordance with the Data Privacy Act of 2012 (RA 10173).
                         </span>
                     </label>
                     <InputError message={errors.consent} className="mt-2" />

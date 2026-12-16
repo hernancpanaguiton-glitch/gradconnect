@@ -3,12 +3,12 @@
 namespace App\Http\Controllers;
 
 use App\Http\Requests\StoreResumeRequest;
-use App\Jobs\GenerateResumeEmbedding;
+use App\Jobs\ScoreJobMatchesForProfile;
 use App\Models\Resume;
 use Illuminate\Http\RedirectResponse;
-use Illuminate\Support\Str;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
+use Illuminate\Support\Str;
 use Inertia\Inertia;
 use Inertia\Response;
 
@@ -75,7 +75,7 @@ class ResumeController extends Controller
             'embedding_status' => 'pending',
         ]);
 
-        GenerateResumeEmbedding::dispatch($resume->id);
+        $resume->queueProcessing();
 
         return back()->with('success', 'Resume uploaded.');
     }
@@ -102,6 +102,8 @@ class ResumeController extends Controller
 
         $resume->graduateProfile->resumes()->update(['is_primary' => false]);
         $resume->update(['is_primary' => true]);
+
+        ScoreJobMatchesForProfile::dispatch($resume->graduate_profile_id);
 
         return back()->with('success', 'Primary resume updated.');
     }

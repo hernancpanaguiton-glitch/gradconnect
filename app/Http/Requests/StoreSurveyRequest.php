@@ -69,6 +69,7 @@ class StoreSurveyRequest extends FormRequest
             'status' => ['nullable', 'in:draft,open,closed'],
             'target_role' => ['nullable', 'in:alumni,student,industry_partner,alumni_affairs,department_head,sao,admin'],
             'target_graduation_year' => ['nullable', 'integer', 'between:1990,2100'],
+            'department_id' => ['nullable', Rule::exists('departments', 'id')->where('type', 'college')],
             'opens_at' => ['nullable', 'date'],
             'closes_at' => ['nullable', 'date'],
             'questions' => ['nullable', 'array'],
